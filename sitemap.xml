@@ -5,22 +5,94 @@
 >
   <url>
     <loc>https://datacenter-nmc.github.io/</loc>
-    <lastmod>2026-08-06</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
-      <image:loc>https://datacenter-nmc.github.io/assets/nmc-data-center-logo.png</image:loc>
-      <image:title>Data Center at Northern Medical Center logo</image:title>
+      <image:loc>https://datacenter-nmc.github.io/assets/brand/nmc-innovation-mark.png</image:loc>
+      <image:title>Innovation Center, Northern Medical Center emblem</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://datacenter-nmc.github.io/assets/ian-liu.jpg</image:loc>
-      <image:title>Ian Liu, biomedical data science researcher</image:title>
+      <image:loc>https://datacenter-nmc.github.io/assets/people/ian-liu.jpg</image:loc>
+      <image:title>Ian Liu</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://datacenter-nmc.github.io/assets/jingduan-yang.png</image:loc>
-      <image:title>Jingduan Yang, psychiatrist and integrative medicine physician</image:title>
+      <image:loc>https://datacenter-nmc.github.io/assets/people/jingduan-yang.jpg</image:loc>
+      <image:title>Jingduan Yang, MD</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://datacenter-nmc.github.io/assets/shawn-wu.jpg</image:loc>
-      <image:title>Shawn Wu, medical imaging researcher</image:title>
+      <image:loc>https://datacenter-nmc.github.io/assets/people/shawn-wu.jpg</image:loc>
+      <image:title>Shawn Wu, MBBS, PhD</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/research/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/research/diagnostic-odyssey/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/diagnostic-odyssey/do-app-desktop.jpg</image:loc>
+      <image:title>Diagnostic Odyssey desktop application view</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/diagrams/diagnostic-odyssey-architecture.svg</image:loc>
+      <image:title>Diagnostic Odyssey evidence architecture schematic</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/research/comparative-immunogenomics/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/immunogenomics/fig1_v2_study_design_three_cohorts.png</image:loc>
+      <image:title>Figure 1 — Three-Cohort Study Design &amp; Reconciled Donor Accounting</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/immunogenomics/fig4_v2_pathway_landscapes_gsva_progeny.png</image:loc>
+      <image:title>Figure 4 — Donor-Level Pathway Landscapes, PROGENy Footprints &amp; Evidence Tiering</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/immunogenomics/fig5_v2_cross_cohort_replicability_ucell.png</image:loc>
+      <image:title>Figure 5 — Bidirectional Cross-Cohort Reference Mapping &amp; Replicability</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/research/pet-enigma-workflow/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/diagrams/pet-enigma-pipeline.svg</image:loc>
+      <image:title>Quantitative PET and spatial transcriptomics pipeline</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/publications/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/news/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/news/topx-phase-2-diagnostic-odyssey/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/people/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/people/ian-liu.jpg</image:loc>
+      <image:title>Ian Liu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/people/jingduan-yang.jpg</image:loc>
+      <image:title>Jingduan Yang, MD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://datacenter-nmc.github.io/assets/people/shawn-wu.jpg</image:loc>
+      <image:title>Shawn Wu, MBBS, PhD</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://datacenter-nmc.github.io/collaborate/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "title": "Research Portfolio | Innovation Center, Northern Medical Center",
+    "description": "Research programs, open computational studies, contributor methods, and core quantitative capabilities at the Innovation Center, Northern Medical Center.",
+    "ogTitle": "Research Portfolio | Innovation Center, Northern Medical Center",
+    "ogDescription": "Explore Diagnostic Odyssey, Comparative Immunogenomics, quantitative PET spatial workflows, and core biomedical data science capabilities.",
+    "ogImage": {
+      "src": "assets/og/og-institutional.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Innovation Center, Northern Medical Center — Research Portfolio"
+    }
+  },
+  "header": {
+    "eyebrow": "Research Portfolio",
+    "heading": "Active prototypes, open studies, and foundational capabilities.",
+    "lead": "Our work moves between population health evidence, quantitative imaging, computational biology, and whole-person clinical context—keeping each output tagged by its validation stage and provenance."
+  },
+  "programs": [
+    {
+      "badge": {
+        "label": "Phase 2 First Place · $200,000",
+        "variant": "award"
+      },
+      "category": "Public-Data Decision Support · Invisible Illness",
+      "title": "Diagnostic Odyssey",
+      "summary": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness; the Innovation Center recognizes Ian Liu as principal contributor alongside the broader team. Separates 21 reviewed 2024 AHRQ MEPS HC-256 measures from 34 West Virginia HRSA/ACS indicators and deterministic clinic pilot planning.",
+      "specs": [
+        "21 MEPS HC-256 measures",
+        "34 WV HRSA/ACS indicators",
+        "Deterministic pilot planner",
+        "Zero PHI · No on-site Gemini calls"
+      ],
+      "href": "/research/diagnostic-odyssey/",
+      "linkLabel": "Read Diagnostic Odyssey case study"
+    },
+    {
+      "badge": {
+        "label": "Open Study · Not Peer-Reviewed",
+        "variant": "open-study"
+      },
+      "category": "Computational Biology · Transcriptomics",
+      "title": "Comparative Immunogenomics across COVID-19 and Multiple Sclerosis",
+      "summary": "Open reproducible computational synthesis across 336 unique audited donors (215 primary participants) spanning E-MTAB-10026, GSE144744, and GSE137143. Integrates donor-level single-cell and sorted-cell bulk transcriptomics while documenting modality and study-design differences.",
+      "specs": [
+        "3 human cohorts · 336 donors",
+        "Single-cell & sorted-cell bulk",
+        "GSVA, PROGENy & MetaNeighbor",
+        "Pinned commit 88b9af7"
+      ],
+      "href": "/research/comparative-immunogenomics/",
+      "linkLabel": "Examine open study"
+    },
+    {
+      "badge": {
+        "label": "Contributor Method",
+        "variant": "contributor-method"
+      },
+      "category": "Quantitative Neuroimaging · Spatial Transcriptomics",
+      "title": "Quantitative PET & Spatial Transcriptomics Workflow",
+      "summary": "Contributor-developed methodological example (example-ENIGMA-Vt-Use) connecting PETSurfer regional time-activity curves, bloodstream arterial input configuration, kinfitr MA1 V_T modeling, and ENIGMA mapping to Allen Human Brain Atlas PTGS1 spatial expression.",
+      "specs": [
+        "PETSurfer + bloodstream + kinfitr",
+        "MA1 regional V_T & Z-scores",
+        "ENIGMA + AHBA Spearman",
+        "Pinned commit 9354b96"
+      ],
+      "href": "/research/pet-enigma-workflow/",
+      "linkLabel": "Inspect workflow example"
+    }
+  ],
+  "capabilities": {
+    "eyebrow": "Core Capabilities",
+    "heading": "Methodological breadth organized around real biomedical questions.",
+    "lead": "Beyond active public prototypes and open repositories, our capability areas span quantitative methodology, multimodal biomedical data, and clinically grounded evaluation.",
+    "items": [
+      {
+        "id": "population",
+        "number": "01",
+        "title": "Population evidence & public-health burden",
+        "summary": "Survey-weighted epidemiological analysis, healthcare access mapping, and policy-grade evidence briefs—demonstrated publicly in Diagnostic Odyssey—that expose denominator limits and missing data instead of obscuring them.",
+        "methods": [
+          "Complex survey weighting (MEPS)",
+          "State & workforce context (HRSA/ACS)",
+          "Deterministic resource modeling",
+          "Structured data requests"
+        ],
+        "relatedLinks": [
+          {
+            "label": "Diagnostic Odyssey case study",
+            "href": "/research/diagnostic-odyssey/"
+          }
+        ]
+      },
+      {
+        "id": "imaging",
+        "number": "02",
+        "title": "Quantitative neuroimaging & neurophysiology",
+        "summary": "Demonstrated publicly through a contributor-developed quantitative PET and spatial transcriptomics workflow, alongside contributor expertise and collaborative research directions in structural/functional MRI and EEG neurophysiology.",
+        "methods": [
+          "Quantitative PET (V_T, MA1)",
+          "Spatial brain transcriptomics",
+          "Cortical morphometry (contributor scholarship)",
+          "EEG neurophysiology (collaborative focus)"
+        ],
+        "relatedLinks": [
+          {
+            "label": "PET & Spatial Workflow (contributor method)",
+            "href": "/research/pet-enigma-workflow/"
+          },
+          {
+            "label": "SPIE 2026 contributor paper",
+            "href": "/publications/"
+          }
+        ]
+      },
+      {
+        "id": "methods",
+        "number": "03",
+        "title": "Biostatistics, explainable AI & multimodal data",
+        "summary": "Statistical learning, cross-cohort reproducibility auditing, and explainable modeling—grounded in open computational workflows and contributor scholarship, with prospective multimodal integration pursued through external collaborations.",
+        "methods": [
+          "Explainable AI & graph models",
+          "Statistical learning & inference",
+          "Cross-cohort reproducibility",
+          "Multimodal data integration (collaborative focus)"
+        ],
+        "relatedLinks": [
+          {
+            "label": "Comparative Immunogenomics",
+            "href": "/research/comparative-immunogenomics/"
+          },
+          {
+            "label": "Publications & contributor scholarship",
+            "href": "/publications/"
+          }
+        ]
+      },
+      {
+        "id": "computational-biology",
+        "number": "04",
+        "title": "Computational biology & immune profiling",
+        "summary": "Donor-level transcriptomic workflows comparing single-cell and sorted-population bulk assays with explicit calibration for platform, cell composition, and cohort design.",
+        "methods": [
+          "scRNA-seq & sorted-cell RNA-seq",
+          "Pathway & regulatory scoring",
+          "Reference mapping & AUROC",
+          "Modality-aware synthesis"
+        ],
+        "relatedLinks": [
+          {
+            "label": "Comparative Immunogenomics open study",
+            "href": "/research/comparative-immunogenomics/"
+          }
+        ]
+      },
+      {
+        "id": "whole-person",
+        "number": "05",
+        "title": "Whole-person & evidence-informed clinical intelligence",
+        "summary": "A prospective collaborative direction pairing clinical mentorship in psychiatry and integrative medicine with transparent, human-oversight data workflows for invisible and complex chronic illness—subject to formal external validation.",
+        "methods": [
+          "Clinical mentorship in mental & brain health",
+          "Invisible illness care pathways",
+          "Human-oversight AI workflows",
+          "External validation planning"
+        ],
+        "relatedLinks": [
+          {
+            "label": "Diagnostic Odyssey case study",
+            "href": "/research/diagnostic-odyssey/"
+          },
+          {
+            "label": "Collaboration inquiries",
+            "href": "/collaborate/#inquiries"
+          }
+        ]
+      }
+    ]
+  }
+}

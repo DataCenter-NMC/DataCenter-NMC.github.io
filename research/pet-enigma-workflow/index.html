@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F4F1EA">
+  <meta name="description" content="Contributor-developed methodological workflow example linking PETSurfer, bloodstream, kinfitr MA1 kinetic modeling, ENIGMA mapping, and Allen Human Brain Atlas PTGS1 spatial correlation.">
+  <meta name="google-site-verification" content="czVfvtwP6A_3j6uPvu6HMptwQSUW8ibi6cMNmSZ-YTg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://datacenter-nmc.github.io/research/pet-enigma-workflow/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Innovation Center, Northern Medical Center">
+  <meta property="og:url" content="https://datacenter-nmc.github.io/research/pet-enigma-workflow/">
+  <meta property="og:title" content="Quantitative PET &amp; Spatial Transcriptomics Workflow | Innovation Center, Northern Medical Center">
+  <meta property="og:description" content="Contributor Method (example-ENIGMA-Vt-Use): Reproducible pipeline example from PETSurfer regional TACs to ENIGMA and AHBA PTGS1 rank correlation.">
+  <meta property="og:image" content="https://datacenter-nmc.github.io/assets/og/og-institutional.png">
+  <meta property="og:image:secure_url" content="https://datacenter-nmc.github.io/assets/og/og-institutional.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quantitative PET and Spatial Transcriptomics Workflow — Innovation Center, Northern Medical Center">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quantitative PET &amp; Spatial Transcriptomics Workflow | Innovation Center, Northern Medical Center">
+  <meta name="twitter:description" content="Contributor Method (example-ENIGMA-Vt-Use): Reproducible pipeline example from PETSurfer regional TACs to ENIGMA and AHBA PTGS1 rank correlation.">
+  <meta name="twitter:image" content="https://datacenter-nmc.github.io/assets/og/og-institutional.png">
+  <meta name="twitter:image:alt" content="Quantitative PET and Spatial Transcriptomics Workflow — Innovation Center, Northern Medical Center">
+  <title>Quantitative PET &amp; Spatial Transcriptomics Workflow | Innovation Center, Northern Medical Center</title>
+  <link rel="icon" href="/assets/brand/nmc-innovation-mark-512.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/brand/nmc-innovation-mark-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.replace("no-js","js");</script>
+  <link rel="stylesheet" href="/styles.css?v=20261204">
+  <script src="/script.js?v=20261204" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ResearchOrganization"
+      ],
+      "@id": "https://datacenter-nmc.github.io/#organization",
+      "name": "Innovation Center, Northern Medical Center",
+      "alternateName": "Innovation Center at Northern Medical Center",
+      "url": "https://datacenter-nmc.github.io/",
+      "description": "An interdisciplinary data and artificial intelligence research unit within Northern Medical Center, with projects conducted in collaboration with Northern Medical Research Foundation.",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://datacenter-nmc.github.io/#logo",
+        "url": "https://datacenter-nmc.github.io/assets/brand/nmc-innovation-mark-512.png",
+        "contentUrl": "https://datacenter-nmc.github.io/assets/brand/nmc-innovation-mark-512.png",
+        "width": 512,
+        "height": 512,
+        "caption": "Innovation Center, Northern Medical Center emblem"
+      },
+      "image": {
+        "@id": "https://datacenter-nmc.github.io/#logo"
+      },
+      "parentOrganization": {
+        "@type": "MedicalOrganization",
+        "@id": "https://www.northernmedical.org/#organization",
+        "name": "Northern Medical Center",
+        "url": "https://www.northernmedical.org/"
+      },
+      "knowsAbout": [
+        "Biostatistics",
+        "Clinical artificial intelligence",
+        "Medical imaging",
+        "Quantitative PET",
+        "Immunogenomics",
+        "Population health evidence",
+        "Mental health research",
+        "Whole-person health",
+        "Reproducible research"
+      ],
+      "sameAs": [
+        "https://github.com/DataCenter-NMC"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://datacenter-nmc.github.io/#website",
+      "url": "https://datacenter-nmc.github.io/",
+      "name": "Innovation Center, Northern Medical Center",
+      "description": "An interdisciplinary data and artificial intelligence research unit within Northern Medical Center, with projects conducted in collaboration with Northern Medical Research Foundation.",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://datacenter-nmc.github.io/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://datacenter-nmc.github.io/research/pet-enigma-workflow/#webpage",
+      "url": "https://datacenter-nmc.github.io/research/pet-enigma-workflow/",
+      "name": "Quantitative PET & Spatial Transcriptomics Workflow | Innovation Center, Northern Medical Center",
+      "description": "Contributor-developed methodological workflow example linking PETSurfer, bloodstream, kinfitr MA1 kinetic modeling, ENIGMA mapping, and Allen Human Brain Atlas PTGS1 spatial correlation.",
+      "isPartOf": {
+        "@id": "https://datacenter-nmc.github.io/#website"
+      },
+      "about": {
+        "@id": "https://datacenter-nmc.github.io/#organization"
+      },
+      "dateModified": "2026-12-04",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://datacenter-nmc.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research",
+          "item": "https://datacenter-nmc.github.io/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PET & Spatial Workflow",
+          "item": "https://datacenter-nmc.github.io/research/pet-enigma-workflow/"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://datacenter-nmc.github.io/#ian-liu",
+      "name": "Ian Liu",
+      "url": "https://datacenter-nmc.github.io/people/#ian-liu",
+      "image": "https://datacenter-nmc.github.io/assets/people/ian-liu.jpg",
+      "jobTitle": "Lead contributor",
+      "description": "Biomedical data science researcher working across biostatistics, medical imaging, explainable AI, spatial data, and reproducible research.",
+      "affiliation": {
+        "@id": "https://datacenter-nmc.github.io/#organization"
+      },
+      "sameAs": [
+        "https://ianyliu.github.io/",
+        "https://www.linkedin.com/in/iantheliu/",
+        "https://scholar.google.com/citations?hl=en&tzom=240&user=FOOA3twAAAAJ&inst=7213243471243491304"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://datacenter-nmc.github.io/research/pet-enigma-workflow/#techarticle",
+      "headline": "Quantitative PET & Spatial Transcriptomics Workflow | Innovation Center, Northern Medical Center",
+      "description": "Contributor-developed methodological workflow example linking PETSurfer, bloodstream, kinfitr MA1 kinetic modeling, ENIGMA mapping, and Allen Human Brain Atlas PTGS1 spatial correlation.",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@id": "https://datacenter-nmc.github.io/#ian-liu"
+      },
+      "url": "https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use"
+    }
+  ]
+}
+  </script>
+</head>
+<body data-route="/research/pet-enigma-workflow/">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Innovation Center, Northern Medical Center home">
+        <picture><source srcset="/assets/brand/nmc-innovation-mark.webp" type="image/webp"><img src="/assets/brand/nmc-innovation-mark.png" alt="" width="168" height="168" loading="eager" decoding="async"></picture>
+        <span class="brand-name">
+          <strong>Innovation Center</strong>
+          <span>Northern Medical Center</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-dialog" aria-label="Open navigation">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul><li><a class="is-active" href="/research/" aria-current="page">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+      </nav>
+    </div>
+    <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
+  </header>
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" aria-label="Site navigation" closedby="any">
+    <div class="mobile-nav-surface">
+      <div class="mobile-nav-head">
+        <span class="mobile-nav-label">Innovation Center · Northern Medical Center</span>
+        <button type="button" class="dialog-close" aria-label="Close navigation" autofocus>&#10005;</button>
+      </div>
+      <ul class="mobile-nav-links"><li><a class="is-active" href="/research/" aria-current="page">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+    </div>
+  </dialog>
+  <main id="main-content" tabindex="-1">
+
+    <section class="page-hero" id="top">
+      <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/research/">Research</a></li><li aria-current="page">PET &amp; Spatial Workflow</li></ol></nav>
+        <div class="case-hero-meta">
+          <p class="eyebrow">Methodological Workflow Example · Neuroimaging</p>
+          <span class="badge badge-contributor-method">Contributor Method</span>
+        </div>
+        <h1>Quantitative PET &amp; Spatial Transcriptomics Workflow</h1>
+        <p class="hero-lead">A contributor-developed methodological pipeline example demonstrating how dynamic PET kinetic quantification can be connected reproducibly to cortical/subcortical surface mapping and Allen Human Brain Atlas (AHBA) spatial gene expression.</p>
+        <p class="contributor-byline">Contributor-developed workflow by <a href="/people/#ian-liu">Ian Liu</a>.</p>
+        <div class="status-callout">
+          <p>Methodological scope notice: Maintained in example-ENIGMA-Vt-Use strictly as an illustrative contributor workflow example. It is not a clinical validation study, a disease-specific biological finding, or a validated cellular deconvolution method.</p>
+          <p class="mono-meta">Pinned commit: <code>9354b9667e4c4bbb371fef30f5efbec639325a49</code></p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use" rel="noopener noreferrer">Inspect workflow repository &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-soft">
+      <div class="shell">
+        <figure class="diagram-frame">
+          <a class="figure-zoom-link" href="/assets/diagrams/pet-enigma-pipeline.svg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge PET and spatial transcriptomics workflow diagram (SVG)">
+            <img src="/assets/diagrams/pet-enigma-pipeline.svg" alt="Six-stage methodological workflow schematic: PETSurfer regional time-activity curves and bloodstream arterial input function feed kinfitr MA1 kinetic modeling to compute regional V_T and subject Z-scores, mapped via ENIGMA and tested against Allen Human Brain Atlas PTGS1 expression via Spearman rank correlation" width="1120" height="430" loading="eager" decoding="async">
+          </a>
+          <figcaption>
+            <p class="figure-caption-text">Original workflow schematic for example-ENIGMA-Vt-Use (commit 9354b96): PETSurfer ROI time-activity curves and bloodstream arterial input modeling feed kinfitr MA1 V_T estimation, ENIGMA brain mapping, and AHBA PTGS1 Spearman correlation.</p>
+            <p class="figure-meta-links">
+              <span class="mono-meta">Original schematic (SVG)</span>
+              <span class="figure-action-links">
+                <a class="figure-enlarge-link" href="/assets/diagrams/pet-enigma-pipeline.svg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure: PET and spatial transcriptomics workflow diagram (SVG)">Enlarge figure <span aria-hidden="true">&#8599;</span></a>
+              </span>
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell split-editorial">
+        <div>
+          <p class="section-label">Methodological Stages</p>
+          <h2>From regional time-activity curves to spatial gene correlation.</h2>
+          <ol class="pipeline-steps-list"><li class="pipeline-step-row">
+        <span class="mono-meta">01 · PETSurfer</span>
+        <div>
+          <h3>Regional Time-Activity Curve (TAC) Extraction</h3>
+          <p>FreeSurfer/PETSurfer parcellation aligns dynamic PET frames to anatomical regions of interest (Desikan-Killiany cortical and subcortical ROIs) to extract regional time-activity curves.</p>
+        </div>
+      </li><li class="pipeline-step-row">
+        <span class="mono-meta">02 · bloodstream</span>
+        <div>
+          <h3>Arterial Input Function Configuration</h3>
+          <p>Configures blood and plasma radioactivity curves, parent fraction modeling, and delay handling in a structured, reproducible input-function pipeline.</p>
+        </div>
+      </li><li class="pipeline-step-row">
+        <span class="mono-meta">03 · kinfitr (MA1)</span>
+        <div>
+          <h3>Multilinear Analysis 1 Kinetic Modeling</h3>
+          <p>Fits the Ichise Multilinear Analysis 1 (MA1) model across regional TACs and arterial input functions to estimate regional total distribution volume (V_T).</p>
+        </div>
+      </li><li class="pipeline-step-row">
+        <span class="mono-meta">04 · Normalization</span>
+        <div>
+          <h3>Regional V_T &amp; Subject-Level Z-Scores</h3>
+          <p>Summarizes regional V_T estimates and computes standardized within-subject or reference Z-score spatial profiles for downstream regional comparison.</p>
+        </div>
+      </li><li class="pipeline-step-row">
+        <span class="mono-meta">05 · ENIGMA</span>
+        <div>
+          <h3>Standardized Cortical &amp; Subcortical Mapping</h3>
+          <p>Projects parcellated regional estimates into ENIGMA-compatible anatomical templates to support standardized surface visualization and parcellation alignment.</p>
+        </div>
+      </li><li class="pipeline-step-row">
+        <span class="mono-meta">06 · AHBA · Spearman</span>
+        <div>
+          <h3>Spatial Correlation with AHBA PTGS1 Expression</h3>
+          <p>Evaluates non-parametric Spearman rank correlation between regional PET binding patterns and normative Allen Human Brain Atlas PTGS1 transcript expression as a methodological demonstration.</p>
+        </div>
+      </li></ol>
+        </div>
+        <aside class="boundaries-box">
+          <h3>Interpretation Boundaries</h3>
+          <ul class="bullet-list">
+            <li>Contributor-developed methodological example only; demonstrates software interoperability rather than clinical or diagnostic performance.</li><li>Spatial correlation against normative Allen Human Brain Atlas donor post-mortem expression is ecological and exploratory—not validated cellular deconvolution or causal target proof.</li><li>Independent prospective imaging cohorts, test-retest reliability checks, and clinical covariates are required before any biological or translational claims.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer dark-surface">
+    <div class="shell footer-shell">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <picture><source srcset="/assets/brand/nmc-logo.webp" type="image/webp"><img src="/assets/brand/nmc-logo.png" alt="Northern Medical Center" width="480" height="126" loading="lazy" decoding="async"></picture>
+          <p class="footer-tagline">Innovation Center · Northern Medical Center</p>
+          <p class="footer-entity">
+            Part of <a href="https://www.northernmedical.org/" rel="noopener noreferrer">Northern Medical Center</a>;
+            collaborating with <a href="https://nmresearchfoundation.org/" rel="noopener noreferrer">Northern Medical Research Foundation</a>.
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <div class="footer-col">
+        <h2>Portfolio</h2>
+        <ul>
+          <li><a href="/research/">Research overview</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/research/comparative-immunogenomics/">Comparative Immunogenomics</a></li><li><a href="/research/pet-enigma-workflow/">PET &amp; Spatial Workflow</a></li>
+        </ul>
+      </div><div class="footer-col">
+        <h2>Center</h2>
+        <ul>
+          <li><a href="/publications/">Publications</a></li><li><a href="/news/">News &amp; recognition</a></li><li><a href="/people/">People</a></li><li><a href="/collaborate/">Collaborate</a></li>
+        </ul>
+      </div><div class="footer-col">
+        <h2>Verified External</h2>
+        <ul>
+          <li><a href="https://www.northernmedical.org/" rel="noopener noreferrer">Northern Medical Center <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://nmresearchfoundation.org/" rel="noopener noreferrer">Northern Medical Research Foundation <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://github.com/DataCenter-NMC" rel="noopener noreferrer">DataCenter-NMC GitHub <span aria-hidden="true">&#8599;</span></a></li>
+        </ul>
+      </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-note">Research and informational content only; not medical advice. Do not submit personal health information through this website. References to outside organizations do not imply endorsement.</p>
+        <div class="footer-meta">
+          <a href="#top">Back to top &#8593;</a>
+          <span>&copy; 2026 Northern Medical Center</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

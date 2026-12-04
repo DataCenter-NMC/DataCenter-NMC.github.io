@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Comparative Immunogenomics | Innovation Center, Northern Medical Center",
+    "description": "Open reproducible computational study of immune transcriptional and regulatory programs across acute COVID-19 and multiple sclerosis cohorts (336 unique audited donors, 215 primary participants).",
+    "ogTitle": "Comparative Immunogenomics (COVID-19 & Multiple Sclerosis) | Innovation Center, Northern Medical Center",
+    "ogDescription": "Open Study (Not Peer-Reviewed): Donor-level analysis of E-MTAB-10026, GSE144744, and GSE137143 accounting for single-cell and sorted-cell bulk transcriptomic modalities.",
+    "ogImage": {
+      "src": "assets/og/og-immunogenomics.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Comparative Immunogenomics — Open Computational Study across COVID-19 and Multiple Sclerosis"
+    }
+  },
+  "header": {
+    "eyebrow": "Open Computational Study · Transcriptomics",
+    "heading": "Comparative Immunogenomics across COVID-19 and Multiple Sclerosis",
+    "lead": "A reproducible donor-level synthesis examining immune transcriptional programs, regulatory footprints, and cross-cohort replicability across acute COVID-19 and multiple sclerosis cohorts while explicitly accounting for measurement-modality and study-design differences.",
+    "badge": {
+      "label": "Open Study · Not Peer-Reviewed",
+      "variant": "open-study"
+    },
+    "statusNotice": "Publication status: This is an open, reproducible computational study and public technical report hosted on GitHub. It has not undergone formal peer review and should not be interpreted as establishing causal mechanisms or validated clinical biomarkers.",
+    "commitSha": "88b9af7df27cd49f78bad5d250e6b701d02aacf0",
+    "repoUrl": "https://github.com/DataCenter-NMC/comparative-immunogenomics",
+    "licensing": {
+      "commitSha": "368734bf865bee5b066ea2aef4440f0b086a82f1",
+      "softwareLicenseUrl": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/368734bf865bee5b066ea2aef4440f0b086a82f1/LICENSE",
+      "figureLicenseUrl": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/368734bf865bee5b066ea2aef4440f0b086a82f1/FIGURE-LICENSE.md",
+      "ccByUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "scopeSummary": "Adopted licensing (commit 368734b): MIT for original project software; CC BY 4.0 specifically for Figures 1, 4, and 5 at pinned scientific revision 88b9af7 (unmodified). Other figures, reports, result tables, and third-party datasets are not covered by this grant and retain their own terms."
+    },
+    "reportLinks": [
+      {
+        "label": "Executive brief (HTML at pinned commit)",
+        "href": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_executive_brief.html"
+      },
+      {
+        "label": "Full technical report (HTML at pinned commit)",
+        "href": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_report.html"
+      }
+    ]
+  },
+  "cohortSummaryHeading": "336 unique audited donors (215 primary participants) across three public cohorts.",
+  "cohortSummaryLead": "Donor-level accounting reconciles primary versus secondary strata and keeps single-cell PBMC and sorted-cell bulk RNA-seq cohorts explicitly separated by assay modality.",
+  "cohorts": [
+    {
+      "accession": "E-MTAB-10026",
+      "condition": "Acute COVID-19",
+      "modality": "PBMC scRNA-seq",
+      "sampleSummary": "Single-cell peripheral blood mononuclear cells from hospitalized COVID-19 patients and healthy controls aggregated strictly at the donor level."
+    },
+    {
+      "accession": "GSE144744",
+      "condition": "Multiple Sclerosis (RRMS)",
+      "modality": "PBMC scRNA-seq",
+      "sampleSummary": "Primary stratum of 11 vs. 11 treatment-naive female relapsing-remitting MS and healthy controls, alongside a secondary stratum of 20 vs. 21 participants."
+    },
+    {
+      "accession": "GSE137143",
+      "condition": "Multiple Sclerosis",
+      "modality": "Sorted-cell bulk RNA-seq",
+      "sampleSummary": "Sorted immune populations (CD4+ T cells, CD8+ T cells, and CD14+ monocytes) providing cell-type-resolved bulk transcriptomic contrast."
+    }
+  ],
+  "figureKeyNotes": {
+    "heading": "Key interpretive notes before reading the figures",
+    "items": [
+      "Gene-level agreement across the two multiple sclerosis assay modalities (PBMC scRNA-seq in GSE144744 vs. sorted-cell bulk RNA-seq in GSE137143) was weak.",
+      "The bidirectional 93.5% and 94.7% label-transfer agreement in Figure 5 refers to six matched immune lineages, rather than clinical classification performance."
+    ]
+  },
+  "figures": [
+    {
+      "src": "assets/immunogenomics/fig1_v2_study_design_three_cohorts.png",
+      "repoPath": "figures/v2_main/fig1_v2_study_design_three_cohorts.png",
+      "figureNumber": "1",
+      "statusNote": "Open reproducible study (not peer-reviewed) · Unmodified PNG from pinned commit 88b9af7",
+      "attribution": "Comparative Immune Transcriptional and Regulatory Landscapes in COVID-19 and Multiple Sclerosis (DataCenter-NMC, 2026), Figure 1, revision 88b9af7df27cd49f78bad5d250e6b701d02aacf0 (unmodified). Licensed under CC BY 4.0; open reproducible study (not peer-reviewed).",
+      "title": "Figure 1 — Three-Cohort Study Design & Reconciled Donor Accounting",
+      "width": 2960,
+      "height": 3000,
+      "alt": "Four-panel scientific figure illustrating the three-cohort comparative immunogenomics design: workflow schematic, reconciled accounting of 336 unique donors and 215 primary participants, donor age distributions, and PBMC lineage composition",
+      "caption": "Unmodified Figure 1 from the pinned repository commit (88b9af7): analytical workflow across E-MTAB-10026, GSE144744, and GSE137143, reconciled donor accounting (336 unique donors; 215 primary participants), age distributions, and single-cell PBMC composition."
+    },
+    {
+      "src": "assets/immunogenomics/fig4_v2_pathway_landscapes_gsva_progeny.png",
+      "repoPath": "figures/v2_main/fig4_v2_pathway_landscapes_gsva_progeny.png",
+      "figureNumber": "4",
+      "statusNote": "Open reproducible study (not peer-reviewed) · Unmodified PNG from pinned commit 88b9af7",
+      "attribution": "Comparative Immune Transcriptional and Regulatory Landscapes in COVID-19 and Multiple Sclerosis (DataCenter-NMC, 2026), Figure 4, revision 88b9af7df27cd49f78bad5d250e6b701d02aacf0 (unmodified). Licensed under CC BY 4.0; open reproducible study (not peer-reviewed).",
+      "title": "Figure 4 — Donor-Level Pathway Landscapes, PROGENy Footprints & Evidence Tiering",
+      "width": 2960,
+      "height": 3840,
+      "alt": "Four-panel figure displaying donor-level GSVA effects across four cohort strata, PROGENy signaling footprints, MS CD14+ monocyte highlights labeled single-cohort comparison, and two-dimensional evidence tiering across findings T1 through T5",
+      "caption": "Unmodified Figure 4 from the pinned repository commit (88b9af7): donor-level GSVA and PROGENy pathway landscapes paired with an explicit two-dimensional evidence-tier framework separating single-cohort signals from cross-cohort corroborated patterns."
+    },
+    {
+      "src": "assets/immunogenomics/fig5_v2_cross_cohort_replicability_ucell.png",
+      "repoPath": "figures/v2_main/fig5_v2_cross_cohort_replicability_ucell.png",
+      "figureNumber": "5",
+      "statusNote": "Open reproducible study (not peer-reviewed) · Unmodified PNG from pinned commit 88b9af7",
+      "attribution": "Comparative Immune Transcriptional and Regulatory Landscapes in COVID-19 and Multiple Sclerosis (DataCenter-NMC, 2026), Figure 5, revision 88b9af7df27cd49f78bad5d250e6b701d02aacf0 (unmodified). Licensed under CC BY 4.0; open reproducible study (not peer-reviewed).",
+      "title": "Figure 5 — Bidirectional Cross-Cohort Reference Mapping & Replicability",
+      "width": 2960,
+      "height": 3360,
+      "alt": "Four-panel figure showing bidirectional Seurat v5 UMAP reference projections, row-normalized label-transfer confusion matrices at 93.5% and 94.7% agreement, donor-level agreement intervals, and MetaNeighbor diagonal AUROC values between 0.907 and 1.000",
+      "caption": "Unmodified Figure 5 from the pinned repository commit (88b9af7): bidirectional Seurat v5 reference projection, matched 6-population label-transfer agreement (93.5% and 94.7%), and MetaNeighbor replicability across immune lineages."
+    }
+  ],
+  "findingsAndCaveats": {
+    "heading": "Why modality alignment and evidence tiering matter.",
+    "methodsSummary": [
+      "All single-cell analyses aggregate counts and pathway scores (GSVA, PROGENy, UCell) at the biological donor level rather than treating individual cells as independent replicates.",
+      "Bidirectional Seurat v5 reference mapping and MetaNeighbor AUROC quantify how reliably canonical PBMC lineages align across independent COVID-19 and MS single-cell datasets.",
+      "Findings are stratified into explicit evidence tiers (T1–T5) distinguishing within-cohort robustness from cross-cohort corroboration rather than listing raw differentially expressed gene counts without context."
+    ],
+    "modalityCaveats": [
+      "Primary gene-level concordance between single-cell PBMC (GSE144744) and sorted-cell bulk RNA-seq (GSE137143) in multiple sclerosis is weak, underscoring how cell composition, sorting protocols, and assay sensitivity shape transcriptomic readouts.",
+      "Cohort demographics, treatment exposure across primary versus secondary strata, and acute infection versus chronic autoimmune dynamics differ substantially across studies and preclude causal claims.",
+      "Observed pathway or regulatory signatures require independent prospective validation before any diagnostic or therapeutic interpretation."
+    ]
+  }
+}
