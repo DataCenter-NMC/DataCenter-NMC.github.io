@@ -518,6 +518,7 @@ export function renderImmunogenomics(site, data, resolver) {
     )
     .join("");
 
+  const licensing = data.header.licensing;
   const figuresHtml = data.figures
     .filter((fig) => resolver.exists(fig.src))
     .map((fig) => {
@@ -525,6 +526,11 @@ export function renderImmunogenomics(site, data, resolver) {
       const pinnedSourceUrl = fig.repoPath
         ? `${data.header.repoUrl}/blob/${data.header.commitSha}/${fig.repoPath}`
         : data.header.repoUrl;
+      const licenseLinks = licensing
+        ? `
+              <a href="${escapeHtml(licensing.ccByUrl)}" target="_blank" rel="noopener noreferrer">CC BY 4.0 <span aria-hidden="true">&#8599;</span></a>
+              <a href="${escapeHtml(licensing.figureLicenseUrl)}" target="_blank" rel="noopener noreferrer">Figure license terms (${escapeHtml(licensing.commitSha.slice(0, 7))}) <span aria-hidden="true">&#8599;</span></a>`
+        : "";
       return `<figure class="study-figure">
         <a class="figure-zoom-link" href="${escapeHtml(figUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution PNG for ${escapeHtml(fig.title)}">
           <img src="${escapeHtml(figUrl)}" alt="${escapeHtml(fig.alt)}" width="${escapeHtml(fig.width)}" height="${escapeHtml(fig.height)}" loading="lazy" decoding="async">
@@ -532,10 +538,10 @@ export function renderImmunogenomics(site, data, resolver) {
         <figcaption>
           <p class="figure-caption-text"><strong>${escapeHtml(fig.title)}</strong> — ${escapeHtml(fig.caption)}</p>
           <p class="figure-meta-links">
-            <span class="mono-meta">${escapeHtml(fig.statusNote || "Open reproducible study (not peer-reviewed)")}</span>
+            <span class="mono-meta">${escapeHtml(fig.attribution || fig.statusNote || "Open reproducible study (not peer-reviewed)")}</span>
             <span class="figure-action-links">
               <a href="${escapeHtml(figUrl)}" target="_blank" rel="noopener noreferrer">View full-resolution PNG <span aria-hidden="true">&#8599;</span></a>
-              <a href="${escapeHtml(pinnedSourceUrl)}" target="_blank" rel="noopener noreferrer">Pinned source (${escapeHtml(data.header.commitSha.slice(0, 7))}) <span aria-hidden="true">&#8599;</span></a>
+              <a href="${escapeHtml(pinnedSourceUrl)}" target="_blank" rel="noopener noreferrer">Pinned source (${escapeHtml(data.header.commitSha.slice(0, 7))}) <span aria-hidden="true">&#8599;</span></a>${licenseLinks}
             </span>
           </p>
         </figcaption>
@@ -555,7 +561,12 @@ export function renderImmunogenomics(site, data, resolver) {
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
         <div class="status-callout">
           <p>${escapeHtml(data.header.statusNotice)}</p>
-          <p class="mono-meta">Pinned commit: <code>${escapeHtml(data.header.commitSha)}</code></p>
+          <p class="mono-meta">Pinned scientific revision: <code>${escapeHtml(data.header.commitSha)}</code></p>
+          ${
+            licensing
+              ? `<p class="mono-meta">${escapeHtml(licensing.scopeSummary)} <a href="${escapeHtml(licensing.softwareLicenseUrl)}" target="_blank" rel="noopener noreferrer">MIT software license &#8599;</a> · <a href="${escapeHtml(licensing.figureLicenseUrl)}" target="_blank" rel="noopener noreferrer">CC BY 4.0 figure terms &#8599;</a></p>`
+              : ""
+          }
         </div>
         <div class="hero-actions">
           <a class="button button-primary" href="${escapeHtml(data.header.repoUrl)}" rel="noopener noreferrer">View GitHub repository &#8599;</a>

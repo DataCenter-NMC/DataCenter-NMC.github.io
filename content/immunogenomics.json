@@ -22,6 +22,13 @@
     "statusNotice": "Epistemic status: This is an open, reproducible computational study and public technical report hosted on GitHub. It has not undergone formal peer review and should not be interpreted as establishing causal mechanisms or validated clinical biomarkers.",
     "commitSha": "88b9af7df27cd49f78bad5d250e6b701d02aacf0",
     "repoUrl": "https://github.com/DataCenter-NMC/comparative-immunogenomics",
+    "licensing": {
+      "commitSha": "368734bf865bee5b066ea2aef4440f0b086a82f1",
+      "softwareLicenseUrl": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/368734bf865bee5b066ea2aef4440f0b086a82f1/LICENSE",
+      "figureLicenseUrl": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/368734bf865bee5b066ea2aef4440f0b086a82f1/FIGURE-LICENSE.md",
+      "ccByUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "scopeSummary": "Adopted licensing (commit 368734b): MIT for original project software; CC BY 4.0 specifically for Figures 1, 4, and 5 at pinned scientific revision 88b9af7 (unmodified). Other figures, reports, result tables, and third-party datasets are not covered by this grant and retain their own terms."
+    },
     "reportLinks": [
       {
         "label": "Executive brief (HTML at pinned commit)",
@@ -59,7 +66,9 @@
     {
       "src": "assets/immunogenomics/fig1_v2_study_design_three_cohorts.png",
       "repoPath": "figures/v2_main/fig1_v2_study_design_three_cohorts.png",
+      "figureNumber": "1",
       "statusNote": "Open reproducible study (not peer-reviewed) · Unmodified PNG from pinned commit 88b9af7",
+      "attribution": "Comparative Immune Transcriptional and Regulatory Landscapes in COVID-19 and Multiple Sclerosis (DataCenter-NMC, 2026), Figure 1, revision 88b9af7df27cd49f78bad5d250e6b701d02aacf0 (unmodified). Licensed under CC BY 4.0; open reproducible study (not peer-reviewed).",
       "title": "Figure 1 — Three-Cohort Study Design & Reconciled Donor Accounting",
       "width": 2960,
       "height": 3000,
@@ -69,7 +78,9 @@
     {
       "src": "assets/immunogenomics/fig4_v2_pathway_landscapes_gsva_progeny.png",
       "repoPath": "figures/v2_main/fig4_v2_pathway_landscapes_gsva_progeny.png",
+      "figureNumber": "4",
       "statusNote": "Open reproducible study (not peer-reviewed) · Unmodified PNG from pinned commit 88b9af7",
+      "attribution": "Comparative Immune Transcriptional and Regulatory Landscapes in COVID-19 and Multiple Sclerosis (DataCenter-NMC, 2026), Figure 4, revision 88b9af7df27cd49f78bad5d250e6b701d02aacf0 (unmodified). Licensed under CC BY 4.0; open reproducible study (not peer-reviewed).",
       "title": "Figure 4 — Donor-Level Pathway Landscapes, PROGENy Footprints & Evidence Tiering",
       "width": 2960,
       "height": 3840,
@@ -79,7 +90,9 @@
     {
       "src": "assets/immunogenomics/fig5_v2_cross_cohort_replicability_ucell.png",
       "repoPath": "figures/v2_main/fig5_v2_cross_cohort_replicability_ucell.png",
+      "figureNumber": "5",
       "statusNote": "Open reproducible study (not peer-reviewed) · Unmodified PNG from pinned commit 88b9af7",
+      "attribution": "Comparative Immune Transcriptional and Regulatory Landscapes in COVID-19 and Multiple Sclerosis (DataCenter-NMC, 2026), Figure 5, revision 88b9af7df27cd49f78bad5d250e6b701d02aacf0 (unmodified). Licensed under CC BY 4.0; open reproducible study (not peer-reviewed).",
       "title": "Figure 5 — Bidirectional Cross-Cohort Reference Mapping & Replicability",
       "width": 2960,
       "height": 3360,
