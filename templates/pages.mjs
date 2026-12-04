@@ -467,7 +467,7 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
             <p class="figure-meta-links">
               <span class="mono-meta">Original schematic (SVG)</span>
               <span class="figure-action-links">
-                <a class="figure-enlarge-link" href="${escapeHtml(diagramSrc)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Diagnostic Odyssey system architecture diagram (SVG)">Enlarge figure <span aria-hidden="true">&#8599;</span></a>
+                <a class="figure-enlarge-link" href="${escapeHtml(diagramSrc)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure: Diagnostic Odyssey system architecture diagram (SVG)">Enlarge figure <span aria-hidden="true">&#8599;</span></a>
               </span>
             </p>
           </figcaption>
@@ -720,7 +720,7 @@ export function renderPetEnigma(site, data) {
             <p class="figure-meta-links">
               <span class="mono-meta">Original schematic (SVG)</span>
               <span class="figure-action-links">
-                <a class="figure-enlarge-link" href="${escapeHtml(toRootPath(data.diagram.src))}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge PET and spatial transcriptomics workflow diagram (SVG)">Enlarge figure <span aria-hidden="true">&#8599;</span></a>
+                <a class="figure-enlarge-link" href="${escapeHtml(toRootPath(data.diagram.src))}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure: PET and spatial transcriptomics workflow diagram (SVG)">Enlarge figure <span aria-hidden="true">&#8599;</span></a>
               </span>
             </p>
           </figcaption>
