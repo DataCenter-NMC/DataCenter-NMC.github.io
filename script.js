@@ -1,140 +1,169 @@
+document.documentElement.classList.replace("no-js", "js");
+
 const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector(".nav-toggle");
-const nav = document.querySelector("#site-nav");
-const year = document.querySelector("[data-year]");
-const navLabel = navToggle?.querySelector(".sr-only");
+const mobileDialog = document.getElementById("mobile-nav-dialog");
+const closeDialogBtn = mobileDialog?.querySelector(".dialog-close");
 const scrollProgress = document.querySelector("[data-scroll-progress]");
-const backgroundContent = document.querySelectorAll("main, .site-footer");
-const sectionLinks = [...(nav?.querySelectorAll('a[href^="#"]') ?? [])];
-const trackedSections = sectionLinks
-  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
-  .filter(({ section }) => section && section.id !== "top");
 
-if (year) {
-  year.textContent = new Date().getFullYear();
+/* Cached scrollable height updated via ResizeObserver (zero forced reflow on scroll) */
+let cachedScrollableHeight = Math.max(
+  0,
+  document.documentElement.scrollHeight - window.innerHeight
+);
+
+const updateScrollMetrics = () => {
+  cachedScrollableHeight = Math.max(
+    0,
+    document.documentElement.scrollHeight - window.innerHeight
+  );
+};
+
+if ("ResizeObserver" in window) {
+  const resizeObserver = new ResizeObserver(updateScrollMetrics);
+  resizeObserver.observe(document.documentElement);
 }
 
-const updateScrollState = () => {
-  header?.classList.toggle("is-scrolled", window.scrollY > 12);
-
-  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+const applyScrollVisuals = () => {
+  const y = window.scrollY;
+  header?.classList.toggle("is-scrolled", y > 12);
+  const progress =
+    cachedScrollableHeight > 0 ? Math.min(y / cachedScrollableHeight, 1) : 0;
   scrollProgress?.style.setProperty("--scroll-progress", progress.toFixed(4));
-
-  const marker =
-    window.scrollY + (header?.offsetHeight ?? 0) + Math.min(window.innerHeight * 0.28, 240);
-  let activeSection = null;
-
-  trackedSections.forEach(({ section }) => {
-    if (section.offsetTop <= marker) activeSection = section.id;
-  });
-
-  trackedSections.forEach(({ link, section }) => {
-    const active = section.id === activeSection;
-    link.classList.toggle("is-active", active);
-
-    if (active) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
 };
 
-let scrollFrame = null;
-
+let scrollRaf = null;
 const requestScrollUpdate = () => {
-  if (scrollFrame !== null) return;
-
-  scrollFrame = window.requestAnimationFrame(() => {
-    updateScrollState();
-    scrollFrame = null;
+  if (scrollRaf !== null) return;
+  scrollRaf = window.requestAnimationFrame(() => {
+    applyScrollVisuals();
+    scrollRaf = null;
   });
 };
 
-const setNavigation = (open) => {
-  nav?.classList.toggle("is-open", open);
-  document.body.classList.toggle("nav-open", open);
-  navToggle?.setAttribute("aria-expanded", String(open));
-  backgroundContent.forEach((element) => element.toggleAttribute("inert", open));
-
-  if (navLabel) {
-    navLabel.textContent = open ? "Close navigation" : "Open navigation";
-  }
-
-  if (open) {
-    nav?.querySelector("a")?.focus();
-  }
-};
-
-updateScrollState();
+applyScrollVisuals();
 window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-
-navToggle?.addEventListener("click", () => {
-  setNavigation(navToggle.getAttribute("aria-expanded") !== "true");
-});
-
-nav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setNavigation(false));
-});
-
-document.addEventListener("keydown", (event) => {
-  const navigationOpen = navToggle?.getAttribute("aria-expanded") === "true";
-
-  if (!navigationOpen) return;
-
-  if (event.key === "Escape") {
-    setNavigation(false);
-    navToggle?.focus();
-    return;
-  }
-
-  if (event.key === "Tab" && navToggle && nav) {
-    const focusableItems = [navToggle, ...nav.querySelectorAll("a")].filter(
-      (element) => !element.hasAttribute("disabled")
-    );
-    const firstItem = focusableItems[0];
-    const lastItem = focusableItems.at(-1);
-
-    if (event.shiftKey && document.activeElement === firstItem) {
-      event.preventDefault();
-      lastItem?.focus();
-    } else if (!event.shiftKey && document.activeElement === lastItem) {
-      event.preventDefault();
-      firstItem?.focus();
-    }
-  }
-});
-
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 820) setNavigation(false);
+  updateScrollMetrics();
+  if (window.innerWidth > 820 && mobileDialog?.open) {
+    mobileDialog.close();
+  }
   requestScrollUpdate();
 });
 
-const initializeReveals = () => {
-  const revealTargets = document.querySelectorAll(".reveal");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Accessible Mobile Navigation <dialog> */
+if (navToggle && mobileDialog && typeof mobileDialog.showModal === "function") {
+  navToggle.addEventListener("click", () => {
+    if (mobileDialog.open) {
+      mobileDialog.close();
+      return;
+    }
+    mobileDialog.showModal();
+    navToggle.setAttribute("aria-expanded", "true");
+  });
 
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    revealTargets.forEach((target) => target.classList.add("is-visible"));
+  closeDialogBtn?.addEventListener("click", () => {
+    mobileDialog.close();
+  });
+
+  mobileDialog.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (mobileDialog.open) mobileDialog.close();
+    });
+  });
+
+  mobileDialog.addEventListener("close", () => {
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.focus();
+  });
+
+  /* Light-dismiss fallback for browsers without closedby="any" */
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    let pointerStartedOutside = false;
+    mobileDialog.addEventListener("pointerdown", (event) => {
+      pointerStartedOutside = event.target === mobileDialog;
+    });
+    mobileDialog.addEventListener("pointerup", (event) => {
+      if (pointerStartedOutside && event.target === mobileDialog) {
+        mobileDialog.close();
+      }
+      pointerStartedOutside = false;
+    });
+  }
+}
+
+/* Interactive Evidence-to-Decision Architecture Tabs */
+document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const container = tablist.closest("[data-arch-explorer]") || document;
+
+  const activateTab = (nextTab, focus = false) => {
+    tabs.forEach((tab) => {
+      const selected = tab === nextTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panelId = tab.getAttribute("aria-controls");
+      const panel = panelId ? container.querySelector(`#${panelId}`) : null;
+      if (panel) {
+        panel.hidden = !selected;
+      }
+    });
+    if (focus) nextTab.focus();
+    nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab, false));
+
+    tab.addEventListener("keydown", (event) => {
+      let targetIndex = null;
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+        targetIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+        targetIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        targetIndex = 0;
+      } else if (event.key === "End") {
+        targetIndex = tabs.length - 1;
+      }
+      if (targetIndex !== null) {
+        event.preventDefault();
+        activateTab(tabs[targetIndex], true);
+      }
+    });
+  });
+});
+
+/* Subtle Non-Hiding Scroll Reveal */
+const initializeReveals = () => {
+  const targets = [...document.querySelectorAll(".reveal")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion || !("IntersectionObserver" in window) || targets.length === 0) {
     return;
   }
 
-  try {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8%", threshold: 0.08 }
-    );
+  const vh = window.innerHeight;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -6%", threshold: 0.05 }
+  );
 
-    revealTargets.forEach((target) => observer.observe(target));
-    document.documentElement.classList.add("js");
-  } catch {
-    revealTargets.forEach((target) => target.classList.add("is-visible"));
-  }
+  targets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > vh) {
+      el.classList.add("will-reveal");
+      observer.observe(el);
+    } else {
+      el.classList.add("is-visible");
+    }
+  });
 };
 
 initializeReveals();
