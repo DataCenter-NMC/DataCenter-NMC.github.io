@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "title": "Diagnostic Odyssey | Innovation Center, Northern Medical Center",
+    "description": "Case study of Diagnostic Odyssey, First Place ($200,000) winner in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness under Northern Medical Research.",
+    "ogTitle": "Diagnostic Odyssey — 2026 TOPx Phase 2 First Place ($200,000) | Innovation Center, Northern Medical Center",
+    "ogDescription": "Evidence-linked decision-support prototype separating 21 national MEPS HC-256 Long COVID measures, 34 West Virginia HRSA/ACS indicators, and deterministic clinic pilot planning.",
+    "ogImage": {
+      "src": "assets/og/og-diagnostic-odyssey.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Diagnostic Odyssey — First Place ($200,000) in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness"
+    }
+  },
+  "header": {
+    "eyebrow": "Flagship Case Study · Cost of Illness Track",
+    "heading": "Diagnostic Odyssey",
+    "lead": "A public-data decision-support prototype designed to help health-system planners, state agencies, and clinical teams inspect the care-access, utilization, and economic burden of prolonged diagnostic journeys in invisible illness.",
+    "badge": {
+      "label": "Phase 2 First Place · $200,000",
+      "variant": "award"
+    },
+    "attributionVerbatim": "The Diagnostic Odyssey team, submitted under Northern Medical Research, won a First Place prize of $200,000 in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. We recognize Ian Liu as the project's principal contributor, alongside the contributions of the broader team.",
+    "announcementDate": "November 9, 2026"
+  },
+  "branding": {
+    "banner": {
+      "webp": "assets/diagnostic-odyssey/do-banner.webp",
+      "fallback": "assets/diagnostic-odyssey/do-banner.png",
+      "width": 954,
+      "height": 161,
+      "alt": "Diagnostic Odyssey horizontal project banner"
+    }
+  },
+  "problem": {
+    "heading": "Why prolonged diagnostic journeys are difficult to quantify cleanly.",
+    "paragraphs": [
+      "People living with invisible and complex multisystem conditions—including Long COVID—frequently navigate fragmented specialist referrals, high out-of-pocket costs, and uneven regional clinic capacity before receiving coordinated care. Yet policy and health-system planning teams rarely have a single place to inspect national survey estimates alongside local access constraints without conflating incompatible data sources.",
+      "Diagnostic Odyssey was built for the Cost of Illness challenge track of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. Rather than compressing disparate datasets into an opaque composite score, the prototype preserves strict epistemic boundaries across national survey evidence, statewide access indicators, and user-parameterized pilot planning."
+    ]
+  },
+  "architectureDiagram": {
+    "src": "assets/diagrams/diagnostic-odyssey-architecture.svg",
+    "width": 1120,
+    "height": 460,
+    "alt": "Schematic diagram showing strictly separated 21 AHRQ MEPS HC-256 national Long COVID measures and 34 West Virginia HRSA and Census ACS indicators feeding a deterministic Focused Clinic Pilot Planner, structured Data Requests, and exportable policy briefs",
+    "caption": "Evidence-to-decision flow in Diagnostic Odyssey: national MEPS estimates and statewide WV indicators remain strictly separated, feeding deterministic pilot scenario planning, structured data requests, and exportable briefs."
+  },
+  "evidenceLayers": [
+    {
+      "badge": {
+        "label": "Observed · Survey-Weighted",
+        "variant": "observed"
+      },
+      "source": "2024 AHRQ MEPS HC-256",
+      "title": "21 Reviewed National Long COVID Measures",
+      "scope": "Survey-weighted descriptive estimates for U.S. adults aged 18–64 comparing adults reporting Long COVID history against peers without Long COVID history, with 95% confidence intervals shown where reportable.",
+      "guardrails": [
+        "Explicitly descriptive and all-cause; estimates must not be interpreted as causal effects of Long COVID.",
+        "Work-loss variables are unavailable in this public release and are explicitly flagged rather than imputed.",
+        "Retains national survey weighting and never merges with state-level indicators."
+      ]
+    },
+    {
+      "badge": {
+        "label": "Context · Indicator",
+        "variant": "context"
+      },
+      "source": "HRSA & U.S. Census ACS",
+      "title": "34 Statewide West Virginia Context Indicators",
+      "scope": "Contextual indicators covering healthcare workforce availability, primary care and mental health shortage areas, rurality, broadband access, and socioeconomic factors across West Virginia.",
+      "guardrails": [
+        "Presented strictly as statewide environmental and access context, never blended with national MEPS rates.",
+        "Supports grounded planning discussions on regional capacity constraints without implying county-level Long COVID causal prevalence."
+      ]
+    },
+    {
+      "badge": {
+        "label": "Scenario · Deterministic",
+        "variant": "scenario"
+      },
+      "source": "User-Parameterized Model",
+      "title": "Focused Clinic Pilot Planner",
+      "scope": "Deterministic scenario modeling over user-adjusted assumptions for patient reach, clinical staffing capacity, visit cadence, and program operating costs, paired with one-way sensitivity analysis.",
+      "guardrails": [
+        "All scenario outputs are illustrative projections derived from explicit user inputs, not empirical trial or clinical outcomes.",
+        "One-way sensitivity ranges highlight which operational assumptions drive projected capacity and budget requirements."
+      ]
+    },
+    {
+      "badge": {
+        "label": "Context · Indicator",
+        "variant": "context"
+      },
+      "source": "Transparency & Literature",
+      "title": "Structured Data Requests & Optional Literature Grounding",
+      "scope": "Formalizes missing evidence (such as longitudinal work-loss or state-specific claims) into structured Data Requests and exportable decision briefs, with optional literature-grounded decision support in the architecture.",
+      "guardrails": [
+        "Public builds execute no on-site Gemini model calls; optional literature-grounded support remains cleanly decoupled and inactive in static public deployments.",
+        "Exports preserve source citations, denominators, and caveats alongside every figure."
+      ]
+    }
+  ],
+  "liveScreenshots": {
+    "note": "Captured directly from the public Diagnostic Odyssey web application (diagnostic-odyssey-psi.vercel.app). The prototype operates exclusively on public aggregate data and illustrative scenario inputs with zero protected health information (PHI).",
+    "desktop": {
+      "webp": "assets/diagnostic-odyssey/do-app-desktop.webp",
+      "fallback": "assets/diagnostic-odyssey/do-app-desktop.jpg",
+      "width": 1200,
+      "height": 750,
+      "alt": "Diagnostic Odyssey desktop application screenshot showing separated MEPS national evidence, West Virginia indicators, and deterministic pilot planner controls"
+    },
+    "mobile": {
+      "webp": "assets/diagnostic-odyssey/do-app-mobile.webp",
+      "fallback": "assets/diagnostic-odyssey/do-app-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "alt": "Diagnostic Odyssey mobile application screenshot displaying accessible evidence cards and scenario summaries"
+    }
+  },
+  "validationOutlook": {
+    "heading": "External Validation Outlook & Operational Boundaries",
+    "paragraphs": [
+      "As a public-data prototyping and decision-support tool built for the TOPx HHS Tech Sprint, Diagnostic Odyssey demonstrates how transparent evidence separation and deterministic planning can frame invisible-illness resource questions. It is not a clinical diagnostic instrument, medical device, or validated cost-effectiveness trial.",
+      "Moving from public-data prototyping toward health-system or state-agency deployment would require independent external validation across multiple stages: prospective partner-data linkage under IRB and data-use agreements, empirical measurement of clinic staffing throughput and patient-reported outcomes, longitudinal claims or employment-loss tracking to fill gaps absent in MEPS HC-256, and formal health-economic evaluation against real-world pilot cohorts."
+    ],
+    "boundaries": [
+      "Public prototype only: provides research and policy-planning context, not clinical guidance or medical advice.",
+      "Zero PHI collection: no patient accounts, clinical intake forms, or personal health data are stored or transmitted.",
+      "No on-site Gemini model calls run in public builds or on this institutional static website.",
+      "Award recognition reflects Phase 2 First Place in the TOPx Cost of Illness track under team name Northern Medical Research, not federal regulatory clearance or HHS/NIH clinical endorsement."
+    ]
+  },
+  "evidenceLinks": [
+    {
+      "role": "Official TOPx Winners Announcement",
+      "label": "TOPx Crowdicity Winners Page (Community Page 23506)",
+      "href": "https://invisibleillness.crowdicity.com/hubbub/communitypage/23506"
+    },
+    {
+      "role": "Official HHS Press Release",
+      "label": "HHS Awards $3 Million in TOPx AI Prizes for Lyme Disease and Invisible Illnesses",
+      "href": "https://www.hhs.gov/press-room/hhs-awards-3-million-topx-ai-prizes-lyme-disease-invisible-illnesses.html"
+    },
+    {
+      "role": "Official NIH Challenge Overview",
+      "label": "NIH TOPx HHS Tech Sprint for AI and Invisible Illness",
+      "href": "https://www.nih.gov/challenges/topx-hhs-tech-sprint-ai-invisible-illness"
+    },
+    {
+      "role": "Public Competition Submission",
+      "label": "Diagnostic Odyssey Public TOPx Submission (Post 896956)",
+      "href": "https://invisibleillness.crowdicity.com/post/896956"
+    },
+    {
+      "role": "Live Prototype (Primary)",
+      "label": "Diagnostic Odyssey Web Application (Vercel)",
+      "href": "https://diagnostic-odyssey-psi.vercel.app/"
+    },
+    {
+      "role": "Live Prototype (Mirror)",
+      "label": "Diagnostic Odyssey Backup Deployment (Cloudflare Pages)",
+      "href": "https://diagnostic-odyssey.pages.dev/"
+    }
+  ]
+}

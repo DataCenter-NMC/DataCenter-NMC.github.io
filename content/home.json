@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "Innovation Center, Northern Medical Center | Health Data Research & Clinical AI",
+    "description": "Innovation Center, Northern Medical Center advances interdisciplinary health data research across population evidence, medical imaging, computational biology, biostatistics, and explainable AI.",
+    "ogTitle": "Innovation Center, Northern Medical Center | Health Data Research & Clinical AI",
+    "ogDescription": "An interdisciplinary data and artificial intelligence research unit within Northern Medical Center, collaborating with Northern Medical Research Foundation.",
+    "ogImage": {
+      "src": "assets/og/og-institutional.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Innovation Center, Northern Medical Center — Health Data Research and Clinical AI"
+    }
+  },
+  "hero": {
+    "eyebrow": "Innovation Center, Northern Medical Center",
+    "heading": "Better health data research starts with visible evidence.",
+    "lead": "We connect clinical perspective, biostatistics, medical imaging, and responsible artificial intelligence to turn complex biomedical and public health data into transparent, uncertainty-aware research.",
+    "primaryCta": {
+      "label": "Explore Diagnostic Odyssey",
+      "href": "/research/diagnostic-odyssey/"
+    },
+    "secondaryCta": {
+      "label": "View research portfolio",
+      "href": "/research/"
+    },
+    "awardNote": {
+      "badge": {
+        "label": "First Place · $200,000 · TOPx HHS 2026",
+        "variant": "award"
+      },
+      "text": "Diagnostic Odyssey — with Ian Liu as principal contributor.",
+      "teamNote": "Submitted under Northern Medical Research · Announced November 9, 2026",
+      "href": "/news/topx-phase-2-diagnostic-odyssey/",
+      "linkLabel": "Read announcement"
+    },
+    "architecture": {
+      "title": "Evidence-to-Decision Architecture",
+      "subtitle": "Stages 01–04",
+      "stages": [
+        {
+          "id": "evidence",
+          "number": "01",
+          "shortLabel": "Public & Clinical Evidence",
+          "tag": "Survey · Context",
+          "badge": {
+            "label": "Observed · Survey-Weighted",
+            "variant": "observed"
+          },
+          "panelHeading": "Keep national estimates, state context, and cohorts separated.",
+          "panelSummary": "Descriptive population surveys such as 2024 AHRQ MEPS HC-256 and statewide HRSA/ACS indicators retain independent denominators, scopes, and reporting rules rather than being blended into synthetic indices.",
+          "anchorHref": "#population",
+          "anchorLabel": "01 Population evidence"
+        },
+        {
+          "id": "methods",
+          "number": "02",
+          "shortLabel": "Quantitative & Spatial Methods",
+          "tag": "Imaging · Biology",
+          "badge": {
+            "label": "Open Study · Not Peer-Reviewed",
+            "variant": "open-study"
+          },
+          "panelHeading": "Match analytical rigor to measurement modality.",
+          "panelSummary": "From PET kinetic modeling mapped against Allen Human Brain Atlas spatial expression to donor-level single-cell and sorted-cell transcriptomic syntheses, pipelines record modality differences explicitly.",
+          "anchorHref": "#imaging",
+          "anchorLabel": "02 Medical imaging"
+        },
+        {
+          "id": "uncertainty",
+          "number": "03",
+          "shortLabel": "Transparent Uncertainty & Validation",
+          "tag": "Reproducibility · Scope",
+          "badge": {
+            "label": "Contributor Method",
+            "variant": "contributor-method"
+          },
+          "panelHeading": "Make confidence intervals, sensitivity, and evidence gaps inspectable.",
+          "panelSummary": "Deterministic scenario planning and cross-cohort replicability checks expose parameter assumptions, missingness, and external validation prerequisites before any operational use.",
+          "anchorHref": "#methods",
+          "anchorLabel": "03 Biostatistics & multimodal data"
+        },
+        {
+          "id": "decision",
+          "number": "04",
+          "shortLabel": "Decision & Policy Support",
+          "tag": "Oversight · Governance",
+          "badge": {
+            "label": "Scenario · Deterministic",
+            "variant": "scenario"
+          },
+          "panelHeading": "Support human decision-makers without autonomous clinical claims.",
+          "panelSummary": "Exportable policy briefs, structured data-request workflows, and whole-person clinical framing keep human review, institutional approvals, and non-medical-advice boundaries central.",
+          "anchorHref": "#whole-person",
+          "anchorLabel": "04 Whole-person & clinical intelligence"
+        }
+      ]
+    }
+  },
+  "affiliation": {
+    "textPrefix": "A data and artificial intelligence research unit within ",
+    "nmcLabel": "Northern Medical Center",
+    "textMiddle": ", with projects conducted in collaboration with ",
+    "foundationLabel": "Northern Medical Research Foundation",
+    "textSuffix": ".",
+    "tag": "Clinical context · Quantitative craft"
+  },
+  "flagship": {
+    "id": "work",
+    "eyebrow": "Flagship Program · Invisible Illness",
+    "badge": {
+      "label": "Phase 2 First Place · $200,000",
+      "variant": "award"
+    },
+    "title": "Diagnostic Odyssey",
+    "lead": "An evidence-linked public-data decision-support prototype addressing prolonged diagnostic journeys, care access barriers, and economic burden in invisible illness.",
+    "attributionShort": "Diagnostic Odyssey — with Ian Liu as principal contributor.",
+    "attributionSub": "Submitted under Northern Medical Research · Phase 2 of the 2026 TOPx HHS Tech Sprint · Announced November 9, 2026",
+    "primaryCta": {
+      "label": "Read case study",
+      "href": "/research/diagnostic-odyssey/"
+    },
+    "secondaryCta": {
+      "label": "Announcement & links",
+      "href": "/news/topx-phase-2-diagnostic-odyssey/"
+    },
+    "externalCta": {
+      "label": "Launch live prototype",
+      "href": "https://diagnostic-odyssey-psi.vercel.app/"
+    },
+    "previewImage": {
+      "webp": "assets/diagnostic-odyssey/do-app-desktop.webp",
+      "fallback": "assets/diagnostic-odyssey/do-app-desktop.jpg",
+      "width": 1200,
+      "height": 750,
+      "alt": "Desktop interface of the Diagnostic Odyssey public-data decision-support prototype showing separated Long COVID national estimates, state indicators, and pilot scenario planning"
+    },
+    "pillars": [
+      {
+        "badge": {
+          "label": "Observed · Survey-Weighted",
+          "variant": "observed"
+        },
+        "title": "21 National MEPS Measures",
+        "summary": "Reviewed Long COVID descriptive estimates for adults aged 18–64 from 2024 AHRQ MEPS HC-256 with 95% confidence intervals where reportable, explicitly all-cause and non-causal."
+      },
+      {
+        "badge": {
+          "label": "Context · Indicator",
+          "variant": "context"
+        },
+        "title": "34 Statewide WV Indicators",
+        "summary": "West Virginia access, workforce, and socioeconomic context from HRSA and U.S. Census ACS, kept strictly separate and never blended with national MEPS estimates."
+      },
+      {
+        "badge": {
+          "label": "Scenario · Deterministic",
+          "variant": "scenario"
+        },
+        "title": "Focused Clinic Pilot Planner",
+        "summary": "Deterministic reach, capacity, and cost scenario modeling with one-way sensitivity, exportable briefs, and structured data requests using illustrative parameters."
+      }
+    ]
+  },
+  "capabilities": {
+    "id": "research",
+    "eyebrow": "Research capabilities",
+    "heading": "A connected view of biomedical and population health data.",
+    "lead": "Our research architecture spans population evidence, quantitative imaging, computational biology, and whole-person clinical intelligence, choosing methods to fit the evidence and question.",
+    "items": [
+      {
+        "id": "population",
+        "number": "01",
+        "title": "Population evidence & public-health burden",
+        "summary": "Survey-weighted public datasets, access indicators, and transparent evidence syntheses that clarify diagnostic delays and avoidable health-system friction without blurring denominators.",
+        "tags": [
+          "Survey epidemiology",
+          "Access indicators",
+          "Policy briefs"
+        ],
+        "href": "/research/#population"
+      },
+      {
+        "id": "imaging",
+        "number": "02",
+        "title": "Quantitative neuroimaging, PET & neurophysiology",
+        "summary": "Reproducible pipelines spanning quantitative PET kinetic modeling, structural and functional MRI, EEG signal analysis, and spatial brain-transcriptomic integration.",
+        "tags": [
+          "Quantitative PET",
+          "Neuroimaging & EEG",
+          "Explainable AI"
+        ],
+        "href": "/research/#imaging"
+      },
+      {
+        "id": "methods",
+        "number": "03",
+        "title": "Biostatistics, computational biology & multimodal data",
+        "summary": "Donor-level statistical learning, single-cell and bulk transcriptomic synthesis, cross-cohort replicability auditing, and modality-aware inference with uncertainty kept visible.",
+        "tags": [
+          "Statistical learning",
+          "Computational biology",
+          "Multimodal synthesis"
+        ],
+        "href": "/research/#methods"
+      },
+      {
+        "id": "whole-person",
+        "number": "04",
+        "title": "Whole-person & evidence-informed clinical intelligence",
+        "summary": "Mental health, chronic multisystem illness, and integrative clinical questions studied with measurable outcomes, human oversight, and strict respect for clinical validation boundaries.",
+        "tags": [
+          "Mental & brain health",
+          "Clinical intelligence",
+          "Human oversight"
+        ],
+        "href": "/research/#whole-person"
+      }
+    ]
+  },
+  "portfolioHighlights": {
+    "eyebrow": "Open studies & contributor methods",
+    "heading": "Reproducible computational work documented with clear epistemic boundaries.",
+    "items": [
+      {
+        "badge": {
+          "label": "Open Study · Not Peer-Reviewed",
+          "variant": "open-study"
+        },
+        "title": "Comparative Immunogenomics across COVID-19 and Multiple Sclerosis",
+        "summary": "A donor-level computational synthesis of 336 unique audited donors (215 primary participants) across E-MTAB-10026, GSE144744, and GSE137143, accounting explicitly for single-cell and sorted-bulk modality differences.",
+        "href": "/research/comparative-immunogenomics/",
+        "linkLabel": "Examine open study"
+      },
+      {
+        "badge": {
+          "label": "Contributor Method",
+          "variant": "contributor-method"
+        },
+        "title": "Quantitative PET & Spatial Transcriptomics Workflow",
+        "summary": "A contributor-developed methodological example linking PETSurfer, bloodstream arterial input, kinfitr MA1 V_T modeling, and ENIGMA regional mapping to Allen Human Brain Atlas PTGS1 spatial expression.",
+        "href": "/research/pet-enigma-workflow/",
+        "linkLabel": "Inspect workflow"
+      }
+    ]
+  },
+  "publicationsPreview": {
+    "id": "publications",
+    "eyebrow": "Research outputs",
+    "heading": "Contributor publications and prior scholarship.",
+    "lead": "Outputs are labeled explicitly by provenance so contributor-authored papers and prior external scholarship remain distinct from Innovation Center institutional work.",
+    "featured": {
+      "badge": {
+        "label": "Contributor Scholarship",
+        "variant": "contributor-scholarship"
+      },
+      "year": "2026",
+      "datePublished": "2026-04-02",
+      "venue": "SPIE Medical Imaging · Computer-Aided Diagnosis",
+      "title": "Explainable harmonized cortical graph neural networks for risk prediction of Alzheimer’s disease",
+      "authors": "Ian Liu and Da Ma",
+      "citation": "Proceedings of SPIE, Vol. 13926 · 1392603",
+      "doi": "10.1117/12.3087886",
+      "doiUrl": "https://doi.org/10.1117/12.3087886",
+      "fullUrl": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13926/1392603/Explainable-harmonized-cortical-graph-neural-networks-for-risk-prediction-of/10.1117/12.3087886.full"
+    },
+    "moreHref": "/publications/",
+    "moreLabel": "All publications & prior external scholarship"
+  },
+  "peoplePreview": {
+    "id": "people",
+    "eyebrow": "People",
+    "heading": "Clinical perspective meets quantitative craft.",
+    "lead": "An interdisciplinary group bridging clinical medicine, neuroimaging, biostatistics, and applied artificial intelligence.",
+    "members": [
+      {
+        "id": "ian-liu",
+        "name": "Ian Liu",
+        "role": "Lead contributor",
+        "discipline": "Biostatistics · Applied AI",
+        "summary": "Biomedical data science researcher working across biostatistics, medical imaging, explainable AI, spatial data, and reproducible research; principal contributor on Diagnostic Odyssey.",
+        "image": {
+          "webp": "assets/people/ian-liu.webp",
+          "fallback": "assets/people/ian-liu.jpg",
+          "width": 480,
+          "height": 480,
+          "alt": "Portrait of Ian Liu"
+        },
+        "links": [
+          {
+            "label": "Website",
+            "href": "https://ianyliu.github.io/",
+            "external": true
+          },
+          {
+            "label": "LinkedIn",
+            "href": "https://www.linkedin.com/in/iantheliu/",
+            "external": true
+          },
+          {
+            "label": "Google Scholar",
+            "href": "https://scholar.google.com/citations?hl=en&tzom=240&user=FOOA3twAAAAJ&inst=7213243471243491304",
+            "external": true
+          }
+        ]
+      },
+      {
+        "id": "jingduan-yang",
+        "name": "Jingduan Yang, MD",
+        "role": "Clinical mentor",
+        "discipline": "Psychiatry · Whole-person health",
+        "summary": "Psychiatrist and integrative medicine physician whose work connects mental health, conventional care, Chinese medicine, and whole-person clinical approaches.",
+        "image": {
+          "webp": "assets/people/jingduan-yang.webp",
+          "fallback": "assets/people/jingduan-yang.jpg",
+          "width": 480,
+          "height": 480,
+          "alt": "Portrait of Jingduan Yang, MD"
+        },
+        "links": [
+          {
+            "label": "NMC profile",
+            "href": "https://www.northernmedical.org/jingduan-yang-m-d/",
+            "external": true
+          },
+          {
+            "label": "Yang Institute",
+            "href": "https://yanginstitute.com/jingduan-yang-md/",
+            "external": true
+          }
+        ]
+      },
+      {
+        "id": "shawn-wu",
+        "name": "Shawn Wu, MBBS, PhD",
+        "role": "Research mentor",
+        "discipline": "Medical imaging · Neuroimaging",
+        "summary": "Medical imaging researcher with prior peer-reviewed work spanning CT, PET, MRI, oncology, brain connectivity, and neuroinflammation.",
+        "image": {
+          "webp": "assets/people/shawn-wu.webp",
+          "fallback": "assets/people/shawn-wu.jpg",
+          "width": 480,
+          "height": 480,
+          "alt": "Portrait of Shawn Wu, MBBS, PhD"
+        },
+        "links": [
+          {
+            "label": "ORCID",
+            "href": "https://orcid.org/0000-0003-3432-9819",
+            "external": true
+          },
+          {
+            "label": "ResearchGate",
+            "href": "https://www.researchgate.net/profile/Shawn-Wu-6",
+            "external": true
+          }
+        ]
+      }
+    ],
+    "moreHref": "/people/",
+    "moreLabel": "Full team profiles & institutional roles"
+  },
+  "approach": {
+    "id": "about",
+    "eyebrow": "About the Innovation Center",
+    "heading": "Institutional roots. Disciplined methodological craft.",
+    "lead": "Innovation Center, Northern Medical Center is a data and artificial intelligence research unit within Northern Medical Center, conducting projects in collaboration with Northern Medical Research Foundation where clinical context, public evidence, and quantitative rigor meet.",
+    "principles": [
+      {
+        "number": "01",
+        "title": "Start with the decision and its denominator",
+        "summary": "Define who uses the evidence, which population or cohort each metric represents, and what the analysis cannot support."
+      },
+      {
+        "number": "02",
+        "title": "Keep the chain of evidence visible",
+        "summary": "Document pinned code revisions, survey weighting, modality differences, and uncertainty intervals alongside every figure and prototype."
+      },
+      {
+        "number": "03",
+        "title": "Use artificial intelligence with restraint",
+        "summary": "Prefer deterministic modeling and traceable literature grounding where appropriate, with human oversight and explicit validation boundaries."
+      }
+    ]
+  },
+  "contactBand": {
+    "eyebrow": "Collaborate",
+    "heading": "Interested in rigorous, transparent health research?",
+    "primaryCta": {
+      "label": "Collaboration pathways",
+      "href": "/collaborate/"
+    },
+    "secondaryCta": {
+      "label": "Visit Northern Medical Center",
+      "href": "https://www.northernmedical.org/",
+      "external": true
+    }
+  }
+}

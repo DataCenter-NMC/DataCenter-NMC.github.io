@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-labelledby="pet-pipe-title pet-pipe-desc">
+  <title id="pet-pipe-title">Quantitative PET and Spatial Transcriptomics Contributor Workflow</title>
+  <desc id="pet-pipe-desc">Six-stage contributor methodological workflow from PETSurfer regional time-activity curves through bloodstream arterial input configuration and kinfitr MA1 kinetic modeling to regional distribution volume and subject Z-scores, linked to ENIGMA brain mapping and Allen Human Brain Atlas PTGS1 spatial gene expression Spearman rank correlation.</desc>
+  <defs>
+    <style>
+      .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#174B70" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C5D5E" />
+    </marker>
+    <marker id="arrow-amber-bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7A4B12" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1118" height="428" rx="14" fill="#FAF8F3" stroke="#D5CFC2" stroke-width="2" />
+
+  <!-- Header -->
+  <line x1="24" y1="48" x2="1096" y2="48" stroke="#E2DDD1" stroke-width="1.5" />
+  <text x="36" y="31" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.0" fill="#174B70">CONTRIBUTOR METHODOLOGICAL WORKFLOW · example-ENIGMA-Vt-Use</text>
+  <text x="1084" y="31" text-anchor="end" class="mono" font-size="11" font-weight="500" letter-spacing="0.6" fill="#424E57">PET KINETIC MODELING TO SPATIAL TRANSCRIPTOMICS</text>
+
+  <!-- Top Row: 01 -> 02 -> 03 -->
+  <!-- 01 PETSurfer -->
+  <rect x="36" y="76" width="300" height="134" rx="10" fill="#F4F1EA" stroke="#174B70" stroke-width="1.75" />
+  <rect x="52" y="92" width="168" height="22" rx="4" fill="#E6EEF3" stroke="#174B70" stroke-width="1" />
+  <text x="61" y="107" class="mono" font-size="10.5" font-weight="600" fill="#174B70">01 · ROI TAC EXTRACTION</text>
+  <text x="52" y="142" class="sans" font-size="18.5" font-weight="700" fill="#141E26">PETSurfer</text>
+  <text x="52" y="167" class="sans" font-size="13" fill="#424E57">Anatomical parcellation &amp; regional</text>
+  <text x="52" y="188" class="sans" font-size="13" fill="#424E57">time-activity curves (ROI TACs)</text>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="336" y1="143" x2="398" y2="143" stroke="#174B70" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <!-- 02 bloodstream -->
+  <rect x="406" y="76" width="308" height="134" rx="10" fill="#F4F1EA" stroke="#174B70" stroke-width="1.75" />
+  <rect x="422" y="92" width="184" height="22" rx="4" fill="#E6EEF3" stroke="#174B70" stroke-width="1" />
+  <text x="431" y="107" class="mono" font-size="10.5" font-weight="600" fill="#174B70">02 · ARTERIAL INPUT CONFIG</text>
+  <text x="422" y="142" class="sans" font-size="18.5" font-weight="700" fill="#141E26">bloodstream</text>
+  <text x="422" y="167" class="sans" font-size="13" fill="#424E57">Arterial input function (AIF) setup</text>
+  <text x="422" y="188" class="sans" font-size="13" fill="#424E57">&amp; metabolite-corrected plasma curve</text>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="714" y1="143" x2="776" y2="143" stroke="#174B70" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <!-- 03 kinfitr -->
+  <rect x="784" y="76" width="300" height="134" rx="10" fill="#F4F1EA" stroke="#1C5D5E" stroke-width="1.75" />
+  <rect x="800" y="92" width="164" height="22" rx="4" fill="#E5EFEF" stroke="#1C5D5E" stroke-width="1" />
+  <text x="809" y="107" class="mono" font-size="10.5" font-weight="600" fill="#1C5D5E">03 · KINETIC MODELING</text>
+  <text x="800" y="142" class="sans" font-size="18.5" font-weight="700" fill="#141E26">kinfitr (MA1)</text>
+  <text x="800" y="167" class="sans" font-size="13" fill="#424E57">Multilinear Analysis-1 estimation of</text>
+  <text x="800" y="188" class="sans" font-size="13" fill="#424E57">regional distribution volume (V<tspan dy="3" font-size="9.5">T</tspan><tspan dy="-3">)</tspan></text>
+
+  <!-- Down Arrow 03 -> 04 -->
+  <line x1="934" y1="210" x2="934" y2="254" stroke="#1C5D5E" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- Bottom Row (Right-to-Left U-flow): 04 -> 05 <-> 06 -->
+  <!-- 04 Regional VT & Subject Z-Scores -->
+  <rect x="784" y="262" width="300" height="136" rx="10" fill="#081E34" stroke="#0E2C49" stroke-width="2" />
+  <rect x="800" y="278" width="164" height="22" rx="4" fill="#123657" stroke="#6C849C" stroke-width="1" />
+  <text x="809" y="293" class="mono" font-size="10.5" font-weight="600" fill="#9FD8ED">04 · REGIONAL OUTPUT</text>
+  <text x="800" y="328" class="sans" font-size="16.5" font-weight="700" fill="#F7F5EF">Regional V<tspan dy="3" font-size="11">T</tspan><tspan dy="-3"> &amp; Subject Z-Scores</tspan></text>
+  <text x="800" y="353" class="sans" font-size="13" fill="#C7D4DF">Subject-level regional binding &amp;</text>
+  <text x="800" y="374" class="sans" font-size="13" fill="#C7D4DF">standardized Z-score profiles</text>
+
+  <!-- Left Arrow 04 -> 05 -->
+  <line x1="784" y1="330" x2="722" y2="330" stroke="#174B70" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <!-- 05 ENIGMA -->
+  <rect x="406" y="262" width="308" height="136" rx="10" fill="#F4F1EA" stroke="#174B70" stroke-width="1.75" />
+  <rect x="422" y="278" width="194" height="22" rx="4" fill="#E6EEF3" stroke="#174B70" stroke-width="1" />
+  <text x="431" y="293" class="mono" font-size="10.5" font-weight="600" fill="#174B70">05 · BRAIN PARCELLATION</text>
+  <text x="422" y="328" class="sans" font-size="18.5" font-weight="700" fill="#141E26">ENIGMA Brain Mapping</text>
+  <text x="422" y="353" class="sans" font-size="13" fill="#424E57">Cortical &amp; subcortical surface</text>
+  <text x="422" y="374" class="sans" font-size="13" fill="#424E57">mapping across standardized ROIs</text>
+
+  <!-- Bidirectional Arrow 05 <-> 06 -->
+  <line x1="398" y1="330" x2="344" y2="330" stroke="#7A4B12" stroke-width="2" marker-start="url(#arrow-amber-bi)" marker-end="url(#arrow-amber-bi)" />
+  <text x="371" y="316" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#7A4B12">RHO</text>
+
+  <!-- 06 AHBA PTGS1 -->
+  <rect x="36" y="262" width="300" height="136" rx="10" fill="#FFFFFF" stroke="#7A4B12" stroke-width="1.75" />
+  <rect x="52" y="278" width="190" height="22" rx="4" fill="#F5ECE0" stroke="#7A4B12" stroke-width="1" />
+  <text x="61" y="293" class="mono" font-size="10.5" font-weight="600" fill="#7A4B12">06 · SPATIAL EXPRESSION</text>
+  <text x="52" y="328" class="sans" font-size="17" font-weight="700" fill="#141E26">AHBA (PTGS1 Expression)</text>
+  <text x="52" y="353" class="sans" font-size="13" fill="#424E57">Allen Human Brain Atlas spatial map</text>
+  <text x="52" y="374" class="sans" font-size="13" fill="#424E57">Spearman rank correlation with V<tspan dy="3" font-size="9.5">T</tspan></text>
+</svg>

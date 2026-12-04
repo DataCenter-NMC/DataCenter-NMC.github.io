@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Collaborate | Innovation Center, Northern Medical Center",
+    "description": "Collaboration pathways, division of expertise, institutional relationships, and privacy boundaries for external investigators partnering with the Innovation Center, Northern Medical Center.",
+    "ogTitle": "Collaborate | Innovation Center, Northern Medical Center",
+    "ogDescription": "Partner with Innovation Center, Northern Medical Center on joint methodological development, external validation, and reproducible public-data health research.",
+    "ogImage": {
+      "src": "assets/og/og-institutional.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Collaborate with the Innovation Center, Northern Medical Center"
+    }
+  },
+  "header": {
+    "eyebrow": "Collaborate",
+    "heading": "Structured pathways for external investigators and clinical partners.",
+    "lead": "We welcome rigorous academic, public-health, and translational collaborations that pair clinical or population expertise with reproducible biostatistics, medical imaging, and transparent AI."
+  },
+  "modes": [
+    {
+      "number": "01",
+      "title": "Joint methodological development",
+      "summary": "Co-design statistical, neuroimaging, neurophysiology, or explainable AI workflows where open benchmarks, uncertainty reporting, and modality calibration are central from the start."
+    },
+    {
+      "number": "02",
+      "title": "External prospective validation",
+      "summary": "Test public-data prototypes—such as Diagnostic Odyssey's clinic capacity and cost-of-illness planning modules—against real-world clinical, claims, or state-partner datasets under formal IRB and data-use governance."
+    },
+    {
+      "number": "03",
+      "title": "Reproducible public-data studies",
+      "summary": "Collaborate on secondary syntheses of public epidemiological surveys (MEPS, HRSA, ACS) or open transcriptomic and neuroimaging repositories with pinned code revisions and transparent caveats."
+    },
+    {
+      "number": "04",
+      "title": "Translational research pilots",
+      "summary": "Explore whole-person clinical intelligence and care-pathway evaluation with health-system partners, subject to institutional review, human clinical oversight, and clear non-autonomous boundaries."
+    }
+  ],
+  "matrix": {
+    "centerContributes": [
+      "Biostatistics, complex survey analysis, and uncertainty quantification",
+      "Quantitative neuroimaging, PET kinetic modeling, and explainable AI pipelines",
+      "Computational biology and cross-cohort replicability auditing",
+      "Transparent decision-support prototyping and reproducible code/documentation"
+    ],
+    "partnerContributes": [
+      "Domain clinical leadership, cohort stewardship, and care-delivery context",
+      "IRB-approved clinical, registry, claims, or longitudinal observational datasets",
+      "Independent prospective validation protocols and operational pilot metrics",
+      "Co-authored peer-reviewed dissemination and institutional governance"
+    ]
+  },
+  "relationships": [
+    {
+      "role": "Parent Healthcare Organization",
+      "name": "Northern Medical Center",
+      "description": "The Innovation Center operates as a data and artificial intelligence research unit within Northern Medical Center, grounding quantitative questions in clinical and whole-person care context.",
+      "linkLabel": "Visit Northern Medical Center",
+      "href": "https://www.northernmedical.org/"
+    },
+    {
+      "role": "Research Foundation Partner",
+      "name": "Northern Medical Research Foundation",
+      "description": "Projects are conducted in collaboration with Northern Medical Research Foundation, supporting interdisciplinary research partnerships across clinical and translational domains.",
+      "linkLabel": "Visit Northern Medical Research Foundation",
+      "href": "https://nmresearchfoundation.org/"
+    },
+    {
+      "role": "Open Code & Reproducibility",
+      "name": "DataCenter-NMC GitHub",
+      "description": "Publicly released open studies, contributor methodological workflows, and reproducible website source code are hosted transparently under the DataCenter-NMC organization.",
+      "linkLabel": "Explore DataCenter-NMC on GitHub",
+      "href": "https://github.com/DataCenter-NMC"
+    }
+  ],
+  "guardrails": "Informational and research collaboration guide only—not medical advice or clinical intake. Do not transmit protected health information (PHI), patient records, or sensitive personal data through this static website. This site operates without cookies, analytics trackers, user accounts, or interactive data-submission forms; prospective partners should connect through verified institutional channels at Northern Medical Center or Northern Medical Research Foundation."
+}

@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "People | Innovation Center, Northern Medical Center",
+    "description": "Researchers, clinical mentors, and quantitative contributors affiliated with the Innovation Center, Northern Medical Center.",
+    "ogTitle": "People | Innovation Center, Northern Medical Center",
+    "ogDescription": "Meet Ian Liu, Jingduan Yang, MD, and Shawn Wu, MBBS, PhD—bridging biostatistics, neuroimaging, clinical medicine, and applied AI.",
+    "ogImage": {
+      "src": "assets/og/og-institutional.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "People at the Innovation Center, Northern Medical Center"
+    }
+  },
+  "header": {
+    "eyebrow": "People",
+    "heading": "Clinical perspective meets quantitative craft.",
+    "lead": "An interdisciplinary group combining clinical mentorship, medical imaging expertise, biostatistics, and reproducible artificial intelligence."
+  },
+  "members": [
+    {
+      "id": "ian-liu",
+      "name": "Ian Liu",
+      "role": "Lead contributor",
+      "discipline": "Biostatistics · Applied AI",
+      "bioParagraphs": [
+        "A biomedical data science researcher working across biostatistics, medical imaging, explainable AI, spatial data, and reproducible research.",
+        "Ian Liu serves as principal contributor on Diagnostic Odyssey, which—submitted under Northern Medical Research—won a First Place prize of $200,000 in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness (announced November 9, 2026). His external peer-reviewed scholarship includes cortical graph neural network research in Proceedings of SPIE (2026)."
+      ],
+      "links": [
+        {
+          "label": "Personal Website",
+          "href": "https://ianyliu.github.io/",
+          "external": true
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/iantheliu/",
+          "external": true
+        },
+        {
+          "label": "Google Scholar",
+          "href": "https://scholar.google.com/citations?hl=en&tzom=240&user=FOOA3twAAAAJ&inst=7213243471243491304",
+          "external": true
+        }
+      ],
+      "relatedContributions": [
+        {
+          "label": "Diagnostic Odyssey case study",
+          "href": "/research/diagnostic-odyssey/"
+        },
+        {
+          "label": "TOPx Phase 2 announcement",
+          "href": "/news/topx-phase-2-diagnostic-odyssey/"
+        },
+        {
+          "label": "SPIE 2026 paper (DOI)",
+          "href": "https://doi.org/10.1117/12.3087886",
+          "external": true
+        }
+      ],
+      "image": {
+        "webp": "assets/people/ian-liu.webp",
+        "fallback": "assets/people/ian-liu.jpg",
+        "width": 480,
+        "height": 480,
+        "alt": "Portrait of Ian Liu"
+      }
+    },
+    {
+      "id": "jingduan-yang",
+      "name": "Jingduan Yang, MD",
+      "role": "Clinical mentor",
+      "discipline": "Psychiatry · Whole-person health",
+      "bioParagraphs": [
+        "A psychiatrist and integrative medicine physician whose clinical and scholarly work connects mental health, conventional medical care, Chinese medicine, and whole-person approaches to complex illness.",
+        "Dr. Yang provides clinical mentorship helping align quantitative data modeling with real-world patient complexity, clinical communication, and ethical boundaries."
+      ],
+      "books": [
+        {
+          "title": "Clinical Acupuncture and Ancient Chinese Medicine",
+          "href": "https://books.google.com/books/about/Clinical_Acupuncture_and_Ancient_Chinese.html?id=5XMzDwAAQBAJ"
+        },
+        {
+          "title": "Facing East",
+          "href": "https://yanginstitute.com/dr-yangs-book-facing-east/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Northern Medical Center Profile",
+          "href": "https://www.northernmedical.org/jingduan-yang-m-d/",
+          "external": true
+        },
+        {
+          "label": "Yang Institute",
+          "href": "https://yanginstitute.com/jingduan-yang-md/",
+          "external": true
+        }
+      ],
+      "image": {
+        "webp": "assets/people/jingduan-yang.webp",
+        "fallback": "assets/people/jingduan-yang.jpg",
+        "width": 480,
+        "height": 480,
+        "alt": "Portrait of Jingduan Yang, MD"
+      }
+    },
+    {
+      "id": "shawn-wu",
+      "name": "Shawn Wu, MBBS, PhD",
+      "role": "Research mentor",
+      "discipline": "Medical imaging · Neuroimaging",
+      "bioParagraphs": [
+        "A medical imaging researcher with prior peer-reviewed work spanning CT, PET, MRI, thoracic oncology, brain connectivity, and neuroinflammation.",
+        "Dr. Wu advises on neuroimaging study design, kinetic and quantitative imaging rigor, and transparent scientific framing across collaborative projects."
+      ],
+      "links": [
+        {
+          "label": "ORCID",
+          "href": "https://orcid.org/0000-0003-3432-9819",
+          "external": true
+        },
+        {
+          "label": "ResearchGate",
+          "href": "https://www.researchgate.net/profile/Shawn-Wu-6",
+          "external": true
+        }
+      ],
+      "relatedContributions": [
+        {
+          "label": "Prior external peer-reviewed articles",
+          "href": "/publications/"
+        }
+      ],
+      "image": {
+        "webp": "assets/people/shawn-wu.webp",
+        "fallback": "assets/people/shawn-wu.jpg",
+        "width": 480,
+        "height": 480,
+        "alt": "Portrait of Shawn Wu, MBBS, PhD"
+      }
+    }
+  ],
+  "institutionalNote": "Innovation Center, Northern Medical Center operates as a data and artificial intelligence research unit within Northern Medical Center, conducting projects in collaboration with Northern Medical Research Foundation. The Diagnostic Odyssey team was submitted under the competition team name Northern Medical Research, with Ian Liu recognized as principal contributor alongside the broader team. Individual prior external publications listed on this site remain distinct from work produced by the Innovation Center."
+}

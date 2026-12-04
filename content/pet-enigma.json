@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Quantitative PET & Spatial Transcriptomics Workflow | Innovation Center, Northern Medical Center",
+    "description": "Contributor-developed methodological workflow example linking PETSurfer, bloodstream, kinfitr MA1 kinetic modeling, ENIGMA mapping, and Allen Human Brain Atlas PTGS1 spatial correlation.",
+    "ogTitle": "Quantitative PET & Spatial Transcriptomics Workflow | Innovation Center, Northern Medical Center",
+    "ogDescription": "Contributor Method (example-ENIGMA-Vt-Use): Reproducible pipeline example from PETSurfer regional TACs to ENIGMA and AHBA PTGS1 rank correlation.",
+    "ogImage": {
+      "src": "assets/og/og-institutional.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Quantitative PET and Spatial Transcriptomics Workflow — Innovation Center, Northern Medical Center"
+    }
+  },
+  "header": {
+    "eyebrow": "Methodological Workflow Example · Neuroimaging",
+    "heading": "Quantitative PET & Spatial Transcriptomics Workflow",
+    "lead": "A contributor-developed methodological pipeline example demonstrating how dynamic PET kinetic quantification can be connected reproducibly to cortical/subcortical surface mapping and Allen Human Brain Atlas (AHBA) spatial gene expression.",
+    "badge": {
+      "label": "Contributor Method",
+      "variant": "contributor-method"
+    },
+    "scopeNotice": "Methodological scope notice: Maintained in example-ENIGMA-Vt-Use strictly as an illustrative contributor workflow example. It is not a clinical validation study, a disease-specific biological finding, or a validated cellular deconvolution method.",
+    "commitSha": "9354b9667e4c4bbb371fef30f5efbec639325a49",
+    "repoUrl": "https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use"
+  },
+  "diagram": {
+    "src": "assets/diagrams/pet-enigma-pipeline.svg",
+    "width": 1120,
+    "height": 430,
+    "alt": "Six-stage methodological workflow schematic: PETSurfer regional time-activity curves and bloodstream arterial input function feed kinfitr MA1 kinetic modeling to compute regional V_T and subject Z-scores, mapped via ENIGMA and tested against Allen Human Brain Atlas PTGS1 expression via Spearman rank correlation",
+    "caption": "Original workflow schematic for example-ENIGMA-Vt-Use (commit 9354b96): PETSurfer ROI time-activity curves and bloodstream arterial input modeling feed kinfitr MA1 V_T estimation, ENIGMA brain mapping, and AHBA PTGS1 Spearman correlation."
+  },
+  "stages": [
+    {
+      "number": "01",
+      "tool": "PETSurfer",
+      "title": "Regional Time-Activity Curve (TAC) Extraction",
+      "description": "FreeSurfer/PETSurfer parcellation aligns dynamic PET frames to anatomical regions of interest (Desikan-Killiany cortical and subcortical ROIs) to extract regional time-activity curves."
+    },
+    {
+      "number": "02",
+      "tool": "bloodstream",
+      "title": "Arterial Input Function Configuration",
+      "description": "Configures blood and plasma radioactivity curves, parent fraction modeling, and delay handling in a structured, reproducible input-function pipeline."
+    },
+    {
+      "number": "03",
+      "tool": "kinfitr (MA1)",
+      "title": "Multilinear Analysis 1 Kinetic Modeling",
+      "description": "Fits the Ichise Multilinear Analysis 1 (MA1) model across regional TACs and arterial input functions to estimate regional total distribution volume (V_T)."
+    },
+    {
+      "number": "04",
+      "tool": "Normalization",
+      "title": "Regional V_T & Subject-Level Z-Scores",
+      "description": "Summarizes regional V_T estimates and computes standardized within-subject or reference Z-score spatial profiles for downstream regional comparison."
+    },
+    {
+      "number": "05",
+      "tool": "ENIGMA",
+      "title": "Standardized Cortical & Subcortical Mapping",
+      "description": "Projects parcellated regional estimates into ENIGMA-compatible anatomical templates to support standardized surface visualization and parcellation alignment."
+    },
+    {
+      "number": "06",
+      "tool": "AHBA · Spearman",
+      "title": "Spatial Correlation with AHBA PTGS1 Expression",
+      "description": "Evaluates non-parametric Spearman rank correlation between regional PET binding patterns and normative Allen Human Brain Atlas PTGS1 transcript expression as a methodological demonstration."
+    }
+  ],
+  "boundaries": {
+    "heading": "Interpretation Boundaries",
+    "items": [
+      "Contributor-developed methodological example only; demonstrates software interoperability rather than clinical or diagnostic performance.",
+      "Spatial correlation against normative Allen Human Brain Atlas donor post-mortem expression is ecological and exploratory—not validated cellular deconvolution or causal target proof.",
+      "Independent prospective imaging cohorts, test-retest reliability checks, and clinical covariates are required before any biological or translational claims."
+    ]
+  }
+}

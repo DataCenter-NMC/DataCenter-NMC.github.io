@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Publications & Contributor Scholarship | Innovation Center, Northern Medical Center",
+    "description": "Peer-reviewed contributor publications, open computational studies, and prior external scholarship associated with team members of the Innovation Center, Northern Medical Center.",
+    "ogTitle": "Publications & Contributor Scholarship | Innovation Center, Northern Medical Center",
+    "ogDescription": "Transparent provenance-labeled record distinguishing contributor scholarship, open non-peer-reviewed repositories, and prior external peer-reviewed publications.",
+    "ogImage": {
+      "src": "assets/og/og-institutional.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Innovation Center, Northern Medical Center — Publications and Contributor Scholarship"
+    }
+  },
+  "header": {
+    "eyebrow": "Research Outputs & Provenance",
+    "heading": "Publications, open studies, and prior external scholarship.",
+    "lead": "Every output is labeled by institutional provenance and peer-review status so contributor-authored papers and prior external publications are never confused with work produced by the Innovation Center."
+  },
+  "featured": {
+    "badge": {
+      "label": "Contributor Scholarship",
+      "variant": "contributor-scholarship"
+    },
+    "year": "2026",
+    "datePublished": "2026-04-02",
+    "venue": "SPIE Medical Imaging · Computer-Aided Diagnosis",
+    "title": "Explainable harmonized cortical graph neural networks for risk prediction of Alzheimer’s disease",
+    "authors": "Ian Liu and Da Ma",
+    "citation": "Proceedings of SPIE, Vol. 13926 · 1392603 (Published April 2, 2026)",
+    "provenanceNote": "Contributor Scholarship: Authored by Ian Liu and Da Ma outside the Innovation Center, Northern Medical Center; listed here as verified contributor peer-reviewed scholarship.",
+    "doi": "10.1117/12.3087886",
+    "doiUrl": "https://doi.org/10.1117/12.3087886",
+    "fullUrl": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13926/1392603/Explainable-harmonized-cortical-graph-neural-networks-for-risk-prediction-of/10.1117/12.3087886.full"
+  },
+  "openStudies": [
+    {
+      "badge": {
+        "label": "Open Study · Not Peer-Reviewed",
+        "variant": "open-study"
+      },
+      "localHref": "/research/comparative-immunogenomics/",
+      "title": "Comparative Immunogenomics across Acute COVID-19 and Multiple Sclerosis",
+      "citation": "Reproducible computational report and donor-level pipeline (E-MTAB-10026, GSE144744, GSE137143; 336 unique audited donors) pinned at commit 88b9af7df27cd49f78bad5d250e6b701d02aacf0.",
+      "repoUrl": "https://github.com/DataCenter-NMC/comparative-immunogenomics"
+    },
+    {
+      "badge": {
+        "label": "Contributor Method",
+        "variant": "contributor-method"
+      },
+      "localHref": "/research/pet-enigma-workflow/",
+      "title": "Quantitative PET & Spatial Transcriptomics Workflow Example (example-ENIGMA-Vt-Use)",
+      "citation": "Contributor-developed methodological workflow linking PETSurfer, bloodstream, kinfitr MA1 V_T, ENIGMA mapping, and AHBA PTGS1 Spearman correlation, pinned at commit 9354b9667e4c4bbb371fef30f5efbec639325a49.",
+      "repoUrl": "https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use"
+    }
+  ],
+  "priorWorkNote": "These peer-reviewed articles reflect contributors' independent research and prior institutional affiliations. They were not produced by the Innovation Center, Northern Medical Center.",
+  "priorWork": [
+    {
+      "badge": {
+        "label": "Prior External Work",
+        "variant": "prior-work"
+      },
+      "person": "Shawn Wu",
+      "title": "Resting-state functional magnetic resonance imaging in hepatic encephalopathy: current status and perspectives",
+      "authors": "Long Jiang Zhang, Shengyong Wu, Jiaqian Ren, and Guang Ming Lu",
+      "venue": "Metabolic Brain Disease",
+      "year": "2014",
+      "doi": "10.1007/s11011-014-9504-9",
+      "doiUrl": "https://doi.org/10.1007/s11011-014-9504-9"
+    },
+    {
+      "badge": {
+        "label": "Prior External Work",
+        "variant": "prior-work"
+      },
+      "person": "Shawn Wu",
+      "title": "Dual-energy CT imaging of thoracic malignancies",
+      "authors": "Long Jiang Zhang, Gui Fen Yang, Sheng Yong Wu, Jian Xu, Guang Ming Lu, and U. Joseph Schoepf",
+      "venue": "Cancer Imaging",
+      "year": "2013",
+      "doi": "10.1102/1470-7330.2013.0009",
+      "doiUrl": "https://doi.org/10.1102/1470-7330.2013.0009"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "siteName": "Innovation Center, Northern Medical Center",
+  "shortName": "Innovation Center",
+  "parentName": "Northern Medical Center",
+  "canonicalHost": "https://datacenter-nmc.github.io",
+  "dateModified": "2026-12-04",
+  "copyrightYear": 2026,
+  "googleSiteVerification": "czVfvtwP6A_3j6uPvu6HMptwQSUW8ibi6cMNmSZ-YTg",
+  "brandDescription": "An interdisciplinary data and artificial intelligence research unit within Northern Medical Center, with projects conducted in collaboration with Northern Medical Research Foundation.",
+  "knowsAbout": [
+    "Biostatistics",
+    "Clinical artificial intelligence",
+    "Medical imaging",
+    "Quantitative PET",
+    "Immunogenomics",
+    "Population health evidence",
+    "Mental health research",
+    "Whole-person health",
+    "Reproducible research"
+  ],
+  "institution": {
+    "centerName": "Innovation Center, Northern Medical Center",
+    "nmcName": "Northern Medical Center",
+    "nmcUrl": "https://www.northernmedical.org/",
+    "foundationName": "Northern Medical Research Foundation",
+    "foundationUrl": "https://nmresearchfoundation.org/",
+    "githubUrl": "https://github.com/DataCenter-NMC",
+    "topxTeamName": "Northern Medical Research"
+  },
+  "assets": {
+    "logo": {
+      "webp": "assets/brand/nmc-innovation-mark.webp",
+      "fallback": "assets/brand/nmc-innovation-mark.png",
+      "width": 168,
+      "height": 168,
+      "alt": ""
+    },
+    "favicon": {
+      "src": "assets/brand/nmc-innovation-mark-512.png"
+    },
+    "footerLogo": {
+      "webp": "assets/brand/nmc-logo.webp",
+      "fallback": "assets/brand/nmc-logo.png",
+      "width": 480,
+      "height": 126,
+      "alt": "Northern Medical Center"
+    },
+    "defaultOg": {
+      "src": "assets/og/og-institutional.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Innovation Center, Northern Medical Center — Health Data Research and Clinical AI"
+    }
+  },
+  "nav": [
+    { "label": "Research", "href": "/research/", "fallbackHref": "/#research", "matchPrefix": "/research/" },
+    { "label": "Diagnostic Odyssey", "href": "/research/diagnostic-odyssey/", "fallbackHref": "/#work" },
+    { "label": "Publications", "href": "/publications/", "fallbackHref": "/#publications" },
+    { "label": "News", "href": "/news/", "fallbackHref": "/#work", "matchPrefix": "/news/" },
+    { "label": "People", "href": "/people/", "fallbackHref": "/#people" },
+    { "label": "Collaborate", "href": "/collaborate/", "fallbackHref": "/#about", "isCta": true }
+  ],
+  "footer": {
+    "tagline": "Innovation Center · Northern Medical Center",
+    "disclaimer": "Research and informational content only; not medical advice. Do not submit personal health information through this website. References to outside organizations do not imply endorsement.",
+    "columns": [
+      {
+        "heading": "Portfolio",
+        "links": [
+          { "label": "Research overview", "href": "/research/", "fallbackHref": "/#research" },
+          { "label": "Diagnostic Odyssey", "href": "/research/diagnostic-odyssey/", "fallbackHref": "/#work" },
+          { "label": "Comparative Immunogenomics", "href": "/research/comparative-immunogenomics/", "fallbackHref": "/#research" },
+          { "label": "PET & Spatial Workflow", "href": "/research/pet-enigma-workflow/", "fallbackHref": "/#imaging" }
+        ]
+      },
+      {
+        "heading": "Center",
+        "links": [
+          { "label": "Publications", "href": "/publications/", "fallbackHref": "/#publications" },
+          { "label": "News & recognition", "href": "/news/", "fallbackHref": "/#work" },
+          { "label": "People", "href": "/people/", "fallbackHref": "/#people" },
+          { "label": "Collaborate", "href": "/collaborate/", "fallbackHref": "/#about" }
+        ]
+      },
+      {
+        "heading": "Verified External",
+        "links": [
+          { "label": "Northern Medical Center", "href": "https://www.northernmedical.org/", "external": true },
+          { "label": "Northern Medical Research Foundation", "href": "https://nmresearchfoundation.org/", "external": true },
+          { "label": "DataCenter-NMC GitHub", "href": "https://github.com/DataCenter-NMC", "external": true }
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Page Not Found | Innovation Center, Northern Medical Center",
+    "description": "The requested page could not be found on the Innovation Center, Northern Medical Center website.",
+    "eyebrow": "404 · Page Not Found",
+    "heading": "The requested page could not be located.",
+    "lead": "The URL may have moved during our multi-page site reorganization, or the address may contain a typing error. Use the navigation above or select one of the verified destinations below.",
+    "links": [
+      { "label": "Return to homepage", "href": "/" },
+      { "label": "Explore research portfolio", "href": "/research/", "fallbackHref": "/#research" },
+      { "label": "Diagnostic Odyssey case study", "href": "/research/diagnostic-odyssey/", "fallbackHref": "/#work" },
+      { "label": "Collaborate with us", "href": "/collaborate/", "fallbackHref": "/#about" }
+    ]
+  }
+}

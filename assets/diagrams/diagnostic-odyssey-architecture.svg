@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-labelledby="do-arch-title do-arch-desc">
+  <title id="do-arch-title">Diagnostic Odyssey Evidence-to-Decision Architecture</title>
+  <desc id="do-arch-desc">Schematic showing strict separation between 21 reviewed national Long COVID measures from 2024 AHRQ MEPS HC-256 and 34 statewide West Virginia HRSA and Census ACS context indicators, feeding a deterministic pilot scenario planner and structured data requests with exportable decision briefs.</desc>
+  <defs>
+    <style>
+      .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#174B70" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7A4B12" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1118" height="458" rx="14" fill="#FAF8F3" stroke="#D5CFC2" stroke-width="2" />
+
+  <!-- Header bar -->
+  <line x1="24" y1="48" x2="1096" y2="48" stroke="#E2DDD1" stroke-width="1.5" />
+  <text x="36" y="31" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.1" fill="#174B70">DIAGNOSTIC ODYSSEY · EVIDENCE-TO-DECISION ARCHITECTURE</text>
+  <text x="1084" y="31" text-anchor="end" class="mono" font-size="11" font-weight="500" letter-spacing="0.6" fill="#424E57">STRICT EVIDENCE SEPARATION · NO ON-SITE GEMINI CALLS</text>
+
+  <!-- Column 1: Separated Inputs -->
+  <!-- Card 1A: 21 MEPS Measures -->
+  <rect x="36" y="72" width="332" height="156" rx="10" fill="#F4F1EA" stroke="#1C5D5E" stroke-width="1.75" />
+  <rect x="52" y="88" width="212" height="24" rx="4" fill="#E5EFEF" stroke="#1C5D5E" stroke-width="1" />
+  <text x="62" y="104" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#1C5D5E">OBSERVED · SURVEY-WEIGHTED</text>
+  <text x="52" y="138" class="sans" font-size="17" font-weight="700" fill="#141E26">21 National Long COVID Measures</text>
+  <text x="52" y="163" class="sans" font-size="13" fill="#424E57">2024 AHRQ MEPS HC-256 (Adults 18–64)</text>
+  <text x="52" y="185" class="sans" font-size="13" fill="#424E57">95% CIs where reportable · All-cause,</text>
+  <text x="52" y="207" class="sans" font-size="13" fill="#424E57">non-causal · Work-loss unavailable</text>
+
+  <!-- Strict Separation Boundary -->
+  <line x1="36" y1="247" x2="368" y2="247" stroke="#7A4B12" stroke-width="1.5" stroke-dasharray="5 5" />
+  <rect x="134" y="235" width="136" height="24" rx="12" fill="#F5ECE0" stroke="#7A4B12" stroke-width="1.2" />
+  <text x="202" y="251" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#7A4B12">NEVER BLENDED</text>
+
+  <!-- Card 1B: 34 WV Indicators -->
+  <rect x="36" y="268" width="332" height="156" rx="10" fill="#F4F1EA" stroke="#174B70" stroke-width="1.75" />
+  <rect x="52" y="284" width="164" height="24" rx="4" fill="#E6EEF3" stroke="#174B70" stroke-width="1" />
+  <text x="62" y="300" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#174B70">CONTEXT · INDICATOR</text>
+  <text x="52" y="334" class="sans" font-size="17" font-weight="700" fill="#141E26">34 Statewide Context Indicators</text>
+  <text x="52" y="359" class="sans" font-size="13" fill="#424E57">West Virginia HRSA &amp; U.S. Census ACS</text>
+  <text x="52" y="381" class="sans" font-size="13" fill="#424E57">Healthcare access &amp; capacity context</text>
+  <text x="52" y="403" class="sans" font-size="13" fill="#424E57">Framed separately from MEPS estimates</text>
+
+  <!-- Connectors Column 1 -> Column 2 -->
+  <path d="M 368 150 L 404 150 L 404 224 L 434 224" fill="none" stroke="#174B70" stroke-width="2" marker-end="url(#arrow-ink)" />
+  <path d="M 368 346 L 404 346 L 404 272 L 434 272" fill="none" stroke="#174B70" stroke-width="2" marker-end="url(#arrow-ink)" />
+
+  <!-- Column 2: Deterministic Pilot Scenario Planner -->
+  <rect x="442" y="108" width="308" height="280" rx="12" fill="#FFFFFF" stroke="#7A4B12" stroke-width="2" />
+  <rect x="462" y="128" width="194" height="24" rx="4" fill="#F5ECE0" stroke="#7A4B12" stroke-width="1" />
+  <text x="472" y="144" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#7A4B12">SCENARIO · DETERMINISTIC</text>
+  <text x="462" y="182" class="sans" font-size="18.5" font-weight="700" fill="#141E26">Deterministic Pilot</text>
+  <text x="462" y="206" class="sans" font-size="18.5" font-weight="700" fill="#141E26">Scenario Planner</text>
+  <text x="462" y="240" class="sans" font-size="13.5" fill="#141E26">• User-defined reach &amp; capacity</text>
+  <text x="462" y="266" class="sans" font-size="13.5" fill="#141E26">• Transparent unit-cost parameters</text>
+  <text x="462" y="292" class="sans" font-size="13.5" fill="#141E26">• One-way sensitivity exploration</text>
+  <rect x="462" y="318" width="268" height="50" rx="6" fill="#F4F1EA" stroke="#E2DDD1" stroke-width="1" />
+  <text x="474" y="339" class="mono" font-size="10.5" font-weight="500" fill="#7A4B12">Illustrative scenario bounds only;</text>
+  <text x="474" y="356" class="mono" font-size="10.5" font-weight="500" fill="#7A4B12">not real-world clinical outcomes.</text>
+
+  <!-- Connector Column 2 -> Column 3 -->
+  <line x1="750" y1="248" x2="808" y2="248" stroke="#7A4B12" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <text x="779" y="236" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#7A4B12">BRIEF</text>
+
+  <!-- Column 3: Structured Data Requests & Exportable Decision Brief -->
+  <rect x="816" y="108" width="268" height="280" rx="12" fill="#081E34" stroke="#0E2C49" stroke-width="2" />
+  <rect x="836" y="128" width="166" height="24" rx="4" fill="#123657" stroke="#6C849C" stroke-width="1" />
+  <text x="846" y="144" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9FD8ED">OUTPUT · GOVERNANCE</text>
+  <text x="836" y="182" class="sans" font-size="18" font-weight="700" fill="#F7F5EF">Structured Data Requests</text>
+  <text x="836" y="206" class="sans" font-size="18" font-weight="700" fill="#F7F5EF">&amp; Exportable Brief</text>
+  <text x="836" y="240" class="sans" font-size="13.5" fill="#C7D4DF">• Explicit evidence-gap log</text>
+  <text x="836" y="266" class="sans" font-size="13.5" fill="#C7D4DF">• Auditable decision brief export</text>
+  <text x="836" y="292" class="sans" font-size="13.5" fill="#C7D4DF">• Literature-grounded AI optional</text>
+  <rect x="836" y="318" width="228" height="50" rx="6" fill="#0E2C49" stroke="#2D5275" stroke-width="1" />
+  <text x="848" y="339" class="mono" font-size="10.5" font-weight="500" fill="#8FD0E8">Zero on-site Gemini calls</text>
+  <text x="848" y="356" class="mono" font-size="10.5" font-weight="500" fill="#8FD0E8">in public static or live builds.</text>
+</svg>
