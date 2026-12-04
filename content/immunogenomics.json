@@ -62,6 +62,13 @@
       "sampleSummary": "Sorted immune populations (CD4+ T cells, CD8+ T cells, and CD14+ monocytes) providing cell-type-resolved bulk transcriptomic contrast."
     }
   ],
+  "figureKeyNotes": {
+    "heading": "Key interpretive notes before reading the figures",
+    "items": [
+      "Gene-level agreement across the two multiple sclerosis assay modalities (PBMC scRNA-seq in GSE144744 vs. sorted-cell bulk RNA-seq in GSE137143) was weak.",
+      "The bidirectional 93.5% and 94.7% label-transfer agreement in Figure 5 refers to six matched immune lineages, rather than clinical classification performance."
+    ]
+  },
   "figures": [
     {
       "src": "assets/immunogenomics/fig1_v2_study_design_three_cohorts.png",

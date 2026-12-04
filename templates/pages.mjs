@@ -452,8 +452,18 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
           </div>
         </div>
         <figure class="diagram-frame">
-          <img src="${escapeHtml(diagramSrc)}" alt="${escapeHtml(data.architectureDiagram.alt)}" width="${escapeHtml(data.architectureDiagram.width)}" height="${escapeHtml(data.architectureDiagram.height)}" loading="lazy" decoding="async">
-          <figcaption>${escapeHtml(data.architectureDiagram.caption)}</figcaption>
+          <a class="figure-zoom-link" href="${escapeHtml(diagramSrc)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Diagnostic Odyssey system architecture diagram (SVG)">
+            <img src="${escapeHtml(diagramSrc)}" alt="${escapeHtml(data.architectureDiagram.alt)}" width="${escapeHtml(data.architectureDiagram.width)}" height="${escapeHtml(data.architectureDiagram.height)}" loading="lazy" decoding="async">
+          </a>
+          <figcaption>
+            <p class="figure-caption-text">${escapeHtml(data.architectureDiagram.caption)}</p>
+            <p class="figure-meta-links">
+              <span class="mono-meta">Original schematic (SVG)</span>
+              <span class="figure-action-links">
+                <a class="figure-enlarge-link" href="${escapeHtml(diagramSrc)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Diagnostic Odyssey system architecture diagram (SVG)">Enlarge figure <span aria-hidden="true">&#8599;</span></a>
+              </span>
+            </p>
+          </figcaption>
         </figure>
         <div class="evidence-layers-grid">${layersHtml}</div>
       </div>
@@ -532,7 +542,7 @@ export function renderImmunogenomics(site, data, resolver) {
               <a href="${escapeHtml(licensing.figureLicenseUrl)}" target="_blank" rel="noopener noreferrer">Figure license terms (${escapeHtml(licensing.commitSha.slice(0, 7))}) <span aria-hidden="true">&#8599;</span></a>`
         : "";
       return `<figure class="study-figure">
-        <a class="figure-zoom-link" href="${escapeHtml(figUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution PNG for ${escapeHtml(fig.title)}">
+        <a class="figure-zoom-link" href="${escapeHtml(figUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge ${escapeHtml(fig.title)} (full-resolution PNG)">
           <img src="${escapeHtml(figUrl)}" alt="${escapeHtml(fig.alt)}" width="${escapeHtml(fig.width)}" height="${escapeHtml(fig.height)}" loading="lazy" decoding="async">
         </a>
         <figcaption>
@@ -540,7 +550,7 @@ export function renderImmunogenomics(site, data, resolver) {
           <p class="figure-meta-links">
             <span class="mono-meta">${escapeHtml(fig.attribution || fig.statusNote || "Open reproducible study (not peer-reviewed)")}</span>
             <span class="figure-action-links">
-              <a href="${escapeHtml(figUrl)}" target="_blank" rel="noopener noreferrer">View full-resolution PNG <span aria-hidden="true">&#8599;</span></a>
+              <a class="figure-enlarge-link" href="${escapeHtml(figUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge ${escapeHtml(fig.title)} (full-resolution PNG)">Enlarge figure <span aria-hidden="true">&#8599;</span></a>
               <a href="${escapeHtml(pinnedSourceUrl)}" target="_blank" rel="noopener noreferrer">Pinned source (${escapeHtml(data.header.commitSha.slice(0, 7))}) <span aria-hidden="true">&#8599;</span></a>${licenseLinks}
             </span>
           </p>
@@ -584,6 +594,7 @@ export function renderImmunogenomics(site, data, resolver) {
             <p>${escapeHtml(data.cohortSummaryLead)}</p>
           </div>
         </div>
+        <p class="table-scroll-cue">Scroll horizontally to view all cohort columns <span aria-hidden="true">&#8594;</span></p>
         <section class="table-wrap" tabindex="0" aria-label="Audited study cohorts">
           <table class="data-table">
             <thead>
@@ -609,6 +620,16 @@ export function renderImmunogenomics(site, data, resolver) {
             <p>All scales, legends, and annotations match the audited reproducible pipeline without alteration.</p>
           </div>
         </div>
+        ${
+          data.figureKeyNotes?.items?.length
+            ? `<aside class="figure-key-notes">
+          <h3>${escapeHtml(data.figureKeyNotes.heading)}</h3>
+          <ul class="bullet-list">
+            ${data.figureKeyNotes.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ul>
+        </aside>`
+            : ""
+        }
         <div class="figures-stack">${figuresHtml}</div>
       </div>
     </section>
@@ -674,8 +695,18 @@ export function renderPetEnigma(site, data) {
     <section class="section section-paper-soft">
       <div class="shell">
         <figure class="diagram-frame">
-          <img src="${escapeHtml(toRootPath(data.diagram.src))}" alt="${escapeHtml(data.diagram.alt)}" width="${escapeHtml(data.diagram.width)}" height="${escapeHtml(data.diagram.height)}" loading="eager" decoding="async">
-          <figcaption>${escapeHtml(data.diagram.caption)}</figcaption>
+          <a class="figure-zoom-link" href="${escapeHtml(toRootPath(data.diagram.src))}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge PET and spatial transcriptomics workflow diagram (SVG)">
+            <img src="${escapeHtml(toRootPath(data.diagram.src))}" alt="${escapeHtml(data.diagram.alt)}" width="${escapeHtml(data.diagram.width)}" height="${escapeHtml(data.diagram.height)}" loading="eager" decoding="async">
+          </a>
+          <figcaption>
+            <p class="figure-caption-text">${escapeHtml(data.diagram.caption)}</p>
+            <p class="figure-meta-links">
+              <span class="mono-meta">Original schematic (SVG)</span>
+              <span class="figure-action-links">
+                <a class="figure-enlarge-link" href="${escapeHtml(toRootPath(data.diagram.src))}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge PET and spatial transcriptomics workflow diagram (SVG)">Enlarge figure <span aria-hidden="true">&#8599;</span></a>
+              </span>
+            </p>
+          </figcaption>
         </figure>
       </div>
     </section>
