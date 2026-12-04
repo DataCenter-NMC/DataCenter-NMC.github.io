@@ -16,6 +16,21 @@
     "heading": "Structured pathways for external investigators and clinical partners.",
     "lead": "We welcome rigorous academic, public-health, and translational collaborations that pair clinical or population expertise with reproducible biostatistics, medical imaging, and transparent AI."
   },
+  "inquiry": {
+    "id": "inquiries",
+    "eyebrow": "Institutional Contact Channel",
+    "heading": "Research collaboration inquiries",
+    "paragraphs": [
+      "We welcome inquiries from academic investigators, clinical researchers, public-health organizations, and computational scientists interested in collaborative biomedical research.",
+      "Please briefly describe your research question, available data or methodological needs, and anticipated collaboration goals."
+    ],
+    "email": "info@nmresearchfoundation.org",
+    "emailLabel": "Email info@nmresearchfoundation.org",
+    "contactPageUrl": "https://nmresearchfoundation.org/contact/",
+    "contactPageLabel": "NMRF official contact page",
+    "channelNote": "This is Northern Medical Research Foundation's publicly listed general institutional contact channel, not a separately confirmed dedicated research inbox.",
+    "privacyNotice": "Please do not include patient-identifiable information, confidential datasets, or sensitive clinical information in initial inquiries."
+  },
   "modes": [
     {
       "number": "01",

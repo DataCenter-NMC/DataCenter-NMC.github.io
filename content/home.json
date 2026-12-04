@@ -28,8 +28,8 @@
         "label": "First Place · $200,000 · TOPx HHS 2026",
         "variant": "award"
       },
-      "text": "Diagnostic Odyssey — with Ian Liu as principal contributor.",
-      "teamNote": "Submitted under Northern Medical Research · Announced November 9, 2026",
+      "text": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry.",
+      "teamNote": "Phase 2, 2026 TOPx HHS Tech Sprint (Nov 9, 2026) · Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
       "href": "/news/topx-phase-2-diagnostic-odyssey/",
       "linkLabel": "Read announcement"
     },
@@ -113,8 +113,8 @@
     },
     "title": "Diagnostic Odyssey",
     "lead": "An evidence-linked public-data decision-support prototype addressing prolonged diagnostic journeys, care access barriers, and economic burden in invisible illness.",
-    "attributionShort": "Diagnostic Odyssey — with Ian Liu as principal contributor.",
-    "attributionSub": "Submitted under Northern Medical Research · Phase 2 of the 2026 TOPx HHS Tech Sprint · Announced November 9, 2026",
+    "attributionShort": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness.",
+    "attributionSub": "The Innovation Center, Northern Medical Center recognizes Ian Liu as the project's principal contributor, alongside the contributions of the broader team · Announced November 9, 2026",
     "primaryCta": {
       "label": "Read case study",
       "href": "/research/diagnostic-odyssey/"
@@ -386,8 +386,8 @@
     "eyebrow": "Collaborate",
     "heading": "Interested in rigorous, transparent health research?",
     "primaryCta": {
-      "label": "Collaboration pathways",
-      "href": "/collaborate/"
+      "label": "Research collaboration inquiries",
+      "href": "/collaborate/#inquiries"
     },
     "secondaryCta": {
       "label": "Visit Northern Medical Center",

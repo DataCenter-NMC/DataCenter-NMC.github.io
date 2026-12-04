@@ -979,6 +979,27 @@ export function renderCollaborate(site, data) {
     )
     .join("");
 
+  const inquiry = data.inquiry;
+  const inquirySectionHtml = inquiry
+    ? `
+    <section class="section section-paper-soft" id="${escapeHtml(inquiry.id || "inquiries")}">
+      <div class="shell">
+        <div class="inquiry-card">
+          <p class="section-label">${escapeHtml(inquiry.eyebrow)}</p>
+          <h2>${escapeHtml(inquiry.heading)}</h2>
+          ${inquiry.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+          <p>Contact Northern Medical Research Foundation at <a href="mailto:${escapeHtml(inquiry.email)}">${escapeHtml(inquiry.email)}</a> or through its <a href="${escapeHtml(inquiry.contactPageUrl)}" rel="noopener noreferrer">official contact page <span aria-hidden="true">&#8599;</span></a>.</p>
+          <div class="inquiry-actions">
+            <a class="button button-primary" href="mailto:${escapeHtml(inquiry.email)}">${escapeHtml(inquiry.emailLabel)}</a>
+            <a class="text-link" href="${escapeHtml(inquiry.contactPageUrl)}" rel="noopener noreferrer">${escapeHtml(inquiry.contactPageLabel)} <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <p class="inquiry-channel-note">${escapeHtml(inquiry.channelNote)}</p>
+          <p class="inquiry-privacy-note">${escapeHtml(inquiry.privacyNotice)}</p>
+        </div>
+      </div>
+    </section>`
+    : "";
+
   return `
     <section class="page-hero" id="top">
       <div class="shell">
@@ -988,8 +1009,8 @@ export function renderCollaborate(site, data) {
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
       </div>
     </section>
-
-    <section class="section section-paper-soft">
+${inquirySectionHtml}
+    <section class="section">
       <div class="shell">
         <div class="section-head">
           <p class="section-label">Collaboration Modes</p>
@@ -1002,7 +1023,7 @@ export function renderCollaborate(site, data) {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-paper-soft">
       <div class="shell">
         <div class="section-head">
           <p class="section-label">Division of Expertise</p>

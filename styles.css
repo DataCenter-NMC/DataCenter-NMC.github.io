@@ -2055,6 +2055,62 @@
     text-decoration: none;
   }
 
+  .inquiry-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--cobalt);
+    padding: 28px 32px;
+    max-width: 820px;
+  }
+
+  .inquiry-card h2 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 500;
+    color: var(--navy-deep);
+    margin: 8px 0 14px;
+  }
+
+  .inquiry-card p {
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0 0 12px;
+  }
+
+  .inquiry-card p a {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .inquiry-card p a:hover {
+    color: var(--navy);
+  }
+
+  .inquiry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin: 20px 0 18px;
+  }
+
+  .inquiry-channel-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    margin-bottom: 8px;
+  }
+
+  .inquiry-privacy-note {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy-deep);
+    margin-bottom: 0;
+  }
+
   /* Reveal: Never trap content at opacity 0 */
   .reveal {
     opacity: 1;
