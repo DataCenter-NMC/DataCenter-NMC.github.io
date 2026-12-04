@@ -14,7 +14,7 @@
   "header": {
     "eyebrow": "Methodological Workflow Example · Neuroimaging",
     "heading": "Quantitative PET & Spatial Transcriptomics Workflow",
-    "lead": "A contributor-developed methodological pipeline example demonstrating how dynamic PET kinetic quantification can be connected reproducibly to cortical/subcortical surface mapping and Allen Human Brain Atlas (AHBA) spatial gene expression.",
+    "lead": "How can regional estimates from dynamic PET be compared with spatial gene expression? This contributor-developed example connects kinetic modeling, surface mapping and Allen Human Brain Atlas (AHBA) expression in a reproducible workflow.",
     "badge": {
       "label": "Contributor Method",
       "variant": "contributor-method"
@@ -59,7 +59,7 @@
       "number": "04",
       "tool": "Normalization",
       "title": "Regional V_T & Subject-Level Z-Scores",
-      "description": "Summarizes regional V_T estimates and computes standardized within-subject or reference Z-score spatial profiles for downstream regional comparison."
+      "description": "For each subject and session, subtracts the mean V_T across that subject’s regions and divides by the within-subject standard deviation across regions; standardized regional profiles are then averaged across subjects by session."
     },
     {
       "number": "05",
@@ -79,7 +79,8 @@
     "items": [
       "Contributor-developed methodological example only; demonstrates software interoperability rather than clinical or diagnostic performance.",
       "Spatial correlation against normative Allen Human Brain Atlas donor post-mortem expression is ecological and exploratory—not validated cellular deconvolution or causal target proof.",
-      "Independent prospective imaging cohorts, test-retest reliability checks, and clinical covariates are required before any biological or translational claims."
+      "Independent prospective imaging cohorts, test-retest reliability checks, and clinical covariates are required before any biological or translational claims.",
+      "The example repository is licensed under GPL-3.0 at the pinned revision; third-party data and dependencies retain their own terms."
     ]
   }
 }

@@ -13,8 +13,8 @@
   },
   "header": {
     "eyebrow": "Research Outputs & Provenance",
-    "heading": "Publications, open studies, and prior external scholarship.",
-    "lead": "Every output is labeled by institutional provenance and peer-review status so contributor-authored papers and prior external publications are never confused with work produced by the Innovation Center."
+    "heading": "Publications, research software and prototypes.",
+    "lead": "Explore the Center’s public research outputs alongside contributor scholarship and prior external publications, with the origin and review status of each clearly labeled."
   },
   "featured": {
     "badge": {
@@ -33,6 +33,16 @@
     "fullUrl": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13926/1392603/Explainable-harmonized-cortical-graph-neural-networks-for-risk-prediction-of/10.1117/12.3087886.full"
   },
   "openStudies": [
+    {
+      "badge": {
+        "label": "Award-winning prototype",
+        "variant": "award"
+      },
+      "localHref": "/research/diagnostic-odyssey/",
+      "title": "Diagnostic Odyssey — Long COVID evidence and cost-of-illness planning",
+      "citation": "Public-data decision-support prototype, awarded a $200,000 Phase 2 First Place prize in the 2026 TOPx HHS Tech Sprint (Cost of Illness).",
+      "demoUrl": "https://diagnostic-odyssey-psi.vercel.app/"
+    },
     {
       "badge": {
         "label": "Open Study · Not Peer-Reviewed",

@@ -763,7 +763,7 @@ export function renderPublications(site, data) {
           <h3><a href="${escapeHtml(toRootPath(study.localHref))}">${escapeHtml(study.title)}</a></h3>
           <p>${escapeHtml(study.citation)}</p>
         </div>
-        <a class="text-link" href="${escapeHtml(study.repoUrl)}" rel="noopener noreferrer">Repository &#8599;</a>
+        ${study.repoUrl ? `<a class="text-link" href="${escapeHtml(study.repoUrl)}" rel="noopener noreferrer">Repository &#8599;</a>` : study.demoUrl ? `<a class="text-link" href="${escapeHtml(study.demoUrl)}" rel="noopener noreferrer">Prototype &#8599;</a>` : ""}
       </article>`
     )
     .join("");
@@ -816,10 +816,10 @@ export function renderPublications(site, data) {
       <div class="shell">
         <div class="prior-work-head">
           <div>
-            <p class="section-label">Open Computational Outputs</p>
-            <h2>Open studies &amp; contributor methods</h2>
+            <p class="section-label">Public Research Outputs</p>
+            <h2>Prototypes, open studies &amp; contributor methods</h2>
           </div>
-          <p>Reproducible repositories tagged explicitly as non-peer-reviewed open studies or methodological workflows.</p>
+          <p>Public prototypes, non-peer-reviewed open studies and reproducible methodological workflows.</p>
         </div>
         <div class="work-list">${openHtml}</div>
       </div>

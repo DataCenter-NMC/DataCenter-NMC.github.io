@@ -14,7 +14,7 @@
   "header": {
     "eyebrow": "Open Computational Study · Transcriptomics",
     "heading": "Comparative Immunogenomics across COVID-19 and Multiple Sclerosis",
-    "lead": "A reproducible donor-level synthesis examining immune transcriptional programs, regulatory footprints, and cross-cohort replicability across acute COVID-19 and multiple sclerosis cohorts while explicitly accounting for measurement-modality and study-design differences.",
+    "lead": "Which immune transcriptional and regulatory patterns are shared or distinct across acute COVID-19 and multiple sclerosis, and how much do assay and cohort design affect that comparison? This reproducible donor-level study examines these questions across three public cohorts.",
     "badge": {
       "label": "Open Study · Not Peer-Reviewed",
       "variant": "open-study"
@@ -31,12 +31,12 @@
     },
     "reportLinks": [
       {
-        "label": "Executive brief (HTML at pinned commit)",
-        "href": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_executive_brief.html"
+        "label": "Executive brief (PDF at pinned commit)",
+        "href": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_executive_brief.pdf"
       },
       {
-        "label": "Full technical report (HTML at pinned commit)",
-        "href": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_report.html"
+        "label": "Full technical report (PDF at pinned commit)",
+        "href": "https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_report.pdf"
       }
     ]
   },
@@ -63,10 +63,11 @@
     }
   ],
   "figureKeyNotes": {
-    "heading": "Key interpretive notes before reading the figures",
+    "heading": "What the study shows and how to interpret it",
     "items": [
       "Gene-level agreement across the two multiple sclerosis assay modalities (PBMC scRNA-seq in GSE144744 vs. sorted-cell bulk RNA-seq in GSE137143) was weak.",
-      "The bidirectional 93.5% and 94.7% label-transfer agreement in Figure 5 refers to six matched immune lineages, rather than clinical classification performance."
+      "The bidirectional 93.5% and 94.7% label-transfer agreement in Figure 5 refers to six matched immune lineages, rather than clinical classification performance.",
+      "Figures 1, 4, and 5 are selected for this overview; the remaining figures and complete analysis are available in the source study and reports."
     ]
   },
   "figures": [
