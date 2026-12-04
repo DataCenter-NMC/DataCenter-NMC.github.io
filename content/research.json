@@ -72,7 +72,7 @@
   "capabilities": {
     "eyebrow": "Core Capabilities",
     "heading": "Methodological breadth organized around real biomedical questions.",
-    "lead": "Beyond active public prototypes and open repositories, our capability areas span quantitative methodology, multimodal biomedical data, and clinically grounded evaluation.",
+    "lead": "Four broad research directions connect the public work to future collaboration. Computational biology is highlighted separately as a demonstrated specialization within biostatistics and multimodal data.",
     "items": [
       {
         "id": "population",
@@ -117,7 +117,7 @@
       {
         "id": "methods",
         "number": "03",
-        "title": "Biostatistics, explainable AI & multimodal data",
+        "title": "Biostatistics, computational biology & multimodal data",
         "summary": "Statistical learning, cross-cohort reproducibility auditing, and explainable modeling—grounded in open computational workflows and contributor scholarship, with prospective multimodal integration pursued through external collaborations.",
         "methods": [
           "Explainable AI & graph models",

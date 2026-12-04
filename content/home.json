@@ -13,8 +13,8 @@
   },
   "hero": {
     "eyebrow": "Innovation Center, Northern Medical Center",
-    "heading": "Better health data research starts with visible evidence.",
-    "lead": "We connect clinical perspective, biostatistics, medical imaging, and responsible artificial intelligence to turn complex biomedical and public health data into transparent, uncertainty-aware research.",
+    "heading": "Biomedical research grounded in transparent evidence.",
+    "lead": "We develop reproducible computational methods to understand complex disease, improve biomedical measurement, and support evidence-informed decisions. Each estimate retains its population, uncertainty, and validation status.",
     "primaryCta": {
       "label": "Explore Diagnostic Odyssey",
       "href": "/research/diagnostic-odyssey/"
@@ -43,8 +43,8 @@
           "shortLabel": "Public & Clinical Evidence",
           "tag": "Survey · Context",
           "badge": {
-            "label": "Observed · Survey-Weighted",
-            "variant": "observed"
+            "label": "Evidence sources",
+            "variant": "context"
           },
           "panelHeading": "Keep national estimates, state context, and cohorts separated.",
           "panelSummary": "Descriptive population surveys such as 2024 AHRQ MEPS HC-256 and statewide HRSA/ACS indicators retain independent denominators, scopes, and reporting rules rather than being blended into synthetic indices.",
@@ -57,8 +57,8 @@
           "shortLabel": "Quantitative & Spatial Methods",
           "tag": "Imaging · Biology",
           "badge": {
-            "label": "Open Study · Not Peer-Reviewed",
-            "variant": "open-study"
+            "label": "Quantitative methods",
+            "variant": "context"
           },
           "panelHeading": "Match analytical rigor to measurement modality.",
           "panelSummary": "From PET kinetic modeling mapped against Allen Human Brain Atlas spatial expression to donor-level single-cell and sorted-cell transcriptomic syntheses, pipelines record modality differences explicitly.",
@@ -71,8 +71,8 @@
           "shortLabel": "Transparent Uncertainty & Validation",
           "tag": "Reproducibility · Scope",
           "badge": {
-            "label": "Contributor Method",
-            "variant": "contributor-method"
+            "label": "Uncertainty & validation",
+            "variant": "context"
           },
           "panelHeading": "Make confidence intervals, sensitivity, and evidence gaps inspectable.",
           "panelSummary": "Deterministic scenario planning and cross-cohort replicability checks expose parameter assumptions, missingness, and external validation prerequisites before any operational use.",
@@ -85,8 +85,8 @@
           "shortLabel": "Decision & Policy Support",
           "tag": "Oversight · Governance",
           "badge": {
-            "label": "Scenario · Deterministic",
-            "variant": "scenario"
+            "label": "Decision support",
+            "variant": "context"
           },
           "panelHeading": "Support human decision-makers without autonomous clinical claims.",
           "panelSummary": "Exportable policy briefs, structured data-request workflows, and whole-person clinical framing keep human review, institutional approvals, and non-medical-advice boundaries central.",
@@ -182,7 +182,7 @@
       {
         "id": "imaging",
         "number": "02",
-        "title": "Quantitative neuroimaging, PET & neurophysiology",
+        "title": "Quantitative neuroimaging & neurophysiology",
         "summary": "Publicly illustrated through a contributor-developed PET kinetic and spatial-transcriptomic workflow, alongside contributor expertise and collaborative interest in MRI and EEG signal analysis.",
         "tags": [
           "Quantitative PET",
@@ -247,7 +247,7 @@
     "id": "publications",
     "eyebrow": "Research outputs",
     "heading": "Contributor publications and prior scholarship.",
-    "lead": "Outputs are labeled explicitly by provenance so contributor-authored papers and prior external scholarship remain distinct from Innovation Center institutional work.",
+    "lead": "Contributor publications and prior scholarship are labeled separately from the Center’s research outputs.",
     "featured": {
       "badge": {
         "label": "Contributor Scholarship",
