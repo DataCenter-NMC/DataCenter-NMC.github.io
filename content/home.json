@@ -102,7 +102,7 @@
     "textMiddle": ", with projects conducted in collaboration with ",
     "foundationLabel": "Northern Medical Research Foundation",
     "textSuffix": ".",
-    "tag": "Clinical context · Quantitative craft"
+    "tag": "Clinical context · Quantitative rigor"
   },
   "flagship": {
     "id": "work",
@@ -165,13 +165,13 @@
     "id": "research",
     "eyebrow": "Research capabilities",
     "heading": "A connected view of biomedical and population health data.",
-    "lead": "Our research architecture spans population evidence, quantitative imaging, computational biology, and whole-person clinical intelligence, choosing methods to fit the evidence and question.",
+    "lead": "Our work spans population evidence, quantitative imaging, computational biology, and whole-person clinical research, choosing methods to fit the evidence and question.",
     "items": [
       {
         "id": "population",
         "number": "01",
         "title": "Population evidence & public-health burden",
-        "summary": "Survey-weighted public datasets, access indicators, and transparent evidence syntheses that clarify diagnostic delays and avoidable health-system friction without blurring denominators.",
+        "summary": "Survey-weighted public datasets, access indicators, and transparent policy briefs—demonstrated in Diagnostic Odyssey—that clarify diagnostic delays without blending incompatible denominators.",
         "tags": [
           "Survey epidemiology",
           "Access indicators",
@@ -183,7 +183,7 @@
         "id": "imaging",
         "number": "02",
         "title": "Quantitative neuroimaging, PET & neurophysiology",
-        "summary": "Reproducible pipelines spanning quantitative PET kinetic modeling, structural and functional MRI, EEG signal analysis, and spatial brain-transcriptomic integration.",
+        "summary": "Publicly illustrated through a contributor-developed PET kinetic and spatial-transcriptomic workflow, alongside contributor expertise and collaborative interest in MRI and EEG signal analysis.",
         "tags": [
           "Quantitative PET",
           "Neuroimaging & EEG",
@@ -195,7 +195,7 @@
         "id": "methods",
         "number": "03",
         "title": "Biostatistics, computational biology & multimodal data",
-        "summary": "Donor-level statistical learning, single-cell and bulk transcriptomic synthesis, cross-cohort replicability auditing, and modality-aware inference with uncertainty kept visible.",
+        "summary": "Donor-level statistical inference, cross-cohort replicability auditing, and explainable modeling—illustrated across our open immunogenomics study and contributor scholarship, with uncertainty kept visible.",
         "tags": [
           "Statistical learning",
           "Computational biology",
@@ -207,7 +207,7 @@
         "id": "whole-person",
         "number": "04",
         "title": "Whole-person & evidence-informed clinical intelligence",
-        "summary": "Mental health, chronic multisystem illness, and integrative clinical questions studied with measurable outcomes, human oversight, and strict respect for clinical validation boundaries.",
+        "summary": "A collaborative research direction guided by clinical mentorship in psychiatry and integrative medicine, pairing measurable outcomes with human-oversight decision support and explicit validation boundaries.",
         "tags": [
           "Mental & brain health",
           "Clinical intelligence",
@@ -219,7 +219,7 @@
   },
   "portfolioHighlights": {
     "eyebrow": "Open studies & contributor methods",
-    "heading": "Reproducible computational work documented with clear epistemic boundaries.",
+    "heading": "Reproducible computational work documented with explicit scope and validation status.",
     "items": [
       {
         "badge": {
@@ -269,7 +269,7 @@
   "peoplePreview": {
     "id": "people",
     "eyebrow": "People",
-    "heading": "Clinical perspective meets quantitative craft.",
+    "heading": "Clinical perspective and quantitative rigor.",
     "lead": "An interdisciplinary group bridging clinical medicine, neuroimaging, biostatistics, and applied artificial intelligence.",
     "members": [
       {
@@ -362,7 +362,7 @@
   "approach": {
     "id": "about",
     "eyebrow": "About the Innovation Center",
-    "heading": "Institutional roots. Disciplined methodological craft.",
+    "heading": "Institutional roots and disciplined methodology.",
     "lead": "Innovation Center, Northern Medical Center is a data and artificial intelligence research unit within Northern Medical Center, conducting projects in collaboration with Northern Medical Research Foundation where clinical context, public evidence, and quantitative rigor meet.",
     "principles": [
       {

@@ -19,6 +19,12 @@
       "label": "Contributor Method",
       "variant": "contributor-method"
     },
+    "contributorByline": {
+      "prefix": "Contributor-developed workflow by ",
+      "name": "Ian Liu",
+      "href": "/people/#ian-liu",
+      "suffix": "."
+    },
     "scopeNotice": "Methodological scope notice: Maintained in example-ENIGMA-Vt-Use strictly as an illustrative contributor workflow example. It is not a clinical validation study, a disease-specific biological finding, or a validated cellular deconvolution method.",
     "commitSha": "9354b9667e4c4bbb371fef30f5efbec639325a49",
     "repoUrl": "https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use"

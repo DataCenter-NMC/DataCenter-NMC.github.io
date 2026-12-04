@@ -78,36 +78,62 @@
         "id": "population",
         "number": "01",
         "title": "Population evidence & public-health burden",
-        "summary": "Survey-weighted epidemiological analysis, healthcare access mapping, and policy-grade evidence briefs that expose denominator limits and missing data instead of obscuring them.",
+        "summary": "Survey-weighted epidemiological analysis, healthcare access mapping, and policy-grade evidence briefs—demonstrated publicly in Diagnostic Odyssey—that expose denominator limits and missing data instead of obscuring them.",
         "methods": [
           "Complex survey weighting (MEPS)",
           "State & workforce context (HRSA/ACS)",
           "Deterministic resource modeling",
           "Structured data requests"
+        ],
+        "relatedLinks": [
+          {
+            "label": "Diagnostic Odyssey case study",
+            "href": "/research/diagnostic-odyssey/"
+          }
         ]
       },
       {
         "id": "imaging",
         "number": "02",
         "title": "Quantitative neuroimaging & neurophysiology",
-        "summary": "End-to-end quantitative pipelines across structural/functional MRI, dynamic PET kinetic modeling, and EEG neurophysiology, anchored to anatomical atlases and quality-control criteria.",
+        "summary": "Demonstrated publicly through a contributor-developed quantitative PET and spatial transcriptomics workflow, alongside contributor expertise and collaborative research directions in structural/functional MRI and EEG neurophysiology.",
         "methods": [
           "Quantitative PET (V_T, MA1)",
-          "Cortical & subcortical morphometry",
-          "EEG signal & aging dynamics",
-          "Spatial brain transcriptomics"
+          "Spatial brain transcriptomics",
+          "Cortical morphometry (contributor scholarship)",
+          "EEG neurophysiology (collaborative focus)"
+        ],
+        "relatedLinks": [
+          {
+            "label": "PET & Spatial Workflow (contributor method)",
+            "href": "/research/pet-enigma-workflow/"
+          },
+          {
+            "label": "SPIE 2026 contributor paper",
+            "href": "/publications/"
+          }
         ]
       },
       {
         "id": "methods",
         "number": "03",
         "title": "Biostatistics, explainable AI & multimodal data",
-        "summary": "Statistical learning, graph neural architectures, cross-site harmonization, and uncertainty quantification designed so clinicians and reviewers can inspect model behavior.",
+        "summary": "Statistical learning, cross-cohort reproducibility auditing, and explainable modeling—grounded in open computational workflows and contributor scholarship, with prospective multimodal integration pursued through external collaborations.",
         "methods": [
           "Explainable AI & graph models",
           "Statistical learning & inference",
-          "Multimodal data integration",
-          "Cross-cohort reproducibility"
+          "Cross-cohort reproducibility",
+          "Multimodal data integration (collaborative focus)"
+        ],
+        "relatedLinks": [
+          {
+            "label": "Comparative Immunogenomics",
+            "href": "/research/comparative-immunogenomics/"
+          },
+          {
+            "label": "Publications & contributor scholarship",
+            "href": "/publications/"
+          }
         ]
       },
       {
@@ -120,18 +146,34 @@
           "Pathway & regulatory scoring",
           "Reference mapping & AUROC",
           "Modality-aware synthesis"
+        ],
+        "relatedLinks": [
+          {
+            "label": "Comparative Immunogenomics open study",
+            "href": "/research/comparative-immunogenomics/"
+          }
         ]
       },
       {
         "id": "whole-person",
         "number": "05",
         "title": "Whole-person & evidence-informed clinical intelligence",
-        "summary": "Bridging psychiatric, neurological, and integrative clinical perspectives with measurable outcomes, transparent decision support, and strict human-in-the-loop governance.",
+        "summary": "A prospective collaborative direction pairing clinical mentorship in psychiatry and integrative medicine with transparent, human-oversight data workflows for invisible and complex chronic illness—subject to formal external validation.",
         "methods": [
-          "Mental & brain health outcomes",
+          "Clinical mentorship in mental & brain health",
           "Invisible illness care pathways",
           "Human-oversight AI workflows",
           "External validation planning"
+        ],
+        "relatedLinks": [
+          {
+            "label": "Diagnostic Odyssey case study",
+            "href": "/research/diagnostic-odyssey/"
+          },
+          {
+            "label": "Collaboration inquiries",
+            "href": "/collaborate/#inquiries"
+          }
         ]
       }
     ]

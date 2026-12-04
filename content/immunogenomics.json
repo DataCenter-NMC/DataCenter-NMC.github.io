@@ -19,7 +19,7 @@
       "label": "Open Study · Not Peer-Reviewed",
       "variant": "open-study"
     },
-    "statusNotice": "Epistemic status: This is an open, reproducible computational study and public technical report hosted on GitHub. It has not undergone formal peer review and should not be interpreted as establishing causal mechanisms or validated clinical biomarkers.",
+    "statusNotice": "Publication status: This is an open, reproducible computational study and public technical report hosted on GitHub. It has not undergone formal peer review and should not be interpreted as establishing causal mechanisms or validated clinical biomarkers.",
     "commitSha": "88b9af7df27cd49f78bad5d250e6b701d02aacf0",
     "repoUrl": "https://github.com/DataCenter-NMC/comparative-immunogenomics",
     "licensing": {

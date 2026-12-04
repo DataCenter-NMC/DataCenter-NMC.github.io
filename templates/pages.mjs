@@ -332,6 +332,13 @@ export function renderResearchIndex(site, data) {
         <h3>${escapeHtml(cap.title)}</h3>
         <p>${escapeHtml(cap.summary)}</p>
         <ul class="cap-tags">${cap.methods.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul>
+        ${
+          cap.relatedLinks?.length
+            ? `<div class="cap-related-links">${cap.relatedLinks
+                .map((l) => `<a class="text-link" href="${escapeHtml(toRootPath(l.href))}">${escapeHtml(l.label)} <span aria-hidden="true">&#8594;</span></a>`)
+                .join("")}</div>`
+            : ""
+        }
       </article>`
     )
     .join("");
@@ -352,7 +359,7 @@ export function renderResearchIndex(site, data) {
           <p class="section-label">Active Programs &amp; Workflows</p>
           <div>
             <h2>From public-data prototypes to open computational studies.</h2>
-            <p>Each initiative is tagged by its current epistemic and validation status.</p>
+            <p>Each initiative is labeled by its publication status, provenance, and validation stage.</p>
           </div>
         </div>
         <div class="portfolio-rows">${programsHtml}</div>
@@ -569,6 +576,11 @@ export function renderImmunogenomics(site, data, resolver) {
         </div>
         <h1>${escapeHtml(data.header.heading)}</h1>
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
+        ${
+          data.header.contributorByline
+            ? `<p class="contributor-byline">${escapeHtml(data.header.contributorByline.prefix)}<a href="${escapeHtml(toRootPath(data.header.contributorByline.href))}">${escapeHtml(data.header.contributorByline.name)}</a>${escapeHtml(data.header.contributorByline.suffix || "")}</p>`
+            : ""
+        }
         <div class="status-callout">
           <p>${escapeHtml(data.header.statusNotice)}</p>
           <p class="mono-meta">Pinned scientific revision: <code>${escapeHtml(data.header.commitSha)}</code></p>
@@ -682,6 +694,11 @@ export function renderPetEnigma(site, data) {
         </div>
         <h1>${escapeHtml(data.header.heading)}</h1>
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
+        ${
+          data.header.contributorByline
+            ? `<p class="contributor-byline">${escapeHtml(data.header.contributorByline.prefix)}<a href="${escapeHtml(toRootPath(data.header.contributorByline.href))}">${escapeHtml(data.header.contributorByline.name)}</a>${escapeHtml(data.header.contributorByline.suffix || "")}</p>`
+            : ""
+        }
         <div class="status-callout">
           <p>${escapeHtml(data.header.scopeNotice)}</p>
           <p class="mono-meta">Pinned commit: <code>${escapeHtml(data.header.commitSha)}</code></p>

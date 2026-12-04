@@ -2157,6 +2157,32 @@
     margin-bottom: 0;
   }
 
+  .contributor-byline {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin: 14px 0 0;
+  }
+
+  .contributor-byline a {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .contributor-byline a:hover {
+    color: var(--navy-deep);
+  }
+
+  .cap-related-links {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
   /* Reveal: Never trap content at opacity 0 */
   .reveal {
     opacity: 1;

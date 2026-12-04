@@ -13,7 +13,7 @@
   },
   "header": {
     "eyebrow": "People",
-    "heading": "Clinical perspective meets quantitative craft.",
+    "heading": "Clinical perspective and quantitative rigor.",
     "lead": "An interdisciplinary group combining clinical mentorship, medical imaging expertise, biostatistics, and reproducible artificial intelligence."
   },
   "members": [
@@ -51,6 +51,10 @@
         {
           "label": "TOPx Phase 2 announcement",
           "href": "/news/topx-phase-2-diagnostic-odyssey/"
+        },
+        {
+          "label": "PET & spatial workflow",
+          "href": "/research/pet-enigma-workflow/"
         },
         {
           "label": "SPIE 2026 paper (DOI)",

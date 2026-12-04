@@ -35,7 +35,7 @@
     "heading": "Why prolonged diagnostic journeys are difficult to quantify cleanly.",
     "paragraphs": [
       "People living with invisible and complex multisystem conditions—including Long COVID—frequently navigate fragmented specialist referrals, high out-of-pocket costs, and uneven regional clinic capacity before receiving coordinated care. Yet policy and health-system planning teams rarely have a single place to inspect national survey estimates alongside local access constraints without conflating incompatible data sources.",
-      "Diagnostic Odyssey was built for the Cost of Illness challenge track of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. Rather than compressing disparate datasets into an opaque composite score, the prototype preserves strict epistemic boundaries across national survey evidence, statewide access indicators, and user-parameterized pilot planning."
+      "Diagnostic Odyssey was built for the Cost of Illness challenge track of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. Rather than compressing disparate datasets into an opaque composite score, the prototype keeps national survey evidence, statewide access indicators, and user-parameterized pilot planning strictly separated."
     ]
   },
   "architectureDiagram": {
