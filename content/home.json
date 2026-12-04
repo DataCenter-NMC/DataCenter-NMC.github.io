@@ -28,7 +28,7 @@
         "label": "First Place · $200,000 · TOPx HHS 2026",
         "variant": "award"
       },
-      "text": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry.",
+      "text": "Diagnostic Odyssey, entered by Northern Medical Research in Cost of Illness, was awarded one of five $200,000 First Place prizes.",
       "teamNote": "Phase 2, 2026 TOPx HHS Tech Sprint (Nov 9, 2026) · Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
       "href": "/news/topx-phase-2-diagnostic-odyssey/",
       "linkLabel": "Read announcement"
@@ -113,8 +113,8 @@
     },
     "title": "Diagnostic Odyssey",
     "lead": "An evidence-linked public-data decision-support prototype addressing prolonged diagnostic journeys, care access barriers, and economic burden in invisible illness.",
-    "attributionShort": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness.",
-    "attributionSub": "The Innovation Center, Northern Medical Center recognizes Ian Liu as the project's principal contributor, alongside the contributions of the broader team · Announced November 9, 2026",
+    "attributionShort": "Diagnostic Odyssey was awarded a $200,000 Phase 2 First Place prize (Cost of Illness, 2026 TOPx HHS Tech Sprint).",
+    "attributionSub": "Northern Medical Research team · The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
     "primaryCta": {
       "label": "Read case study",
       "href": "/research/diagnostic-odyssey/"
@@ -141,7 +141,7 @@
           "variant": "observed"
         },
         "title": "21 National MEPS Measures",
-        "summary": "Reviewed Long COVID descriptive estimates for adults aged 18–64 from 2024 AHRQ MEPS HC-256 with 95% confidence intervals where reportable, explicitly all-cause and non-causal."
+        "summary": "Long COVID descriptive estimates for adults aged 18–64 from 2024 AHRQ MEPS HC-256 with 95% confidence intervals where reportable, explicitly all-cause and non-causal."
       },
       {
         "badge": {

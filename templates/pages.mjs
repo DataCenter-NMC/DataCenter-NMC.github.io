@@ -381,6 +381,13 @@ export function renderResearchIndex(site, data) {
   `;
 }
 
+function renderEvidenceLinks(items) {
+  return items.map((item) => `<li class="evidence-link-item">
+        <span class="mono-meta">${escapeHtml(item.role)}</span>
+        ${renderLink({ label: item.label, href: item.href, external: true }, "text-link")}
+      </li>`).join("");
+}
+
 export function renderDiagnosticOdyssey(site, data, resolver) {
   const breadcrumbs = [
     { name: "Home", path: "/" },
@@ -408,14 +415,8 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
     )
     .join("");
 
-  const linksHtml = data.evidenceLinks
-    .map(
-      (item) => `<li class="evidence-link-item">
-        <span class="mono-meta">${escapeHtml(item.role)}</span>
-        ${renderLink({ label: item.label, href: item.href, external: true }, "text-link")}
-      </li>`
-    )
-    .join("");
+  const officialLinksHtml = renderEvidenceLinks(data.evidenceLinks.slice(0, 4));
+  const linksHtml = renderEvidenceLinks(data.evidenceLinks.slice(4));
 
   return `
     <section class="page-hero dark-surface" id="top">
@@ -509,7 +510,9 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
           </ul>
         </div>
         <aside class="evidence-links-box">
-          <h3>Verified TOPx Public Evidence</h3>
+          <h3>Official records &amp; public submission</h3>
+          <ul class="evidence-links-list">${officialLinksHtml}</ul>
+          <h3>Team-maintained prototypes</h3>
           <ul class="evidence-links-list">${linksHtml}</ul>
         </aside>
       </div>
@@ -891,14 +894,8 @@ export function renderNewsTopx(site, data) {
     )
     .join("");
 
-  const linksHtml = article.evidenceLinks
-    .map(
-      (item) => `<li class="evidence-link-item">
-        <span class="mono-meta">${escapeHtml(item.role)}</span>
-        ${renderLink({ label: item.label, href: item.href, external: true }, "text-link")}
-      </li>`
-    )
-    .join("");
+  const officialLinksHtml = renderEvidenceLinks(article.evidenceLinks.slice(0, 4));
+  const linksHtml = renderEvidenceLinks(article.evidenceLinks.slice(4));
 
   return `
     <article class="news-article">
@@ -926,7 +923,9 @@ export function renderNewsTopx(site, data) {
             ${sectionsHtml}
           </div>
           <aside class="evidence-links-box">
-            <h2>Verified Public Evidence</h2>
+            <h2>Official records &amp; public submission</h2>
+            <ul class="evidence-links-list">${officialLinksHtml}</ul>
+            <h3>Team-maintained prototypes</h3>
             <ul class="evidence-links-list">${linksHtml}</ul>
             <div class="related-links-block">
               <h3>Related Pages</h3>

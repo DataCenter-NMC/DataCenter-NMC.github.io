@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Diagnostic Odyssey | Innovation Center, Northern Medical Center",
-    "description": "Case study of Diagnostic Odyssey. Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness.",
+    "title": "Diagnostic Odyssey — Long COVID evidence and cost-of-illness planning | Innovation Center, Northern Medical Center",
+    "description": "Public-data decision-support prototype for Long COVID cost-of-illness and care-access planning. Awarded a $200,000 TOPx Phase 2 First Place prize.",
     "ogTitle": "Diagnostic Odyssey — 2026 TOPx Phase 2 First Place ($200,000) | Innovation Center, Northern Medical Center",
     "ogDescription": "Evidence-linked decision-support prototype separating 21 national MEPS HC-256 Long COVID measures, 34 West Virginia HRSA/ACS indicators, and deterministic clinic pilot planning.",
     "ogImage": {
@@ -19,7 +19,7 @@
       "label": "Phase 2 First Place · $200,000",
       "variant": "award"
     },
-    "attributionVerbatim": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. The Innovation Center, Northern Medical Center recognizes Ian Liu as the project's principal contributor, alongside the contributions of the broader team.",
+    "attributionVerbatim": "Diagnostic Odyssey was awarded a $200,000 Phase 2 First Place prize (Cost of Illness, 2026 TOPx HHS Tech Sprint). The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
     "announcementDate": "November 9, 2026"
   },
   "branding": {
@@ -52,11 +52,11 @@
         "variant": "observed"
       },
       "source": "2024 AHRQ MEPS HC-256",
-      "title": "21 Reviewed National Long COVID Measures",
+      "title": "21 National Long COVID Measures",
       "scope": "Survey-weighted descriptive estimates for U.S. adults aged 18–64 comparing adults reporting Long COVID history against peers without Long COVID history, with 95% confidence intervals shown where reportable.",
       "guardrails": [
         "Explicitly descriptive and all-cause; estimates must not be interpreted as causal effects of Long COVID.",
-        "Work-loss variables are unavailable in this public release and are explicitly flagged rather than imputed.",
+        "The public prototype does not report work-loss estimates; this evidence gap is flagged rather than imputed.",
         "Retains national survey weighting and never merges with state-level indicators."
       ]
     },
@@ -121,44 +121,44 @@
     "heading": "External Validation Outlook & Operational Boundaries",
     "paragraphs": [
       "As a public-data prototyping and decision-support tool built for the TOPx HHS Tech Sprint, Diagnostic Odyssey demonstrates how transparent evidence separation and deterministic planning can frame invisible-illness resource questions. It is not a clinical diagnostic instrument, medical device, or validated cost-effectiveness trial.",
-      "Moving from public-data prototyping toward health-system or state-agency deployment would require independent external validation across multiple stages: prospective partner-data linkage under IRB and data-use agreements, empirical measurement of clinic staffing throughput and patient-reported outcomes, longitudinal claims or employment-loss tracking to fill gaps absent in MEPS HC-256, and formal health-economic evaluation against real-world pilot cohorts."
+      "Moving from public-data prototyping toward health-system or state-agency deployment would require independent external validation across multiple stages: prospective partner-data linkage under IRB and data-use agreements, empirical measurement of clinic staffing throughput and patient-reported outcomes, longitudinal claims or employment-loss tracking to address gaps in the current prototype, and formal health-economic evaluation against real-world pilot cohorts."
     ],
     "boundaries": [
       "Public prototype only: provides research and policy-planning context, not clinical guidance or medical advice.",
       "Zero PHI collection: no patient accounts, clinical intake forms, or personal health data are stored or transmitted.",
       "No on-site Gemini model calls run in public builds or on this institutional static website.",
-      "Award recognition reflects Phase 2 First Place in the TOPx Cost of Illness track under team name Northern Medical Research, not federal regulatory clearance or HHS/NIH clinical endorsement."
+      "The prize recognizes the Cost of Illness prototype; it is not federal regulatory clearance or HHS/NIH clinical endorsement."
     ]
   },
   "evidenceLinks": [
     {
-      "role": "Official TOPx Winners Announcement",
+      "role": "Official TOPx winners list · team award",
       "label": "TOPx Crowdicity Winners Page (Community Page 23506)",
       "href": "https://invisibleillness.crowdicity.com/hubbub/communitypage/23506"
     },
     {
-      "role": "Official HHS Press Release",
+      "role": "HHS announcement · prize structure and date",
       "label": "HHS Phase 2 Prize Announcement — November 9, 2026",
       "href": "https://www.hhs.gov/press-room/hhs-awards-3-million-topx-ai-prizes-lyme-disease-invisible-illnesses.html"
     },
     {
-      "role": "Official NIH Challenge Overview",
+      "role": "NIH challenge overview · competition context",
       "label": "NIH TOPx HHS Tech Sprint for AI and Invisible Illness",
       "href": "https://www.nih.gov/challenges/topx-hhs-tech-sprint-ai-invisible-illness"
     },
     {
-      "role": "Public Competition Submission",
+      "role": "Competition submission · team and project",
       "label": "Diagnostic Odyssey Public TOPx Submission (Post 896956)",
       "href": "https://invisibleillness.crowdicity.com/post/896956"
     },
     {
-      "role": "Live Prototype (Primary)",
+      "role": "Team-maintained prototype · primary",
       "label": "Diagnostic Odyssey Web Application (Vercel)",
       "href": "https://diagnostic-odyssey-psi.vercel.app/"
     },
     {
-      "role": "Live Prototype (Mirror)",
-      "label": "Diagnostic Odyssey Backup Deployment (Cloudflare Pages)",
+      "role": "Team-maintained prototype · secondary",
+      "label": "Diagnostic Odyssey secondary deployment (Cloudflare Pages; version may differ)",
       "href": "https://diagnostic-odyssey.pages.dev/"
     }
   ]
