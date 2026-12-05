@@ -1800,14 +1800,6 @@
     margin: 24px 0 8px;
   }
 
-  .figure-key-notes h3 {
-    font-family: var(--serif);
-    font-size: 20px;
-    font-weight: 500;
-    color: var(--navy-deep);
-    margin: 0 0 10px;
-  }
-
   .table-scroll-cue {
     display: none;
     font-family: var(--mono);

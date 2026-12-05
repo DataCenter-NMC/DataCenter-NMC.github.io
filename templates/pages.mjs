@@ -658,28 +658,24 @@ export function renderImmunogenomics(site, data, resolver) {
             <tbody>${cohortsHtml}</tbody>
           </table>
         </section>
+        <div class="hero-actions">
+          ${data.cohortSources.map((link) => renderLink({ ...link, external: true }, "text-link")).join("")}
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="shell">
         <div class="section-head">
-          <p class="section-label">Study Visuals (Unmodified)</p>
+          <p class="section-label">Study findings</p>
           <div>
-            <h2>Figures preserved verbatim from pinned repository commit.</h2>
-            <p>All scales, legends, and annotations match the audited reproducible pipeline without alteration.</p>
+            <h2>${escapeHtml(data.findings.heading)}</h2>
+            <p>The complete analysis and remaining figures are in the pinned research reports above.</p>
           </div>
         </div>
-        ${
-          data.figureKeyNotes?.items?.length
-            ? `<aside class="figure-key-notes">
-          <h3>${escapeHtml(data.figureKeyNotes.heading)}</h3>
-          <ul class="bullet-list">
-            ${data.figureKeyNotes.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-          </ul>
-        </aside>`
-            : ""
-        }
+        <ul class="figure-key-notes bullet-list">
+          ${data.findings.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+        </ul>
         <div class="figures-stack">${figuresHtml}</div>
       </div>
     </section>

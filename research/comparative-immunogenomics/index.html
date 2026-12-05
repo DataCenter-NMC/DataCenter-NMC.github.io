@@ -185,16 +185,16 @@
           <span class="badge badge-open-study">Open Study · Not Peer-Reviewed</span>
         </div>
         <h1>Comparative Immunogenomics across COVID-19 and Multiple Sclerosis</h1>
-        <p class="hero-lead">Which immune transcriptional and regulatory patterns are shared or distinct across acute COVID-19 and multiple sclerosis, and how much do assay and cohort design affect that comparison? This reproducible donor-level study examines these questions across three public cohorts.</p>
+        <p class="hero-lead">Acute COVID-19 and relapsing-remitting multiple sclerosis offer contrasting settings for studying immune activity in blood. This donor-level study asks which cell identities and expression patterns recur across cohorts, and how cohort design and measurement method affect the comparison.</p>
 
         <div class="status-callout">
-          <p>Publication status: This is an open, reproducible computational study and public technical report hosted on GitHub. It has not undergone formal peer review and should not be interpreted as establishing causal mechanisms or validated clinical biomarkers.</p>
+          <p>This open computational study and technical report have not undergone formal peer review. The findings describe these cohorts and require separate validation for clinical use.</p>
           <p class="mono-meta">Pinned scientific revision: <code>88b9af7df27cd49f78bad5d250e6b701d02aacf0</code></p>
           <p class="mono-meta">Adopted licensing (commit 368734b): MIT for original project software; CC BY 4.0 specifically for Figures 1, 4, and 5 at pinned scientific revision 88b9af7 (unmodified). Other figures, reports, result tables, and third-party datasets are not covered by this grant and retain their own terms. <a href="https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/368734bf865bee5b066ea2aef4440f0b086a82f1/LICENSE" target="_blank" rel="noopener noreferrer">MIT software license &#8599;</a> · <a href="https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/368734bf865bee5b066ea2aef4440f0b086a82f1/FIGURE-LICENSE.md" target="_blank" rel="noopener noreferrer">CC BY 4.0 figure terms &#8599;</a></p>
         </div>
         <div class="hero-actions">
           <a class="button button-primary" href="https://github.com/DataCenter-NMC/comparative-immunogenomics" rel="noopener noreferrer">View GitHub repository &#8599;</a>
-          <a class="text-link" href="https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_executive_brief.pdf" rel="noopener noreferrer">Executive brief (PDF at pinned commit) <span aria-hidden="true">&#8599;</span></a><a class="text-link" href="https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_report.pdf" rel="noopener noreferrer">Full technical report (PDF at pinned commit) <span aria-hidden="true">&#8599;</span></a>
+          <a class="text-link" href="https://raw.githubusercontent.com/DataCenter-NMC/comparative-immunogenomics/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_executive_brief.pdf" rel="noopener noreferrer">Download executive brief (PDF) <span aria-hidden="true">&#8599;</span></a><a class="text-link" href="https://raw.githubusercontent.com/DataCenter-NMC/comparative-immunogenomics/88b9af7df27cd49f78bad5d250e6b701d02aacf0/report/v2_report.pdf" rel="noopener noreferrer">Download full technical report (PDF) <span aria-hidden="true">&#8599;</span></a>
         </div>
       </div>
     </section>
@@ -204,8 +204,8 @@
         <div class="section-head">
           <p class="section-label">Audited Cohorts</p>
           <div>
-            <h2>336 unique audited donors (215 primary participants) across three public cohorts.</h2>
-            <p>Donor-level accounting reconciles primary versus secondary strata and keeps single-cell PBMC and sorted-cell bulk RNA-seq cohorts explicitly separated by assay modality.</p>
+            <h2>336 donors audited, 215 in the primary analyses</h2>
+            <p>Across the three cohorts, 19 additional donors entered only the secondary sensitivity analysis and 102 were excluded entirely. The counts are per donor. Repeat draws, technical lanes, and multiple cell profiles from one donor do not increase the participant count.</p>
           </div>
         </div>
         <p class="table-scroll-cue">Scroll horizontally to view all cohort columns <span aria-hidden="true">&#8594;</span></p>
@@ -223,38 +223,38 @@
         <td><code>E-MTAB-10026</code></td>
         <td>Acute COVID-19</td>
         <td>PBMC scRNA-seq</td>
-        <td>Single-cell peripheral blood mononuclear cells from hospitalized COVID-19 patients and healthy controls aggregated strictly at the donor level.</td>
+        <td>130 audited, 104 primary (81 with symptomatic acute COVID-19, including hospitalized and outpatient participants, and 23 healthy controls).</td>
       </tr><tr>
         <td><code>GSE144744</code></td>
         <td>Multiple Sclerosis (RRMS)</td>
         <td>PBMC scRNA-seq</td>
-        <td>Primary stratum of 11 vs. 11 treatment-naive female relapsing-remitting MS and healthy controls, alongside a secondary stratum of 20 vs. 21 participants.</td>
+        <td>62 audited, 22 primary (11 treatment-naive women with relapsing-remitting MS and 11 matched controls). The 20 vs. 21 sensitivity analysis includes these 22 donors and 19 additional donors.</td>
       </tr><tr>
         <td><code>GSE137143</code></td>
-        <td>Multiple Sclerosis</td>
+        <td>Multiple Sclerosis (RRMS)</td>
         <td>Sorted-cell bulk RNA-seq</td>
-        <td>Sorted immune populations (CD4+ T cells, CD8+ T cells, and CD14+ monocytes) providing cell-type-resolved bulk transcriptomic contrast.</td>
+        <td>144 audited, 89 primary (67 treatment-naive relapsing-remitting MS and 22 controls). Those 89 donors contributed 247 eligible profiles across CD4+ T cells, CD8+ T cells, and CD14+ monocytes.</td>
       </tr></tbody>
           </table>
         </section>
+        <div class="hero-actions">
+          <a class="text-link" href="https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/results/v2_donor_accounting_reconciled.tsv" rel="noopener noreferrer">Reconciled donor accounting table <span aria-hidden="true">&#8599;</span></a><a class="text-link" href="https://github.com/DataCenter-NMC/comparative-immunogenomics/blob/88b9af7df27cd49f78bad5d250e6b701d02aacf0/results/v2_cohort_summary.tsv" rel="noopener noreferrer">Cohort and assay eligibility table <span aria-hidden="true">&#8599;</span></a>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="shell">
         <div class="section-head">
-          <p class="section-label">Study Visuals (Unmodified)</p>
+          <p class="section-label">Study findings</p>
           <div>
-            <h2>Figures preserved verbatim from pinned repository commit.</h2>
-            <p>All scales, legends, and annotations match the audited reproducible pipeline without alteration.</p>
+            <h2>What the comparisons showed</h2>
+            <p>The complete analysis and remaining figures are in the pinned research reports above.</p>
           </div>
         </div>
-        <aside class="figure-key-notes">
-          <h3>What the study shows and how to interpret it</h3>
-          <ul class="bullet-list">
-            <li>Gene-level agreement across the two multiple sclerosis assay modalities (PBMC scRNA-seq in GSE144744 vs. sorted-cell bulk RNA-seq in GSE137143) was weak.</li><li>The bidirectional 93.5% and 94.7% label-transfer agreement in Figure 5 refers to six matched immune lineages, rather than clinical classification performance.</li><li>Figures 1, 4, and 5 are selected for this overview; the remaining figures and complete analysis are available in the source study and reports.</li>
-          </ul>
-        </aside>
+        <ul class="figure-key-notes bullet-list">
+          <li>The acute COVID-19 comparison showed broad expression differences across immune lineages, including interferon-related and cell-cycle programs. The smaller primary MS single-cell comparison found few differences after accounting for multiple testing. These are within-cohort results, and the study designs differ.</li><li>The independent MS sorted-cell bulk cohort showed its strongest expression and pathway differences in CD14+ monocytes. Gene-level agreement with the primary MS single-cell comparison was weak. The bulk findings have within-cohort support, and the secondary single-cell comparison showed modest monocyte pathway agreement.</li><li>Reference mapping in both directions showed 93.5% and 94.7% agreement among accepted cells across six matched immune lineages. MetaNeighbor also supported reproducibility at the lineage level. Agreement was lower when the analysis included all qualifying cells. These results describe the transfer of cell annotations across cohorts.</li>
+        </ul>
         <div class="figures-stack"><figure class="study-figure">
         <a class="figure-zoom-link" href="/assets/immunogenomics/fig1_v2_study_design_three_cohorts.png" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 1 — Three-Cohort Study Design &amp; Reconciled Donor Accounting (full-resolution PNG)">
           <img src="/assets/immunogenomics/fig1_v2_study_design_three_cohorts.png" alt="Four-panel scientific figure illustrating the three-cohort comparative immunogenomics design: workflow schematic, reconciled accounting of 336 unique donors and 215 primary participants, donor age distributions, and PBMC lineage composition" width="2960" height="3000" loading="lazy" decoding="async">
@@ -311,7 +311,7 @@
       <div class="shell split-editorial">
         <div>
           <p class="section-label">Methodological Discipline</p>
-          <h2>Why modality alignment and evidence tiering matter.</h2>
+          <h2>How to interpret the findings</h2>
           <ul class="bullet-list">
             <li>All single-cell analyses aggregate counts and pathway scores (GSVA, PROGENy, UCell) at the biological donor level rather than treating individual cells as independent replicates.</li><li>Bidirectional Seurat v5 reference mapping and MetaNeighbor AUROC quantify how reliably canonical PBMC lineages align across independent COVID-19 and MS single-cell datasets.</li><li>Findings are stratified into explicit evidence tiers (T1–T5) distinguishing within-cohort robustness from cross-cohort corroboration rather than listing raw differentially expressed gene counts without context.</li>
           </ul>
@@ -319,7 +319,7 @@
         <div>
           <h3>Modality &amp; Concordance Caveats</h3>
           <ul class="bullet-list">
-            <li>Primary gene-level concordance between single-cell PBMC (GSE144744) and sorted-cell bulk RNA-seq (GSE137143) in multiple sclerosis is weak, underscoring how cell composition, sorting protocols, and assay sensitivity shape transcriptomic readouts.</li><li>Cohort demographics, treatment exposure across primary versus secondary strata, and acute infection versus chronic autoimmune dynamics differ substantially across studies and preclude causal claims.</li><li>Observed pathway or regulatory signatures require independent prospective validation before any diagnostic or therapeutic interpretation.</li>
+            <li>Cell composition, sorting, assay sensitivity, participant demographics, and treatment exposure can contribute to differences between cohorts.</li><li>The comparison contrasts acute infection with chronic autoimmune disease. The design does not establish disease specificity or causal mechanisms, and pathway and regulatory scores reflect inferred transcriptional patterns.</li>
           </ul>
         </div>
       </div>
