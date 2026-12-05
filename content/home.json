@@ -13,8 +13,8 @@
   },
   "hero": {
     "eyebrow": "Innovation Center, Northern Medical Center",
-    "heading": "Better health data research starts with visible evidence.",
-    "lead": "We connect clinical perspective, biostatistics, medical imaging, and responsible artificial intelligence to turn complex biomedical and public health data into transparent, uncertainty-aware research.",
+    "heading": "Biomedical research grounded in transparent evidence.",
+    "lead": "We develop reproducible computational methods to understand complex disease, improve biomedical measurement, and support evidence-informed decisions. Each estimate retains its population, uncertainty, and validation status.",
     "primaryCta": {
       "label": "Explore Diagnostic Odyssey",
       "href": "/research/diagnostic-odyssey/"
@@ -28,7 +28,7 @@
         "label": "First Place · $200,000 · TOPx HHS 2026",
         "variant": "award"
       },
-      "text": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry.",
+      "text": "Diagnostic Odyssey, entered by Northern Medical Research in Cost of Illness, was awarded one of five $200,000 First Place prizes.",
       "teamNote": "Phase 2, 2026 TOPx HHS Tech Sprint (Nov 9, 2026) · Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
       "href": "/news/topx-phase-2-diagnostic-odyssey/",
       "linkLabel": "Read announcement"
@@ -40,14 +40,14 @@
         {
           "id": "evidence",
           "number": "01",
-          "shortLabel": "Public & Clinical Evidence",
+          "shortLabel": "Public data & study cohorts",
           "tag": "Survey · Context",
           "badge": {
-            "label": "Observed · Survey-Weighted",
-            "variant": "observed"
+            "label": "Evidence sources",
+            "variant": "context"
           },
-          "panelHeading": "Keep national estimates, state context, and cohorts separated.",
-          "panelSummary": "Descriptive population surveys such as 2024 AHRQ MEPS HC-256 and statewide HRSA/ACS indicators retain independent denominators, scopes, and reporting rules rather than being blended into synthetic indices.",
+          "panelHeading": "Show who and what each source describes.",
+          "panelSummary": "National surveys, state indicators, and biomedical cohorts answer different questions. Each source retains its own population and reporting rules.",
           "anchorHref": "#population",
           "anchorLabel": "01 Population evidence"
         },
@@ -57,8 +57,8 @@
           "shortLabel": "Quantitative & Spatial Methods",
           "tag": "Imaging · Biology",
           "badge": {
-            "label": "Open Study · Not Peer-Reviewed",
-            "variant": "open-study"
+            "label": "Quantitative methods",
+            "variant": "context"
           },
           "panelHeading": "Match analytical rigor to measurement modality.",
           "panelSummary": "From PET kinetic modeling mapped against Allen Human Brain Atlas spatial expression to donor-level single-cell and sorted-cell transcriptomic syntheses, pipelines record modality differences explicitly.",
@@ -71,8 +71,8 @@
           "shortLabel": "Transparent Uncertainty & Validation",
           "tag": "Reproducibility · Scope",
           "badge": {
-            "label": "Contributor Method",
-            "variant": "contributor-method"
+            "label": "Uncertainty & validation",
+            "variant": "context"
           },
           "panelHeading": "Make confidence intervals, sensitivity, and evidence gaps inspectable.",
           "panelSummary": "Deterministic scenario planning and cross-cohort replicability checks expose parameter assumptions, missingness, and external validation prerequisites before any operational use.",
@@ -85,8 +85,8 @@
           "shortLabel": "Decision & Policy Support",
           "tag": "Oversight · Governance",
           "badge": {
-            "label": "Scenario · Deterministic",
-            "variant": "scenario"
+            "label": "Decision support",
+            "variant": "context"
           },
           "panelHeading": "Support human decision-makers without autonomous clinical claims.",
           "panelSummary": "Exportable policy briefs, structured data-request workflows, and whole-person clinical framing keep human review, institutional approvals, and non-medical-advice boundaries central.",
@@ -113,15 +113,15 @@
     },
     "title": "Diagnostic Odyssey",
     "lead": "An evidence-linked public-data decision-support prototype addressing prolonged diagnostic journeys, care access barriers, and economic burden in invisible illness.",
-    "attributionShort": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness.",
-    "attributionSub": "The Innovation Center, Northern Medical Center recognizes Ian Liu as the project's principal contributor, alongside the contributions of the broader team · Announced November 9, 2026",
+    "attributionShort": "Northern Medical Research entered Diagnostic Odyssey in the TOPx Cost of Illness track.",
+    "attributionSub": "Ian Liu was principal contributor alongside the broader team.",
     "primaryCta": {
       "label": "Read case study",
       "href": "/research/diagnostic-odyssey/"
     },
     "secondaryCta": {
-      "label": "Announcement & links",
-      "href": "/news/topx-phase-2-diagnostic-odyssey/"
+      "label": "See the survey evidence",
+      "href": "/research/diagnostic-odyssey/#prototype-facts"
     },
     "externalCta": {
       "label": "Launch live prototype",
@@ -141,7 +141,7 @@
           "variant": "observed"
         },
         "title": "21 National MEPS Measures",
-        "summary": "Reviewed Long COVID descriptive estimates for adults aged 18–64 from 2024 AHRQ MEPS HC-256 with 95% confidence intervals where reportable, explicitly all-cause and non-causal."
+        "summary": "Long COVID descriptive estimates for adults aged 18–64 from 2024 AHRQ MEPS HC-256 with 95% confidence intervals where reportable, explicitly all-cause and non-causal."
       },
       {
         "badge": {
@@ -171,7 +171,7 @@
         "id": "population",
         "number": "01",
         "title": "Population evidence & public-health burden",
-        "summary": "Survey-weighted public datasets, access indicators, and transparent policy briefs—demonstrated in Diagnostic Odyssey—that clarify diagnostic delays without blending incompatible denominators.",
+        "summary": "Survey-weighted estimates, access indicators, and policy briefs support population health and service planning. Diagnostic Odyssey shows how those sources inform a care-navigation pilot.",
         "tags": [
           "Survey epidemiology",
           "Access indicators",
@@ -182,7 +182,7 @@
       {
         "id": "imaging",
         "number": "02",
-        "title": "Quantitative neuroimaging, PET & neurophysiology",
+        "title": "Quantitative neuroimaging & neurophysiology",
         "summary": "Publicly illustrated through a contributor-developed PET kinetic and spatial-transcriptomic workflow, alongside contributor expertise and collaborative interest in MRI and EEG signal analysis.",
         "tags": [
           "Quantitative PET",
@@ -247,7 +247,7 @@
     "id": "publications",
     "eyebrow": "Research outputs",
     "heading": "Contributor publications and prior scholarship.",
-    "lead": "Outputs are labeled explicitly by provenance so contributor-authored papers and prior external scholarship remain distinct from Innovation Center institutional work.",
+    "lead": "Read the featured contributor paper or browse the Center’s public prototypes, open studies, and workflow examples.",
     "featured": {
       "badge": {
         "label": "Contributor Scholarship",
@@ -264,7 +264,7 @@
       "fullUrl": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13926/1392603/Explainable-harmonized-cortical-graph-neural-networks-for-risk-prediction-of/10.1117/12.3087886.full"
     },
     "moreHref": "/publications/",
-    "moreLabel": "All publications & prior external scholarship"
+    "moreLabel": "Browse research outputs and publications"
   },
   "peoplePreview": {
     "id": "people",

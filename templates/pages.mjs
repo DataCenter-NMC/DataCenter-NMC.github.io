@@ -332,6 +332,10 @@ export function renderResearchIndex(site, data) {
         <h3>${escapeHtml(cap.title)}</h3>
         <p>${escapeHtml(cap.summary)}</p>
         <ul class="cap-tags">${cap.methods.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul>
+        ${cap.specialty ? `<div class="cap-specialty" id="${escapeHtml(cap.specialty.id)}">
+          <h4>${escapeHtml(cap.specialty.title)}</h4>
+          <p>${escapeHtml(cap.specialty.summary)}</p>
+        </div>` : ""}
         ${
           cap.relatedLinks?.length
             ? `<div class="cap-related-links">${cap.relatedLinks
@@ -381,6 +385,13 @@ export function renderResearchIndex(site, data) {
   `;
 }
 
+function renderEvidenceLinks(items) {
+  return items.map((item) => `<li class="evidence-link-item">
+        <span class="mono-meta">${escapeHtml(item.role)}</span>
+        ${renderLink({ label: item.label, href: item.href, external: true }, "text-link")}
+      </li>`).join("");
+}
+
 export function renderDiagnosticOdyssey(site, data, resolver) {
   const breadcrumbs = [
     { name: "Home", path: "/" },
@@ -391,6 +402,24 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
   const desktopShot = resolver.resolvePicture(data.liveScreenshots.desktop);
   const mobileShot = resolver.resolvePicture(data.liveScreenshots.mobile);
   const diagramSrc = toRootPath(data.architectureDiagram.src);
+  const exhibit = data.spendingExhibit;
+  const position = (value) => (100 * value / exhibit.axisMaximum).toFixed(2);
+  const billions = (value) => `$${value.toFixed(1)}B`;
+  const spendingRows = exhibit.rows.map((row) => `
+    <li>
+      <h4>${escapeHtml(row.label)}</h4>
+      <p><strong>${billions(row.estimate)}</strong> <span>95% CI ${billions(row.low)}–${billions(row.high)}</span></p>
+      <div class="spending-track" aria-hidden="true" style="--low: ${position(row.low)}%; --high: ${position(row.high)}%; --point: ${position(row.estimate)}%">
+        <span class="spending-interval"></span>
+        <span class="spending-point"></span>
+      </div>
+      ${renderLink({
+        label: row.sourceLabel,
+        href: `https://diagnostic-odyssey-psi.vercel.app/burden#burden-measure-${row.measureId}`,
+        external: true,
+      }, "text-link")}
+    </li>
+  `).join("");
 
   const layersHtml = data.evidenceLayers
     .map(
@@ -401,21 +430,12 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
         </div>
         <h3>${escapeHtml(layer.title)}</h3>
         <p class="evidence-scope">${escapeHtml(layer.scope)}</p>
-        <ul class="bullet-list">
-          ${layer.guardrails.map((g) => `<li>${escapeHtml(g)}</li>`).join("")}
-        </ul>
       </article>`
     )
     .join("");
 
-  const linksHtml = data.evidenceLinks
-    .map(
-      (item) => `<li class="evidence-link-item">
-        <span class="mono-meta">${escapeHtml(item.role)}</span>
-        ${renderLink({ label: item.label, href: item.href, external: true }, "text-link")}
-      </li>`
-    )
-    .join("");
+  const officialLinksHtml = renderEvidenceLinks(data.evidenceLinks.slice(0, 4));
+  const linksHtml = renderEvidenceLinks(data.evidenceLinks.slice(4));
 
   return `
     <section class="page-hero dark-surface" id="top">
@@ -449,13 +469,34 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
       </div>
     </section>
 
-    <section class="section section-paper-soft">
+    <section class="section section-paper-soft" id="prototype-facts" aria-labelledby="prototype-facts-heading">
       <div class="shell">
         <div class="section-head">
-          <p class="section-label">System Architecture</p>
+          <p class="section-label">Prototype facts</p>
           <div>
-            <h2>Strict separation between national estimates, state context, and pilot scenarios.</h2>
-            <p>Each evidence layer preserves its own denominator, survey scope, and uncertainty rules.</p>
+            <h2 id="prototype-facts-heading">National estimates, state context, and pilot scenarios</h2>
+          </div>
+        </div>
+        <div class="evidence-layers-grid">${layersHtml}</div>
+        <div class="split-editorial prototype-methods">
+          <figure class="evidence-layer-card spending-exhibit">
+            <figcaption>
+              <h3>${escapeHtml(exhibit.heading)}</h3>
+              <p>${escapeHtml(exhibit.population)}</p>
+            </figcaption>
+            <p class="mono-meta" aria-hidden="true">Dot = estimate · Line = 95% confidence interval</p>
+            <ul class="spending-estimates">${spendingRows}</ul>
+            <div class="spending-scale mono-meta" aria-hidden="true">
+              <span>$0B</span><span>$${exhibit.axisMaximum / 3}B</span><span>$${exhibit.axisMaximum * 2 / 3}B</span><span>$${exhibit.axisMaximum}B</span>
+            </div>
+            <p>${escapeHtml(exhibit.interpretation)}</p>
+          </figure>
+          <div>
+            <h3>${escapeHtml(data.surveyMethods.heading)}</h3>
+            ${data.surveyMethods.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+            <ul class="bullet-list">
+              ${data.surveyMethods.links.map((link) => `<li>${renderLink({ ...link, external: true }, "text-link")}</li>`).join("")}
+            </ul>
           </div>
         </div>
         <figure class="diagram-frame">
@@ -472,7 +513,6 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
             </p>
           </figcaption>
         </figure>
-        <div class="evidence-layers-grid">${layersHtml}</div>
       </div>
     </section>
 
@@ -481,7 +521,7 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
         <div class="section-head">
           <p class="section-label">Public Prototype Interface</p>
           <div>
-            <h2>Live application views (zero PHI).</h2>
+            <h2>Desktop and mobile application views</h2>
             <p>${escapeHtml(data.liveScreenshots.note)}</p>
           </div>
         </div>
@@ -507,9 +547,13 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
           <ul class="bullet-list">
             ${data.validationOutlook.boundaries.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
           </ul>
+          <h3>AI use and review</h3>
+          <p>${escapeHtml(data.validationOutlook.reviewTransparency)}</p>
         </div>
         <aside class="evidence-links-box">
-          <h3>Verified TOPx Public Evidence</h3>
+          <h3>Official records &amp; public submission</h3>
+          <ul class="evidence-links-list">${officialLinksHtml}</ul>
+          <h3>Public prototype</h3>
           <ul class="evidence-links-list">${linksHtml}</ul>
         </aside>
       </div>
@@ -620,28 +664,24 @@ export function renderImmunogenomics(site, data, resolver) {
             <tbody>${cohortsHtml}</tbody>
           </table>
         </section>
+        <div class="hero-actions">
+          ${data.cohortSources.map((link) => renderLink({ ...link, external: true }, "text-link")).join("")}
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="shell">
         <div class="section-head">
-          <p class="section-label">Study Visuals (Unmodified)</p>
+          <p class="section-label">Study findings</p>
           <div>
-            <h2>Figures preserved verbatim from pinned repository commit.</h2>
-            <p>All scales, legends, and annotations match the audited reproducible pipeline without alteration.</p>
+            <h2>${escapeHtml(data.findings.heading)}</h2>
+            <p>The complete analysis and remaining figures are in the pinned research reports above.</p>
           </div>
         </div>
-        ${
-          data.figureKeyNotes?.items?.length
-            ? `<aside class="figure-key-notes">
-          <h3>${escapeHtml(data.figureKeyNotes.heading)}</h3>
-          <ul class="bullet-list">
-            ${data.figureKeyNotes.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-          </ul>
-        </aside>`
-            : ""
-        }
+        <ul class="figure-key-notes bullet-list">
+          ${data.findings.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+        </ul>
         <div class="figures-stack">${figuresHtml}</div>
       </div>
     </section>
@@ -704,7 +744,7 @@ export function renderPetEnigma(site, data) {
           <p class="mono-meta">Pinned commit: <code>${escapeHtml(data.header.commitSha)}</code></p>
         </div>
         <div class="hero-actions">
-          <a class="button button-primary" href="${escapeHtml(data.header.repoUrl)}" rel="noopener noreferrer">Inspect workflow repository &#8599;</a>
+          <a class="button button-primary" href="${escapeHtml(data.header.repoUrl)}/tree/${escapeHtml(data.header.commitSha)}" rel="noopener noreferrer">Inspect pinned workflow &#8599;</a>
         </div>
       </div>
     </section>
@@ -740,6 +780,10 @@ export function renderPetEnigma(site, data) {
           <ul class="bullet-list">
             ${data.boundaries.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
           </ul>
+          <h3>Method sources</h3>
+          <ul class="bullet-list">
+            ${data.sourceLinks.map((link) => `<li>${renderLink({ ...link, external: true }, "text-link")}</li>`).join("")}
+          </ul>
         </aside>
       </div>
     </section>
@@ -760,7 +804,7 @@ export function renderPublications(site, data) {
           <h3><a href="${escapeHtml(toRootPath(study.localHref))}">${escapeHtml(study.title)}</a></h3>
           <p>${escapeHtml(study.citation)}</p>
         </div>
-        <a class="text-link" href="${escapeHtml(study.repoUrl)}" rel="noopener noreferrer">Repository &#8599;</a>
+        ${study.repoUrl ? `<a class="text-link" href="${escapeHtml(study.repoUrl)}" rel="noopener noreferrer">Repository &#8599;</a>` : study.demoUrl ? `<a class="text-link" href="${escapeHtml(study.demoUrl)}" rel="noopener noreferrer">Prototype &#8599;</a>` : ""}
       </article>`
     )
     .join("");
@@ -813,10 +857,10 @@ export function renderPublications(site, data) {
       <div class="shell">
         <div class="prior-work-head">
           <div>
-            <p class="section-label">Open Computational Outputs</p>
-            <h2>Open studies &amp; contributor methods</h2>
+            <p class="section-label">Public Research Outputs</p>
+            <h2>Prototypes, open studies &amp; contributor methods</h2>
           </div>
-          <p>Reproducible repositories tagged explicitly as non-peer-reviewed open studies or methodological workflows.</p>
+          <p>Public prototypes, non-peer-reviewed open studies and reproducible methodological workflows.</p>
         </div>
         <div class="work-list">${openHtml}</div>
       </div>
@@ -891,14 +935,8 @@ export function renderNewsTopx(site, data) {
     )
     .join("");
 
-  const linksHtml = article.evidenceLinks
-    .map(
-      (item) => `<li class="evidence-link-item">
-        <span class="mono-meta">${escapeHtml(item.role)}</span>
-        ${renderLink({ label: item.label, href: item.href, external: true }, "text-link")}
-      </li>`
-    )
-    .join("");
+  const officialLinksHtml = renderEvidenceLinks(article.evidenceLinks.slice(0, 4));
+  const linksHtml = renderEvidenceLinks(article.evidenceLinks.slice(4));
 
   return `
     <article class="news-article">
@@ -926,7 +964,9 @@ export function renderNewsTopx(site, data) {
             ${sectionsHtml}
           </div>
           <aside class="evidence-links-box">
-            <h2>Verified Public Evidence</h2>
+            <h2>Official records &amp; public submission</h2>
+            <ul class="evidence-links-list">${officialLinksHtml}</ul>
+            <h3>Public prototype</h3>
             <ul class="evidence-links-list">${linksHtml}</ul>
             <div class="related-links-block">
               <h3>Related Pages</h3>

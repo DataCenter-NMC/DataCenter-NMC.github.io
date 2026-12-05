@@ -26,7 +26,7 @@
           "variant": "award"
         },
         "title": "Diagnostic Odyssey Wins $200,000 First Place in Phase 2 of the 2026 TOPx HHS Tech Sprint",
-        "summary": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. The Innovation Center, Northern Medical Center recognizes Ian Liu as principal contributor, alongside the contributions of the broader team.",
+        "summary": "Diagnostic Odyssey was awarded a $200,000 Phase 2 First Place prize (Cost of Illness, 2026 TOPx HHS Tech Sprint). The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
         "href": "/news/topx-phase-2-diagnostic-odyssey/",
         "linkLabel": "Read full announcement"
       }
@@ -35,9 +35,9 @@
   "topxArticle": {
     "meta": {
       "title": "Diagnostic Odyssey Wins $200,000 First Place in 2026 TOPx Phase 2 | Innovation Center, Northern Medical Center",
-      "description": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness.",
+      "description": "Diagnostic Odyssey was awarded one of five $200,000 Phase 2 First Place prizes for its Cost of Illness entry in the 2026 TOPx HHS Tech Sprint.",
       "ogTitle": "Diagnostic Odyssey Wins $200,000 First Place in 2026 TOPx Phase 2",
-      "ogDescription": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize in the Cost of Illness track; Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
+      "ogDescription": "Diagnostic Odyssey was awarded a $200,000 Phase 2 First Place prize (Cost of Illness, 2026 TOPx HHS Tech Sprint). The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
       "ogImage": {
         "src": "assets/og/og-diagnostic-odyssey.png",
         "width": 1200,
@@ -58,19 +58,19 @@
       "dateDisplay": "December 4, 2026",
       "authorLine": "Innovation Center, Northern Medical Center"
     },
-    "attributionVerbatim": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. The Innovation Center, Northern Medical Center recognizes Ian Liu as the project's principal contributor, alongside the contributions of the broader team.",
+    "attributionVerbatim": "Northern Medical Research’s Diagnostic Odyssey team was awarded one of five $200,000 First Place prizes in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness, for its Cost of Illness entry. The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
     "bodySections": [
       {
         "heading": "Competition Outcome & Attribution",
         "paragraphs": [
-          "On November 9, 2026, the U.S. Department of Health and Human Services (HHS) announced more than $3.7 million in Phase 2 prizes for the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness, including five First Place prizes of $200,000 each. Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness.",
-          "The Innovation Center, Northern Medical Center recognizes Ian Liu as the project's principal contributor, alongside the contributions of the broader team. Keeping team credit, competition track scope, and institutional entity names distinct ensures transparency for collaborators and public readers."
+          "On November 9, 2026, HHS announced Phase 2 prizes, including five First Place awards of $200,000 each. The official TOPx winners list identifies Diagnostic Odyssey under Cost of Illness; the NIH challenge overview lists the project as Diagnostic Odyssey Ledger, under Northern Medical Research.",
+          "The prize recognizes a working public-data prototype. The team’s submission identifies Ian Liu as the submitter; principal-contributor credit is the Innovation Center’s own acknowledgment."
         ]
       },
       {
         "heading": "What the Prototype Demonstrates",
         "paragraphs": [
-          "Diagnostic Odyssey addresses the evidence fragmentation that complicates policy and health-system planning for prolonged diagnostic journeys in invisible illness, with an empirical focus on Long COVID. Its architecture keeps three evidence layers strictly separated so denominators and assumptions remain inspectable: 21 reviewed national Long COVID measures from the 2024 AHRQ Medical Expenditure Panel Survey (MEPS HC-256, adults 18–64, survey-weighted, descriptive/all-cause, non-causal, with work-loss unavailable), 34 statewide West Virginia indicators from HRSA and the U.S. Census American Community Survey, and a deterministic Focused Clinic Pilot Planner with one-way sensitivity analysis.",
+          "Diagnostic Odyssey addresses the evidence fragmentation that complicates policy and health-system planning for prolonged diagnostic journeys in invisible illness, with an empirical focus on Long COVID. Its architecture keeps three evidence layers strictly separated so denominators and assumptions remain inspectable: 21 national Long COVID measures from the 2024 AHRQ Medical Expenditure Panel Survey (MEPS HC-256, adults 18–64, survey-weighted, descriptive/all-cause, non-causal, with no work-loss estimates reported), 34 statewide West Virginia indicators from HRSA and the U.S. Census American Community Survey, and a deterministic Focused Clinic Pilot Planner with one-way sensitivity analysis.",
           "Where public datasets leave critical questions unanswered, the application exposes structured Data Requests and exportable decision briefs rather than extrapolating missing variables. Optional literature-grounded decision support is represented in the architecture, while no on-site Gemini model calls run in public builds."
         ]
       },
@@ -78,40 +78,35 @@
         "heading": "Scope, Validation & Public Access",
         "paragraphs": [
           "The TOPx Phase 2 award recognizes a public-data decision-support prototype in the Cost of Illness track; it does not represent an NIH research grant, federal regulatory clearance, or HHS/NIH clinical endorsement. Prospective health-system or state-partner adoption would require independent external validation using linked clinical, operational, and longitudinal cost or work-loss data under appropriate governance approvals.",
-          "Readers can inspect the public Diagnostic Odyssey prototype directly online and review all six official public announcement, challenge, and submission records listed alongside this article."
+          "Readers can inspect official award and challenge records, the team's public submission, and the team-maintained public prototype listed separately alongside this article."
         ]
       }
     ],
     "evidenceLinks": [
       {
-        "role": "Official TOPx Winners Announcement",
+        "role": "Official TOPx winners list · team award",
         "label": "TOPx Crowdicity Winners Page (Community Page 23506)",
         "href": "https://invisibleillness.crowdicity.com/hubbub/communitypage/23506"
       },
       {
-        "role": "Official HHS Announcement",
+        "role": "HHS announcement · prize structure and date",
         "label": "HHS Phase 2 Prize Announcement — November 9, 2026",
         "href": "https://www.hhs.gov/press-room/hhs-awards-3-million-topx-ai-prizes-lyme-disease-invisible-illnesses.html"
       },
       {
-        "role": "Official NIH Challenge Page",
+        "role": "NIH challenge overview · competition context",
         "label": "NIH TOPx HHS Tech Sprint for AI and Invisible Illness",
         "href": "https://www.nih.gov/challenges/topx-hhs-tech-sprint-ai-invisible-illness"
       },
       {
-        "role": "Public Submission Record",
+        "role": "Competition submission · team and project",
         "label": "Diagnostic Odyssey Public TOPx Submission (Post 896956)",
         "href": "https://invisibleillness.crowdicity.com/post/896956"
       },
       {
-        "role": "Live Prototype (Primary)",
+        "role": "Team-maintained prototype · primary",
         "label": "diagnostic-odyssey-psi.vercel.app",
         "href": "https://diagnostic-odyssey-psi.vercel.app/"
-      },
-      {
-        "role": "Live Prototype (Backup)",
-        "label": "diagnostic-odyssey.pages.dev",
-        "href": "https://diagnostic-odyssey.pages.dev/"
       }
     ],
     "relatedLinks": [

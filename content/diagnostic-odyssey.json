@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Diagnostic Odyssey | Innovation Center, Northern Medical Center",
-    "description": "Case study of Diagnostic Odyssey. Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness.",
+    "title": "Diagnostic Odyssey — Long COVID evidence and cost-of-illness planning | Innovation Center, Northern Medical Center",
+    "description": "Public-data decision-support prototype for Long COVID cost-of-illness and care-access planning. Awarded a $200,000 TOPx Phase 2 First Place prize.",
     "ogTitle": "Diagnostic Odyssey — 2026 TOPx Phase 2 First Place ($200,000) | Innovation Center, Northern Medical Center",
     "ogDescription": "Evidence-linked decision-support prototype separating 21 national MEPS HC-256 Long COVID measures, 34 West Virginia HRSA/ACS indicators, and deterministic clinic pilot planning.",
     "ogImage": {
@@ -14,12 +14,12 @@
   "header": {
     "eyebrow": "Flagship Case Study · Cost of Illness Track",
     "heading": "Diagnostic Odyssey",
-    "lead": "A public-data decision-support prototype designed to help health-system planners, state agencies, and clinical teams inspect the care-access, utilization, and economic burden of prolonged diagnostic journeys in invisible illness.",
+    "lead": "A public-data prototype for health-system and public-health planners. It uses Long COVID as its first example to describe national burden, show local conditions for delivering care, and estimate what a care-navigation pilot would require.",
     "badge": {
       "label": "Phase 2 First Place · $200,000",
       "variant": "award"
     },
-    "attributionVerbatim": "Northern Medical Research’s Diagnostic Odyssey team received a $200,000 First Place prize for its Cost of Illness entry in Phase 2 of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. The Innovation Center, Northern Medical Center recognizes Ian Liu as the project's principal contributor, alongside the contributions of the broader team.",
+    "attributionVerbatim": "Diagnostic Odyssey was awarded a $200,000 Phase 2 First Place prize (Cost of Illness, 2026 TOPx HHS Tech Sprint). The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
     "announcementDate": "November 9, 2026"
   },
   "branding": {
@@ -32,10 +32,10 @@
     }
   },
   "problem": {
-    "heading": "Why prolonged diagnostic journeys are difficult to quantify cleanly.",
+    "heading": "What can public data tell a pilot planning team?",
     "paragraphs": [
-      "People living with invisible and complex multisystem conditions—including Long COVID—frequently navigate fragmented specialist referrals, high out-of-pocket costs, and uneven regional clinic capacity before receiving coordinated care. Yet policy and health-system planning teams rarely have a single place to inspect national survey estimates alongside local access constraints without conflating incompatible data sources.",
-      "Diagnostic Odyssey was built for the Cost of Illness challenge track of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. Rather than compressing disparate datasets into an opaque composite score, the prototype keeps national survey evidence, statewide access indicators, and user-parameterized pilot planning strictly separated."
+      "How much health care did adults in the national Long COVID survey cohort use, what did that care cost, and what did respondents report about administrative time and distress?",
+      "For a state or health system considering a care-navigation pilot, what do local access indicators show, and how do assumptions about reach, capacity, timing, and costs change the resources needed?"
     ]
   },
   "architectureDiagram": {
@@ -43,7 +43,7 @@
     "width": 1120,
     "height": 460,
     "alt": "Schematic diagram showing strictly separated 21 AHRQ MEPS HC-256 national Long COVID measures and 34 West Virginia HRSA and Census ACS indicators feeding a deterministic Focused Clinic Pilot Planner, structured Data Requests, and exportable policy briefs",
-    "caption": "Evidence-to-decision flow in Diagnostic Odyssey: national MEPS estimates and statewide WV indicators remain strictly separated, feeding deterministic pilot scenario planning, structured data requests, and exportable briefs."
+    "caption": "National survey estimates, statewide access indicators, and pilot assumptions retain their original scope in data requests and planning briefs."
   },
   "evidenceLayers": [
     {
@@ -52,56 +52,30 @@
         "variant": "observed"
       },
       "source": "2024 AHRQ MEPS HC-256",
-      "title": "21 Reviewed National Long COVID Measures",
-      "scope": "Survey-weighted descriptive estimates for U.S. adults aged 18–64 comparing adults reporting Long COVID history against peers without Long COVID history, with 95% confidence intervals shown where reportable.",
-      "guardrails": [
-        "Explicitly descriptive and all-cause; estimates must not be interpreted as causal effects of Long COVID.",
-        "Work-loss variables are unavailable in this public release and are explicitly flagged rather than imputed.",
-        "Retains national survey weighting and never merges with state-level indicators."
-      ]
+      "title": "21 core national measures",
+      "scope": "For U.S. civilian noninstitutionalized adults ages 18–64, the prototype identifies respondents with established Long COVID history who reported current COVID-19 or Long COVID symptoms at their 2024 Round 3/1 interview. The 21 core measures cover represented population, all-cause spending and care use, administrative burden, and distress and depression screening."
     },
     {
       "badge": {
-        "label": "Context · Indicator",
+        "label": "Context · Statewide",
         "variant": "context"
       },
-      "source": "HRSA & U.S. Census ACS",
-      "title": "34 Statewide West Virginia Context Indicators",
-      "scope": "Contextual indicators covering healthcare workforce availability, primary care and mental health shortage areas, rurality, broadband access, and socioeconomic factors across West Virginia.",
-      "guardrails": [
-        "Presented strictly as statewide environmental and access context, never blended with national MEPS rates.",
-        "Supports grounded planning discussions on regional capacity constraints without implying county-level Long COVID causal prevalence."
-      ]
+      "source": "HRSA & 2024 Census ACS",
+      "title": "34 West Virginia access indicators",
+      "scope": "The team chose West Virginia to develop one state example in depth. The first edition shows 30 primary care and mental health shortage-area indicators and four statewide indicators on insurance, broadband, poverty, and vehicle access. These data describe access conditions and stay outside national estimates and planner calculations."
     },
     {
       "badge": {
         "label": "Scenario · Deterministic",
         "variant": "scenario"
       },
-      "source": "User-Parameterized Model",
-      "title": "Focused Clinic Pilot Planner",
-      "scope": "Deterministic scenario modeling over user-adjusted assumptions for patient reach, clinical staffing capacity, visit cadence, and program operating costs, paired with one-way sensitivity analysis.",
-      "guardrails": [
-        "All scenario outputs are illustrative projections derived from explicit user inputs, not empirical trial or clinical outcomes.",
-        "One-way sensitivity ranges highlight which operational assumptions drive projected capacity and budget requirements."
-      ]
-    },
-    {
-      "badge": {
-        "label": "Context · Indicator",
-        "variant": "context"
-      },
-      "source": "Transparency & Literature",
-      "title": "Structured Data Requests & Optional Literature Grounding",
-      "scope": "Formalizes missing evidence (such as longitudinal work-loss or state-specific claims) into structured Data Requests and exportable decision briefs, with optional literature-grounded decision support in the architecture.",
-      "guardrails": [
-        "Public builds execute no on-site Gemini model calls; optional literature-grounded support remains cleanly decoupled and inactive in static public deployments.",
-        "Exports preserve source citations, denominators, and caveats alongside every figure."
-      ]
+      "source": "User-entered assumptions",
+      "title": "Care-navigation pilot planning",
+      "scope": "The planner calculates potential reach, capacity gaps, and resource requirements from editable assumptions. One-way sensitivity analysis varies one assumption at a time. The planning brief preserves the source of each input and records open data requests."
     }
   ],
   "liveScreenshots": {
-    "note": "Captured directly from the public Diagnostic Odyssey web application (diagnostic-odyssey-psi.vercel.app). The prototype operates exclusively on public aggregate data and illustrative scenario inputs with zero protected health information (PHI).",
+    "note": "Interface views captured from the team-maintained Vercel prototype.",
     "desktop": {
       "webp": "assets/diagnostic-odyssey/do-app-desktop.webp",
       "fallback": "assets/diagnostic-odyssey/do-app-desktop.jpg",
@@ -118,48 +92,89 @@
     }
   },
   "validationOutlook": {
-    "heading": "External Validation Outlook & Operational Boundaries",
+    "heading": "What would require further evaluation?",
     "paragraphs": [
-      "As a public-data prototyping and decision-support tool built for the TOPx HHS Tech Sprint, Diagnostic Odyssey demonstrates how transparent evidence separation and deterministic planning can frame invisible-illness resource questions. It is not a clinical diagnostic instrument, medical device, or validated cost-effectiveness trial.",
-      "Moving from public-data prototyping toward health-system or state-agency deployment would require independent external validation across multiple stages: prospective partner-data linkage under IRB and data-use agreements, empirical measurement of clinic staffing throughput and patient-reported outcomes, longitudinal claims or employment-loss tracking to fill gaps absent in MEPS HC-256, and formal health-economic evaluation against real-world pilot cohorts."
+      "The prototype describes burden and helps teams plan resources. Evaluation of clinical outcomes, implementation, or cost-effectiveness would require prospective data and independent study.",
+      "The public Strategy AI Studio offers a prompt builder, links to literature searches, and a static, source-linked worked example. Live on-site Gemini is limited to authenticated previews. Literature examples remain outside the released evidence, scenario calculations, and planning brief exports."
     ],
     "boundaries": [
-      "Public prototype only: provides research and policy-planning context, not clinical guidance or medical advice.",
-      "Zero PHI collection: no patient accounts, clinical intake forms, or personal health data are stored or transmitted.",
-      "No on-site Gemini model calls run in public builds or on this institutional static website.",
-      "Award recognition reflects Phase 2 First Place in the TOPx Cost of Illness track under team name Northern Medical Research, not federal regulatory clearance or HHS/NIH clinical endorsement."
-    ]
+      "The public prototype uses aggregate public data and illustrative assumptions. It does not collect protected health information.",
+      "The TOPx prize recognizes the prototype. Clinical performance and intervention effects require separate evaluation."
+    ],
+    "reviewTransparency": "AI tools assisted software development, documentation, and aspects of methodological review. Automated checks were used to assess software behavior and artifact consistency. The prototype presents descriptive survey evidence and assumption-based planning scenarios. Independent human peer review and external scientific or clinical validation have not been established. Competition evaluation is distinct from scientific validation."
   },
   "evidenceLinks": [
     {
-      "role": "Official TOPx Winners Announcement",
+      "role": "Official TOPx winners list · team award",
       "label": "TOPx Crowdicity Winners Page (Community Page 23506)",
       "href": "https://invisibleillness.crowdicity.com/hubbub/communitypage/23506"
     },
     {
-      "role": "Official HHS Press Release",
+      "role": "HHS announcement · prize structure and date",
       "label": "HHS Phase 2 Prize Announcement — November 9, 2026",
       "href": "https://www.hhs.gov/press-room/hhs-awards-3-million-topx-ai-prizes-lyme-disease-invisible-illnesses.html"
     },
     {
-      "role": "Official NIH Challenge Overview",
+      "role": "NIH challenge overview · competition context",
       "label": "NIH TOPx HHS Tech Sprint for AI and Invisible Illness",
       "href": "https://www.nih.gov/challenges/topx-hhs-tech-sprint-ai-invisible-illness"
     },
     {
-      "role": "Public Competition Submission",
+      "role": "Competition submission · team and project",
       "label": "Diagnostic Odyssey Public TOPx Submission (Post 896956)",
       "href": "https://invisibleillness.crowdicity.com/post/896956"
     },
     {
-      "role": "Live Prototype (Primary)",
-      "label": "Diagnostic Odyssey Web Application (Vercel)",
+      "role": "Team-maintained prototype · primary",
+      "label": "Diagnostic Odyssey public prototype (Vercel)",
       "href": "https://diagnostic-odyssey-psi.vercel.app/"
-    },
-    {
-      "role": "Live Prototype (Mirror)",
-      "label": "Diagnostic Odyssey Backup Deployment (Cloudflare Pages)",
-      "href": "https://diagnostic-odyssey.pages.dev/"
     }
-  ]
+  ],
+  "surveyMethods": {
+    "heading": "How the survey estimates are reported",
+    "paragraphs": [
+      "The analysis uses the full-year person weight (PERWT24F) and the appropriate questionnaire weights for administrative measures (ESAQWT24F) and mental-health measures (SAQWT24F). It estimates the cohort within each full survey design using MEPS strata and primary sampling units, with Taylor-linearized standard errors and t-based 95% confidence intervals.",
+      "The represented-population estimate starts with 10,070 respondents whose interview responses allow classification. Questionnaire measures use eligible respondents with valid answers. The questionnaire outcomes do not establish that symptoms persisted between interviews.",
+      "The public brief includes estimates cleared for release. Reporting checks consider the sample size and precision of each estimate. The secondary analysis linking encounters to condition records applies separate precision checks and withholds estimates that fail its reporting rules.",
+      "The public prototype does not report work-loss estimates. HC-256 provides a general, top-coded count of days missed from work due to illness or injury (DDNWRK24_M24). The prototype’s national analysis does not use this variable to estimate work loss or isolate days attributable to Long COVID."
+    ],
+    "links": [
+      {
+        "label": "Read the AHRQ HC-256 documentation",
+        "href": "https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.shtml"
+      },
+      {
+        "label": "Read the AHRQ reporting guidelines",
+        "href": "https://meps.ahrq.gov/survey_comp/precision_guidelines.shtml"
+      },
+      {
+        "label": "Inspect all public burden measures",
+        "href": "https://diagnostic-odyssey-psi.vercel.app/burden"
+      }
+    ]
+  },
+  "spendingExhibit": {
+    "heading": "2024 all-cause medical spending",
+    "population": "U.S. civilian noninstitutionalized adults ages 18–64 in the interview-defined current Long COVID cohort. Each expenditure estimate uses 380 respondents with valid data, representing about 6.83 million adults after weighting.",
+    "axisMaximum": 150,
+    "rows": [
+      {
+        "label": "Total spending across all payers",
+        "estimate": 97.3,
+        "low": 72.0,
+        "high": 122.5,
+        "measureId": "meps24-gross-all-cause-spending-total",
+        "sourceLabel": "Total spending source"
+      },
+      {
+        "label": "Paid by patients or families",
+        "estimate": 13.5,
+        "low": 6.5,
+        "high": 20.5,
+        "measureId": "meps24-out-of-pocket-spending-total",
+        "sourceLabel": "Patient and family payments source"
+      }
+    ],
+    "interpretation": "Payments by patients or families are included in the total. These descriptive estimates cover all causes and cannot identify spending attributable to Long COVID or diagnostic delay."
+  }
 }

@@ -14,7 +14,7 @@
   "header": {
     "eyebrow": "Methodological Workflow Example · Neuroimaging",
     "heading": "Quantitative PET & Spatial Transcriptomics Workflow",
-    "lead": "A contributor-developed methodological pipeline example demonstrating how dynamic PET kinetic quantification can be connected reproducibly to cortical/subcortical surface mapping and Allen Human Brain Atlas (AHBA) spatial gene expression.",
+    "lead": "How can regional estimates from dynamic PET be compared with spatial gene expression? This contributor-developed example connects kinetic modeling, surface mapping and Allen Human Brain Atlas (AHBA) expression in a reproducible workflow.",
     "badge": {
       "label": "Contributor Method",
       "variant": "contributor-method"
@@ -25,7 +25,7 @@
       "href": "/people/#ian-liu",
       "suffix": "."
     },
-    "scopeNotice": "Methodological scope notice: Maintained in example-ENIGMA-Vt-Use strictly as an illustrative contributor workflow example. It is not a clinical validation study, a disease-specific biological finding, or a validated cellular deconvolution method.",
+    "scopeNotice": "This contributor-developed example demonstrates regional PET modeling and comparison with an external expression atlas. The pinned code uses carbon-11 frame weights. The public example does not identify the radioligand or document the imaging cohort.",
     "commitSha": "9354b9667e4c4bbb371fef30f5efbec639325a49",
     "repoUrl": "https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use"
   },
@@ -59,7 +59,7 @@
       "number": "04",
       "tool": "Normalization",
       "title": "Regional V_T & Subject-Level Z-Scores",
-      "description": "Summarizes regional V_T estimates and computes standardized within-subject or reference Z-score spatial profiles for downstream regional comparison."
+      "description": "The README describes centering and scaling each subject-session’s V_T across regions, then averaging regional profiles across subjects by session. The notebook also explores other normalizations. In the PTGS1 comparison, it uses within-scan Z-scores for baseline scans and standardizes blocked scans by the baseline group’s mean and standard deviation for each region before averaging across subjects."
     },
     {
       "number": "05",
@@ -71,15 +71,32 @@
       "number": "06",
       "tool": "AHBA · Spearman",
       "title": "Spatial Correlation with AHBA PTGS1 Expression",
-      "description": "Evaluates non-parametric Spearman rank correlation between regional PET binding patterns and normative Allen Human Brain Atlas PTGS1 transcript expression as a methodological demonstration."
+      "description": "The notebook matches cortical parcels across the PET and Allen Human Brain Atlas profiles. It standardizes atlas expression across genes within each parcel, selects PTGS1, the gene encoding COX-1, and compares regional ranks by Spearman correlation for each session profile."
     }
   ],
   "boundaries": {
     "heading": "Interpretation Boundaries",
     "items": [
-      "Contributor-developed methodological example only; demonstrates software interoperability rather than clinical or diagnostic performance.",
-      "Spatial correlation against normative Allen Human Brain Atlas donor post-mortem expression is ecological and exploratory—not validated cellular deconvolution or causal target proof.",
-      "Independent prospective imaging cohorts, test-retest reliability checks, and clinical covariates are required before any biological or translational claims."
+      "The correlation describes how similarly the two sources rank matched cortical regions. PET distribution volume and post-mortem transcript expression measure different quantities, and a regional association alone cannot establish target binding or cell-type specificity.",
+      "The example repository is licensed under GPL-3.0 at the pinned revision. Third-party data and dependencies retain their own terms."
     ]
-  }
+  },
+  "sourceLinks": [
+    {
+      "label": "Pinned kinetic-modeling code",
+      "href": "https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use/blob/9354b9667e4c4bbb371fef30f5efbec639325a49/PETKineticModeling.Rmd"
+    },
+    {
+      "label": "Pinned normalization and comparison notebook",
+      "href": "https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use/blob/9354b9667e4c4bbb371fef30f5efbec639325a49/Vt_ENIGMA.ipynb"
+    },
+    {
+      "label": "Allen Human Brain Atlas parcel expression data",
+      "href": "https://figshare.com/articles/dataset/A_FreeSurfer_view_of_the_cortical_transcriptome_generated_from_the_Allen_Human_Brain_Atlas/1439749"
+    },
+    {
+      "label": "PTGS1 gene record",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/5742"
+    }
+  ]
 }

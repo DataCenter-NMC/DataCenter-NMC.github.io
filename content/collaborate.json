@@ -22,13 +22,13 @@
     "heading": "Research collaboration inquiries",
     "paragraphs": [
       "We welcome inquiries from academic investigators, clinical researchers, public-health organizations, and computational scientists interested in collaborative biomedical research.",
-      "Please briefly describe your research question, available data or methodological needs, and anticipated collaboration goals."
+      "Tell us your research question, what expertise or data you can bring, and what you would like to investigate together."
     ],
     "email": "info@nmresearchfoundation.org",
     "emailLabel": "Email info@nmresearchfoundation.org",
     "contactPageUrl": "https://nmresearchfoundation.org/contact/",
     "contactPageLabel": "NMRF official contact page",
-    "channelNote": "This is Northern Medical Research Foundation's publicly listed general institutional contact channel, not a separately confirmed dedicated research inbox.",
+    "channelNote": "Use the Foundation’s published general contact channel for initial inquiries.",
     "privacyNotice": "Please do not include patient-identifiable information, confidential datasets, or sensitive clinical information in initial inquiries."
   },
   "modes": [
@@ -62,9 +62,9 @@
     ],
     "partnerContributes": [
       "Domain clinical leadership, cohort stewardship, and care-delivery context",
-      "IRB-approved clinical, registry, claims, or longitudinal observational datasets",
+      "Relevant clinical, registry, claims, or longitudinal observational data, where available and subject to required approvals",
       "Independent prospective validation protocols and operational pilot metrics",
-      "Co-authored peer-reviewed dissemination and institutional governance"
+      "Joint study design, co-authored dissemination, and appropriate institutional governance"
     ]
   },
   "relationships": [

@@ -5,7 +5,7 @@
 >
   <url>
     <loc>https://datacenter-nmc.github.io/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image>
       <image:loc>https://datacenter-nmc.github.io/assets/brand/nmc-innovation-mark.png</image:loc>
       <image:title>Innovation Center, Northern Medical Center emblem</image:title>
@@ -25,11 +25,11 @@
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/research/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/research/diagnostic-odyssey/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image>
       <image:loc>https://datacenter-nmc.github.io/assets/diagnostic-odyssey/do-app-desktop.jpg</image:loc>
       <image:title>Diagnostic Odyssey desktop application view</image:title>
@@ -41,7 +41,7 @@
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/research/comparative-immunogenomics/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image>
       <image:loc>https://datacenter-nmc.github.io/assets/immunogenomics/fig1_v2_study_design_three_cohorts.png</image:loc>
       <image:title>Figure 1 — Three-Cohort Study Design &amp; Reconciled Donor Accounting</image:title>
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/research/pet-enigma-workflow/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image>
       <image:loc>https://datacenter-nmc.github.io/assets/diagrams/pet-enigma-pipeline.svg</image:loc>
       <image:title>Quantitative PET and spatial transcriptomics pipeline</image:title>
@@ -65,19 +65,19 @@
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/publications/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/news/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/news/topx-phase-2-diagnostic-odyssey/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/people/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image>
       <image:loc>https://datacenter-nmc.github.io/assets/people/ian-liu.jpg</image:loc>
       <image:title>Ian Liu</image:title>
@@ -93,6 +93,6 @@
   </url>
   <url>
     <loc>https://datacenter-nmc.github.io/collaborate/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>
