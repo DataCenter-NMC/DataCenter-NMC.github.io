@@ -209,7 +209,7 @@
           <span class="badge badge-dark">Phase 2 First Place · $200,000</span>
         </div>
         <h1>Diagnostic Odyssey</h1>
-        <p class="hero-lead">A public-data decision-support prototype designed to help health-system planners, state agencies, and clinical teams inspect the care-access, utilization, and economic burden of prolonged diagnostic journeys in invisible illness.</p>
+        <p class="hero-lead">A public-data prototype for health-system and public-health planners. It uses Long COVID as its first example to describe national burden, show local conditions for delivering care, and estimate what a care-navigation pilot would require.</p>
         <blockquote class="verbatim-attribution">
           <p>Diagnostic Odyssey was awarded a $200,000 Phase 2 First Place prize (Cost of Illness, 2026 TOPx HHS Tech Sprint). The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.</p>
           <footer>Announcement date: November 9, 2026</footer>
@@ -225,20 +225,82 @@
       <div class="shell split-editorial">
         <div>
           <p class="section-label">Public-Health Context</p>
-          <h2>Why prolonged diagnostic journeys are difficult to quantify cleanly.</h2>
-          <p>People living with invisible and complex multisystem conditions—including Long COVID—frequently navigate fragmented specialist referrals, high out-of-pocket costs, and uneven regional clinic capacity before receiving coordinated care. Yet policy and health-system planning teams rarely have a single place to inspect national survey estimates alongside local access constraints without conflating incompatible data sources.</p><p>Diagnostic Odyssey was built for the Cost of Illness challenge track of the 2026 TOPx HHS Tech Sprint for AI and Invisible Illness. Rather than compressing disparate datasets into an opaque composite score, the prototype keeps national survey evidence, statewide access indicators, and user-parameterized pilot planning strictly separated.</p>
+          <h2>What can public data tell a pilot planning team?</h2>
+          <p>How much health care did adults in the national Long COVID survey cohort use, what did that care cost, and what did respondents report about administrative time and distress?</p><p>For a state or health system considering a care-navigation pilot, what do local access indicators show, and how do assumptions about reach, capacity, timing, and costs change the resources needed?</p>
         </div>
         <figure class="editorial-figure"><picture><source srcset="/assets/diagnostic-odyssey/do-banner.webp" type="image/webp"><img src="/assets/diagnostic-odyssey/do-banner.png" alt="Diagnostic Odyssey horizontal project banner" width="954" height="161" loading="eager" decoding="async"></picture><figcaption>Diagnostic Odyssey visual identity staged for the 2026 HHS TOPx Tech Sprint.</figcaption></figure>
       </div>
     </section>
 
-    <section class="section section-paper-soft">
+    <section class="section section-paper-soft" id="prototype-facts" aria-labelledby="prototype-facts-heading">
       <div class="shell">
         <div class="section-head">
-          <p class="section-label">System Architecture</p>
+          <p class="section-label">Prototype facts</p>
           <div>
-            <h2>Strict separation between national estimates, state context, and pilot scenarios.</h2>
-            <p>Each evidence layer preserves its own denominator, survey scope, and uncertainty rules.</p>
+            <h2 id="prototype-facts-heading">National estimates, state context, and pilot scenarios</h2>
+          </div>
+        </div>
+        <div class="evidence-layers-grid"><article class="evidence-layer-card">
+        <div class="evidence-layer-head">
+          <span class="badge badge-observed">Observed · Survey-Weighted</span>
+          <span class="mono-meta">2024 AHRQ MEPS HC-256</span>
+        </div>
+        <h3>21 core national measures</h3>
+        <p class="evidence-scope">For U.S. civilian noninstitutionalized adults ages 18–64, the prototype identifies respondents with established Long COVID history who reported current COVID-19 or Long COVID symptoms at their 2024 Round 3/1 interview. The 21 core measures cover represented population, all-cause spending and care use, administrative burden, and distress and depression screening.</p>
+      </article><article class="evidence-layer-card">
+        <div class="evidence-layer-head">
+          <span class="badge badge-context">Context · Statewide</span>
+          <span class="mono-meta">HRSA &amp; 2024 Census ACS</span>
+        </div>
+        <h3>34 West Virginia access indicators</h3>
+        <p class="evidence-scope">The first edition uses statewide West Virginia data to illustrate conditions for delivering care. It shows 30 primary care and mental health shortage-area indicators and four statewide indicators on insurance, broadband, poverty, and vehicle access. These data describe access conditions and stay outside national estimates and planner calculations.</p>
+      </article><article class="evidence-layer-card">
+        <div class="evidence-layer-head">
+          <span class="badge badge-scenario">Scenario · Deterministic</span>
+          <span class="mono-meta">User-entered assumptions</span>
+        </div>
+        <h3>Care-navigation pilot planning</h3>
+        <p class="evidence-scope">The planner calculates potential reach, capacity gaps, and resource requirements from editable assumptions. One-way sensitivity analysis varies one assumption at a time. The planning brief preserves the source of each input and records open data requests.</p>
+      </article></div>
+        <div class="split-editorial prototype-methods">
+          <figure class="evidence-layer-card spending-exhibit">
+            <figcaption>
+              <h3>2024 all-cause medical spending</h3>
+              <p>U.S. civilian noninstitutionalized adults ages 18–64 in the interview-defined current Long COVID cohort. Each expenditure estimate uses 380 respondents with valid data, representing about 6.83 million adults after weighting.</p>
+            </figcaption>
+            <p class="mono-meta" aria-hidden="true">Dot = estimate · Line = 95% confidence interval</p>
+            <ul class="spending-estimates">
+    <li>
+      <h4>Total spending across all payers</h4>
+      <p><strong>$97.3B</strong> <span>95% CI $72.0B–$122.5B</span></p>
+      <div class="spending-track" aria-hidden="true" style="--low: 48.00%; --high: 81.67%; --point: 64.87%">
+        <span class="spending-interval"></span>
+        <span class="spending-point"></span>
+      </div>
+      <a class="text-link" href="https://diagnostic-odyssey-psi.vercel.app/burden#burden-measure-meps24-gross-all-cause-spending-total" rel="noopener noreferrer">Estimate details for total spending across all payers <span aria-hidden="true">&#8599;</span></a>
+    </li>
+
+    <li>
+      <h4>Paid by patients or families</h4>
+      <p><strong>$13.5B</strong> <span>95% CI $6.5B–$20.5B</span></p>
+      <div class="spending-track" aria-hidden="true" style="--low: 4.33%; --high: 13.67%; --point: 9.00%">
+        <span class="spending-interval"></span>
+        <span class="spending-point"></span>
+      </div>
+      <a class="text-link" href="https://diagnostic-odyssey-psi.vercel.app/burden#burden-measure-meps24-out-of-pocket-spending-total" rel="noopener noreferrer">Estimate details for paid by patients or families <span aria-hidden="true">&#8599;</span></a>
+    </li>
+  </ul>
+            <div class="spending-scale mono-meta" aria-hidden="true">
+              <span>$0B</span><span>$50B</span><span>$100B</span><span>$150B</span>
+            </div>
+            <p>Payments by patients or families are included in the total. These descriptive estimates cover all causes and cannot identify spending attributable to Long COVID or diagnostic delay.</p>
+          </figure>
+          <div>
+            <h3>How the survey estimates are reported</h3>
+            <p>The analysis uses the full-year person weight for population, spending, and service use, and the corresponding self-administered questionnaire weights for administrative and screening measures. It estimates the cohort within each full survey design using MEPS strata and primary sampling units, with Taylor-linearized standard errors and t-based 95% confidence intervals.</p><p>The represented-population estimate starts with 10,070 respondents whose interview responses allow classification. Questionnaire measures use eligible respondents with valid answers. The questionnaire outcomes do not establish that symptoms persisted between interviews.</p><p>The public brief includes estimates cleared for release. The secondary analysis linking encounters to condition records applies separate precision checks and withholds estimates that fail its reporting rules.</p><p>The public prototype does not report work-loss estimates. HC-256 provides a general, top-coded count of days missed from work due to illness or injury (DDNWRK24_M24). The prototype’s national analysis does not use this variable to estimate work loss or isolate days attributable to Long COVID.</p>
+            <ul class="bullet-list">
+              <li><a class="text-link" href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.shtml" rel="noopener noreferrer">Read the AHRQ HC-256 documentation <span aria-hidden="true">&#8599;</span></a></li><li><a class="text-link" href="https://diagnostic-odyssey-psi.vercel.app/burden" rel="noopener noreferrer">Inspect all public burden measures <span aria-hidden="true">&#8599;</span></a></li>
+            </ul>
           </div>
         </div>
         <figure class="diagram-frame">
@@ -246,7 +308,7 @@
             <img src="/assets/diagrams/diagnostic-odyssey-architecture.svg" alt="Schematic diagram showing strictly separated 21 AHRQ MEPS HC-256 national Long COVID measures and 34 West Virginia HRSA and Census ACS indicators feeding a deterministic Focused Clinic Pilot Planner, structured Data Requests, and exportable policy briefs" width="1120" height="460" loading="lazy" decoding="async">
           </a>
           <figcaption>
-            <p class="figure-caption-text">Evidence-to-decision flow in Diagnostic Odyssey: national MEPS estimates and statewide WV indicators remain strictly separated, feeding deterministic pilot scenario planning, structured data requests, and exportable briefs.</p>
+            <p class="figure-caption-text">National survey estimates, statewide access indicators, and pilot assumptions retain their original scope in data requests and planning briefs.</p>
             <p class="figure-meta-links">
               <span class="mono-meta">Original schematic (SVG)</span>
               <span class="figure-action-links">
@@ -255,47 +317,6 @@
             </p>
           </figcaption>
         </figure>
-        <div class="evidence-layers-grid"><article class="evidence-layer-card">
-        <div class="evidence-layer-head">
-          <span class="badge badge-observed">Observed · Survey-Weighted</span>
-          <span class="mono-meta">2024 AHRQ MEPS HC-256</span>
-        </div>
-        <h3>21 National Long COVID Measures</h3>
-        <p class="evidence-scope">Survey-weighted descriptive estimates for U.S. adults aged 18–64 comparing adults reporting Long COVID history against peers without Long COVID history, with 95% confidence intervals shown where reportable.</p>
-        <ul class="bullet-list">
-          <li>Explicitly descriptive and all-cause; estimates must not be interpreted as causal effects of Long COVID.</li><li>The public prototype does not report work-loss estimates; this evidence gap is flagged rather than imputed.</li><li>Retains national survey weighting and never merges with state-level indicators.</li>
-        </ul>
-      </article><article class="evidence-layer-card">
-        <div class="evidence-layer-head">
-          <span class="badge badge-context">Context · Indicator</span>
-          <span class="mono-meta">HRSA &amp; U.S. Census ACS</span>
-        </div>
-        <h3>34 Statewide West Virginia Context Indicators</h3>
-        <p class="evidence-scope">Contextual indicators covering healthcare workforce availability, primary care and mental health shortage areas, rurality, broadband access, and socioeconomic factors across West Virginia.</p>
-        <ul class="bullet-list">
-          <li>Presented strictly as statewide environmental and access context, never blended with national MEPS rates.</li><li>Supports grounded planning discussions on regional capacity constraints without implying county-level Long COVID causal prevalence.</li>
-        </ul>
-      </article><article class="evidence-layer-card">
-        <div class="evidence-layer-head">
-          <span class="badge badge-scenario">Scenario · Deterministic</span>
-          <span class="mono-meta">User-Parameterized Model</span>
-        </div>
-        <h3>Focused Clinic Pilot Planner</h3>
-        <p class="evidence-scope">Deterministic scenario modeling over user-adjusted assumptions for patient reach, clinical staffing capacity, visit cadence, and program operating costs, paired with one-way sensitivity analysis.</p>
-        <ul class="bullet-list">
-          <li>All scenario outputs are illustrative projections derived from explicit user inputs, not empirical trial or clinical outcomes.</li><li>One-way sensitivity ranges highlight which operational assumptions drive projected capacity and budget requirements.</li>
-        </ul>
-      </article><article class="evidence-layer-card">
-        <div class="evidence-layer-head">
-          <span class="badge badge-context">Context · Indicator</span>
-          <span class="mono-meta">Transparency &amp; Literature</span>
-        </div>
-        <h3>Structured Data Requests &amp; Optional Literature Grounding</h3>
-        <p class="evidence-scope">Formalizes missing evidence (such as longitudinal work-loss or state-specific claims) into structured Data Requests and exportable decision briefs, with optional literature-grounded decision support in the architecture.</p>
-        <ul class="bullet-list">
-          <li>Public builds execute no on-site Gemini model calls; optional literature-grounded support remains cleanly decoupled and inactive in static public deployments.</li><li>Exports preserve source citations, denominators, and caveats alongside every figure.</li>
-        </ul>
-      </article></div>
       </div>
     </section>
 
@@ -304,8 +325,8 @@
         <div class="section-head">
           <p class="section-label">Public Prototype Interface</p>
           <div>
-            <h2>Live application views (zero PHI).</h2>
-            <p>Captured directly from the public Diagnostic Odyssey web application (diagnostic-odyssey-psi.vercel.app). The prototype operates exclusively on public aggregate data and illustrative scenario inputs with zero protected health information (PHI).</p>
+            <h2>Desktop and mobile application views</h2>
+            <p>Interface views captured from the team-maintained Vercel prototype.</p>
           </div>
         </div>
         <div class="screenshots-pair">
@@ -325,10 +346,10 @@
       <div class="shell split-editorial">
         <div>
           <p class="section-label">Governance &amp; Scope</p>
-          <h2>External Validation Outlook &amp; Operational Boundaries</h2>
-          <p>As a public-data prototyping and decision-support tool built for the TOPx HHS Tech Sprint, Diagnostic Odyssey demonstrates how transparent evidence separation and deterministic planning can frame invisible-illness resource questions. It is not a clinical diagnostic instrument, medical device, or validated cost-effectiveness trial.</p><p>Moving from public-data prototyping toward health-system or state-agency deployment would require independent external validation across multiple stages: prospective partner-data linkage under IRB and data-use agreements, empirical measurement of clinic staffing throughput and patient-reported outcomes, longitudinal claims or employment-loss tracking to address gaps in the current prototype, and formal health-economic evaluation against real-world pilot cohorts.</p>
+          <h2>What would require further evaluation?</h2>
+          <p>The prototype describes burden and helps teams plan resources. Evaluation of clinical outcomes, implementation, or cost-effectiveness would require prospective data and independent study.</p><p>The public Strategy AI Studio offers a prompt builder, links to literature searches, and a static, source-linked worked example. Live on-site Gemini is limited to authenticated previews. Literature examples remain outside the released evidence, scenario calculations, and planning brief exports.</p>
           <ul class="bullet-list">
-            <li>Public prototype only: provides research and policy-planning context, not clinical guidance or medical advice.</li><li>Zero PHI collection: no patient accounts, clinical intake forms, or personal health data are stored or transmitted.</li><li>No on-site Gemini model calls run in public builds or on this institutional static website.</li><li>The prize recognizes the Cost of Illness prototype; it is not federal regulatory clearance or HHS/NIH clinical endorsement.</li>
+            <li>The public prototype uses aggregate public data and illustrative assumptions. It does not collect protected health information.</li><li>The TOPx prize recognizes the prototype. Clinical performance and intervention effects require separate evaluation.</li>
           </ul>
         </div>
         <aside class="evidence-links-box">
@@ -349,7 +370,7 @@
           <h3>Team-maintained prototypes</h3>
           <ul class="evidence-links-list"><li class="evidence-link-item">
         <span class="mono-meta">Team-maintained prototype · primary</span>
-        <a class="text-link" href="https://diagnostic-odyssey-psi.vercel.app/" rel="noopener noreferrer">Diagnostic Odyssey Web Application (Vercel) <span aria-hidden="true">&#8599;</span></a>
+        <a class="text-link" href="https://diagnostic-odyssey-psi.vercel.app/" rel="noopener noreferrer">Diagnostic Odyssey public prototype (Vercel) <span aria-hidden="true">&#8599;</span></a>
       </li><li class="evidence-link-item">
         <span class="mono-meta">Team-maintained prototype · secondary</span>
         <a class="text-link" href="https://diagnostic-odyssey.pages.dev/" rel="noopener noreferrer">Diagnostic Odyssey secondary deployment (Cloudflare Pages; version may differ) <span aria-hidden="true">&#8599;</span></a>

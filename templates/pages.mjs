@@ -398,6 +398,24 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
   const desktopShot = resolver.resolvePicture(data.liveScreenshots.desktop);
   const mobileShot = resolver.resolvePicture(data.liveScreenshots.mobile);
   const diagramSrc = toRootPath(data.architectureDiagram.src);
+  const exhibit = data.spendingExhibit;
+  const position = (value) => (100 * value / exhibit.axisMaximum).toFixed(2);
+  const billions = (value) => `$${value.toFixed(1)}B`;
+  const spendingRows = exhibit.rows.map((row) => `
+    <li>
+      <h4>${escapeHtml(row.label)}</h4>
+      <p><strong>${billions(row.estimate)}</strong> <span>95% CI ${billions(row.low)}–${billions(row.high)}</span></p>
+      <div class="spending-track" aria-hidden="true" style="--low: ${position(row.low)}%; --high: ${position(row.high)}%; --point: ${position(row.estimate)}%">
+        <span class="spending-interval"></span>
+        <span class="spending-point"></span>
+      </div>
+      ${renderLink({
+        label: `Estimate details for ${row.label.toLowerCase()}`,
+        href: `https://diagnostic-odyssey-psi.vercel.app/burden#burden-measure-${row.measureId}`,
+        external: true,
+      }, "text-link")}
+    </li>
+  `).join("");
 
   const layersHtml = data.evidenceLayers
     .map(
@@ -408,9 +426,6 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
         </div>
         <h3>${escapeHtml(layer.title)}</h3>
         <p class="evidence-scope">${escapeHtml(layer.scope)}</p>
-        <ul class="bullet-list">
-          ${layer.guardrails.map((g) => `<li>${escapeHtml(g)}</li>`).join("")}
-        </ul>
       </article>`
     )
     .join("");
@@ -450,13 +465,34 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
       </div>
     </section>
 
-    <section class="section section-paper-soft">
+    <section class="section section-paper-soft" id="prototype-facts" aria-labelledby="prototype-facts-heading">
       <div class="shell">
         <div class="section-head">
-          <p class="section-label">System Architecture</p>
+          <p class="section-label">Prototype facts</p>
           <div>
-            <h2>Strict separation between national estimates, state context, and pilot scenarios.</h2>
-            <p>Each evidence layer preserves its own denominator, survey scope, and uncertainty rules.</p>
+            <h2 id="prototype-facts-heading">National estimates, state context, and pilot scenarios</h2>
+          </div>
+        </div>
+        <div class="evidence-layers-grid">${layersHtml}</div>
+        <div class="split-editorial prototype-methods">
+          <figure class="evidence-layer-card spending-exhibit">
+            <figcaption>
+              <h3>${escapeHtml(exhibit.heading)}</h3>
+              <p>${escapeHtml(exhibit.population)}</p>
+            </figcaption>
+            <p class="mono-meta" aria-hidden="true">Dot = estimate · Line = 95% confidence interval</p>
+            <ul class="spending-estimates">${spendingRows}</ul>
+            <div class="spending-scale mono-meta" aria-hidden="true">
+              <span>$0B</span><span>$${exhibit.axisMaximum / 3}B</span><span>$${exhibit.axisMaximum * 2 / 3}B</span><span>$${exhibit.axisMaximum}B</span>
+            </div>
+            <p>${escapeHtml(exhibit.interpretation)}</p>
+          </figure>
+          <div>
+            <h3>${escapeHtml(data.surveyMethods.heading)}</h3>
+            ${data.surveyMethods.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+            <ul class="bullet-list">
+              ${data.surveyMethods.links.map((link) => `<li>${renderLink({ ...link, external: true }, "text-link")}</li>`).join("")}
+            </ul>
           </div>
         </div>
         <figure class="diagram-frame">
@@ -473,7 +509,6 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
             </p>
           </figcaption>
         </figure>
-        <div class="evidence-layers-grid">${layersHtml}</div>
       </div>
     </section>
 
@@ -482,7 +517,7 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
         <div class="section-head">
           <p class="section-label">Public Prototype Interface</p>
           <div>
-            <h2>Live application views (zero PHI).</h2>
+            <h2>Desktop and mobile application views</h2>
             <p>${escapeHtml(data.liveScreenshots.note)}</p>
           </div>
         </div>
