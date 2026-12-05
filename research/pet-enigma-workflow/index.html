@@ -205,11 +205,11 @@
         <p class="hero-lead">How can regional estimates from dynamic PET be compared with spatial gene expression? This contributor-developed example connects kinetic modeling, surface mapping and Allen Human Brain Atlas (AHBA) expression in a reproducible workflow.</p>
         <p class="contributor-byline">Contributor-developed workflow by <a href="/people/#ian-liu">Ian Liu</a>.</p>
         <div class="status-callout">
-          <p>Methodological scope notice: Maintained in example-ENIGMA-Vt-Use strictly as an illustrative contributor workflow example. It is not a clinical validation study, a disease-specific biological finding, or a validated cellular deconvolution method.</p>
+          <p>This contributor-developed example demonstrates regional PET modeling and comparison with an external expression atlas. The pinned code uses carbon-11 frame weights. The public example does not identify the radioligand or document the imaging cohort.</p>
           <p class="mono-meta">Pinned commit: <code>9354b9667e4c4bbb371fef30f5efbec639325a49</code></p>
         </div>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use" rel="noopener noreferrer">Inspect workflow repository &#8599;</a>
+          <a class="button button-primary" href="https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use/tree/9354b9667e4c4bbb371fef30f5efbec639325a49" rel="noopener noreferrer">Inspect pinned workflow &#8599;</a>
         </div>
       </div>
     </section>
@@ -260,7 +260,7 @@
         <span class="mono-meta">04 · Normalization</span>
         <div>
           <h3>Regional V_T &amp; Subject-Level Z-Scores</h3>
-          <p>For each subject and session, subtracts the mean V_T across that subject’s regions and divides by the within-subject standard deviation across regions; standardized regional profiles are then averaged across subjects by session.</p>
+          <p>The README describes centering and scaling each subject-session’s V_T across regions, then averaging regional profiles across subjects by session. The notebook also explores other normalizations. In the PTGS1 comparison, it uses within-scan Z-scores for baseline scans and standardizes blocked scans by the baseline group’s mean and standard deviation for each region before averaging across subjects.</p>
         </div>
       </li><li class="pipeline-step-row">
         <span class="mono-meta">05 · ENIGMA</span>
@@ -272,14 +272,18 @@
         <span class="mono-meta">06 · AHBA · Spearman</span>
         <div>
           <h3>Spatial Correlation with AHBA PTGS1 Expression</h3>
-          <p>Evaluates non-parametric Spearman rank correlation between regional PET binding patterns and normative Allen Human Brain Atlas PTGS1 transcript expression as a methodological demonstration.</p>
+          <p>The notebook matches cortical parcels across the PET and Allen Human Brain Atlas profiles. It standardizes atlas expression across genes within each parcel, selects PTGS1, the gene encoding COX-1, and compares regional ranks by Spearman correlation for each session profile.</p>
         </div>
       </li></ol>
         </div>
         <aside class="boundaries-box">
           <h3>Interpretation Boundaries</h3>
           <ul class="bullet-list">
-            <li>Contributor-developed methodological example only; demonstrates software interoperability rather than clinical or diagnostic performance.</li><li>Spatial correlation against normative Allen Human Brain Atlas donor post-mortem expression is ecological and exploratory—not validated cellular deconvolution or causal target proof.</li><li>Independent prospective imaging cohorts, test-retest reliability checks, and clinical covariates are required before any biological or translational claims.</li><li>The example repository is licensed under GPL-3.0 at the pinned revision; third-party data and dependencies retain their own terms.</li>
+            <li>The correlation describes how similarly the two sources rank matched cortical regions. PET distribution volume and post-mortem transcript expression measure different quantities, and a regional association alone cannot establish target binding or cell-type specificity.</li><li>The example repository is licensed under GPL-3.0 at the pinned revision. Third-party data and dependencies retain their own terms.</li>
+          </ul>
+          <h3>Method sources</h3>
+          <ul class="bullet-list">
+            <li><a class="text-link" href="https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use/blob/9354b9667e4c4bbb371fef30f5efbec639325a49/PETKineticModeling.Rmd" rel="noopener noreferrer">Pinned kinetic-modeling code <span aria-hidden="true">&#8599;</span></a></li><li><a class="text-link" href="https://github.com/DataCenter-NMC/example-ENIGMA-Vt-Use/blob/9354b9667e4c4bbb371fef30f5efbec639325a49/Vt_ENIGMA.ipynb" rel="noopener noreferrer">Pinned normalization and comparison notebook <span aria-hidden="true">&#8599;</span></a></li><li><a class="text-link" href="https://figshare.com/articles/dataset/A_FreeSurfer_view_of_the_cortical_transcriptome_generated_from_the_Allen_Human_Brain_Atlas/1439749" rel="noopener noreferrer">Allen Human Brain Atlas parcel expression data <span aria-hidden="true">&#8599;</span></a></li><li><a class="text-link" href="https://www.ncbi.nlm.nih.gov/gene/5742" rel="noopener noreferrer">PTGS1 gene record <span aria-hidden="true">&#8599;</span></a></li>
           </ul>
         </aside>
       </div>

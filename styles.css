@@ -1869,6 +1869,10 @@
     gap: 14px;
   }
 
+  .boundaries-box ul + h3 {
+    margin-top: 24px;
+  }
+
   .evidence-link-item {
     display: flex;
     flex-direction: column;

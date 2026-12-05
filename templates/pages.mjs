@@ -738,7 +738,7 @@ export function renderPetEnigma(site, data) {
           <p class="mono-meta">Pinned commit: <code>${escapeHtml(data.header.commitSha)}</code></p>
         </div>
         <div class="hero-actions">
-          <a class="button button-primary" href="${escapeHtml(data.header.repoUrl)}" rel="noopener noreferrer">Inspect workflow repository &#8599;</a>
+          <a class="button button-primary" href="${escapeHtml(data.header.repoUrl)}/tree/${escapeHtml(data.header.commitSha)}" rel="noopener noreferrer">Inspect pinned workflow &#8599;</a>
         </div>
       </div>
     </section>
@@ -773,6 +773,10 @@ export function renderPetEnigma(site, data) {
           <h3>${escapeHtml(data.boundaries.heading)}</h3>
           <ul class="bullet-list">
             ${data.boundaries.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ul>
+          <h3>Method sources</h3>
+          <ul class="bullet-list">
+            ${data.sourceLinks.map((link) => `<li>${renderLink({ ...link, external: true }, "text-link")}</li>`).join("")}
           </ul>
         </aside>
       </div>
