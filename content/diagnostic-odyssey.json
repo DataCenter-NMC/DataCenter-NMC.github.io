@@ -62,7 +62,7 @@
       },
       "source": "HRSA & 2024 Census ACS",
       "title": "34 West Virginia access indicators",
-      "scope": "The first edition uses statewide West Virginia data to illustrate conditions for delivering care. It shows 30 primary care and mental health shortage-area indicators and four statewide indicators on insurance, broadband, poverty, and vehicle access. These data describe access conditions and stay outside national estimates and planner calculations."
+      "scope": "The team chose West Virginia to develop one state example in depth. The first edition shows 30 primary care and mental health shortage-area indicators and four statewide indicators on insurance, broadband, poverty, and vehicle access. These data describe access conditions and stay outside national estimates and planner calculations."
     },
     {
       "badge": {
@@ -137,15 +137,19 @@
   "surveyMethods": {
     "heading": "How the survey estimates are reported",
     "paragraphs": [
-      "The analysis uses the full-year person weight for population, spending, and service use, and the corresponding self-administered questionnaire weights for administrative and screening measures. It estimates the cohort within each full survey design using MEPS strata and primary sampling units, with Taylor-linearized standard errors and t-based 95% confidence intervals.",
+      "The analysis uses the full-year person weight (PERWT24F) and the appropriate questionnaire weights for administrative measures (ESAQWT24F) and mental-health measures (SAQWT24F). It estimates the cohort within each full survey design using MEPS strata and primary sampling units, with Taylor-linearized standard errors and t-based 95% confidence intervals.",
       "The represented-population estimate starts with 10,070 respondents whose interview responses allow classification. Questionnaire measures use eligible respondents with valid answers. The questionnaire outcomes do not establish that symptoms persisted between interviews.",
-      "The public brief includes estimates cleared for release. The secondary analysis linking encounters to condition records applies separate precision checks and withholds estimates that fail its reporting rules.",
+      "The public brief includes estimates cleared for release. Reporting checks consider the sample size and precision of each estimate. The secondary analysis linking encounters to condition records applies separate precision checks and withholds estimates that fail its reporting rules.",
       "The public prototype does not report work-loss estimates. HC-256 provides a general, top-coded count of days missed from work due to illness or injury (DDNWRK24_M24). The prototype’s national analysis does not use this variable to estimate work loss or isolate days attributable to Long COVID."
     ],
     "links": [
       {
         "label": "Read the AHRQ HC-256 documentation",
         "href": "https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.shtml"
+      },
+      {
+        "label": "Read the AHRQ reporting guidelines",
+        "href": "https://meps.ahrq.gov/survey_comp/precision_guidelines.shtml"
       },
       {
         "label": "Inspect all public burden measures",
@@ -163,14 +167,16 @@
         "estimate": 97.3,
         "low": 72.0,
         "high": 122.5,
-        "measureId": "meps24-gross-all-cause-spending-total"
+        "measureId": "meps24-gross-all-cause-spending-total",
+        "sourceLabel": "Total spending source"
       },
       {
         "label": "Paid by patients or families",
         "estimate": 13.5,
         "low": 6.5,
         "high": 20.5,
-        "measureId": "meps24-out-of-pocket-spending-total"
+        "measureId": "meps24-out-of-pocket-spending-total",
+        "sourceLabel": "Patient and family payments source"
       }
     ],
     "interpretation": "Payments by patients or families are included in the total. These descriptive estimates cover all causes and cannot identify spending attributable to Long COVID or diagnostic delay."

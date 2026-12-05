@@ -332,6 +332,10 @@ export function renderResearchIndex(site, data) {
         <h3>${escapeHtml(cap.title)}</h3>
         <p>${escapeHtml(cap.summary)}</p>
         <ul class="cap-tags">${cap.methods.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul>
+        ${cap.specialty ? `<div class="cap-specialty" id="${escapeHtml(cap.specialty.id)}">
+          <h4>${escapeHtml(cap.specialty.title)}</h4>
+          <p>${escapeHtml(cap.specialty.summary)}</p>
+        </div>` : ""}
         ${
           cap.relatedLinks?.length
             ? `<div class="cap-related-links">${cap.relatedLinks
@@ -410,7 +414,7 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
         <span class="spending-point"></span>
       </div>
       ${renderLink({
-        label: `Estimate details for ${row.label.toLowerCase()}`,
+        label: row.sourceLabel,
         href: `https://diagnostic-odyssey-psi.vercel.app/burden#burden-measure-${row.measureId}`,
         external: true,
       }, "text-link")}

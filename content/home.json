@@ -40,14 +40,14 @@
         {
           "id": "evidence",
           "number": "01",
-          "shortLabel": "Public & Clinical Evidence",
+          "shortLabel": "Public data & study cohorts",
           "tag": "Survey · Context",
           "badge": {
             "label": "Evidence sources",
             "variant": "context"
           },
-          "panelHeading": "Keep national estimates, state context, and cohorts separated.",
-          "panelSummary": "Descriptive population surveys such as 2024 AHRQ MEPS HC-256 and statewide HRSA/ACS indicators retain independent denominators, scopes, and reporting rules rather than being blended into synthetic indices.",
+          "panelHeading": "Show who and what each source describes.",
+          "panelSummary": "National surveys, state indicators, and biomedical cohorts answer different questions. Each source retains its own population and reporting rules.",
           "anchorHref": "#population",
           "anchorLabel": "01 Population evidence"
         },
@@ -113,15 +113,15 @@
     },
     "title": "Diagnostic Odyssey",
     "lead": "An evidence-linked public-data decision-support prototype addressing prolonged diagnostic journeys, care access barriers, and economic burden in invisible illness.",
-    "attributionShort": "Diagnostic Odyssey was awarded a $200,000 Phase 2 First Place prize (Cost of Illness, 2026 TOPx HHS Tech Sprint).",
-    "attributionSub": "Northern Medical Research team · The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team.",
+    "attributionShort": "Northern Medical Research entered Diagnostic Odyssey in the TOPx Cost of Illness track.",
+    "attributionSub": "Ian Liu was principal contributor alongside the broader team.",
     "primaryCta": {
       "label": "Read case study",
       "href": "/research/diagnostic-odyssey/"
     },
     "secondaryCta": {
-      "label": "Announcement & links",
-      "href": "/news/topx-phase-2-diagnostic-odyssey/"
+      "label": "See the survey evidence",
+      "href": "/research/diagnostic-odyssey/#prototype-facts"
     },
     "externalCta": {
       "label": "Launch live prototype",
@@ -171,7 +171,7 @@
         "id": "population",
         "number": "01",
         "title": "Population evidence & public-health burden",
-        "summary": "Survey-weighted public datasets, access indicators, and transparent policy briefs—demonstrated in Diagnostic Odyssey—that clarify diagnostic delays without blending incompatible denominators.",
+        "summary": "Survey-weighted estimates, access indicators, and policy briefs support population health and service planning. Diagnostic Odyssey shows how those sources inform a care-navigation pilot.",
         "tags": [
           "Survey epidemiology",
           "Access indicators",
@@ -247,7 +247,7 @@
     "id": "publications",
     "eyebrow": "Research outputs",
     "heading": "Contributor publications and prior scholarship.",
-    "lead": "Contributor publications and prior scholarship are labeled separately from the Center’s research outputs.",
+    "lead": "Read the featured contributor paper or browse the Center’s public prototypes, open studies, and workflow examples.",
     "featured": {
       "badge": {
         "label": "Contributor Scholarship",
@@ -264,7 +264,7 @@
       "fullUrl": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13926/1392603/Explainable-harmonized-cortical-graph-neural-networks-for-risk-prediction-of/10.1117/12.3087886.full"
     },
     "moreHref": "/publications/",
-    "moreLabel": "All publications & prior external scholarship"
+    "moreLabel": "Browse research outputs and publications"
   },
   "peoplePreview": {
     "id": "people",

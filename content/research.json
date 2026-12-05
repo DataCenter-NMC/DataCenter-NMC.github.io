@@ -24,12 +24,11 @@
       },
       "category": "Public-Data Decision Support · Invisible Illness",
       "title": "Diagnostic Odyssey",
-      "summary": "Diagnostic Odyssey was awarded a $200,000 Phase 2 First Place prize (Cost of Illness, 2026 TOPx HHS Tech Sprint). The Innovation Center recognizes Ian Liu as principal contributor alongside the broader team. The prototype separates 21 national MEPS measures, 34 West Virginia context indicators, and deterministic clinic pilot planning.",
+      "summary": "A public prototype for Long COVID burden and care-navigation planning. It presents 21 core national MEPS measures, 34 West Virginia access indicators, and a deterministic pilot planner.",
       "specs": [
         "21 MEPS HC-256 measures",
         "34 WV HRSA/ACS indicators",
-        "Deterministic pilot planner",
-        "Zero PHI · No on-site Gemini calls"
+        "Deterministic pilot planner"
       ],
       "href": "/research/diagnostic-odyssey/",
       "linkLabel": "Read Diagnostic Odyssey case study"
@@ -72,13 +71,13 @@
   "capabilities": {
     "eyebrow": "Core Capabilities",
     "heading": "Methodological breadth organized around real biomedical questions.",
-    "lead": "Four broad research directions connect the public work to future collaboration. Computational biology is highlighted separately as a demonstrated specialization within biostatistics and multimodal data.",
+    "lead": "Four research directions connect our public work with opportunities for collaboration.",
     "items": [
       {
         "id": "population",
         "number": "01",
         "title": "Population evidence & public-health burden",
-        "summary": "Survey-weighted epidemiological analysis, healthcare access mapping, and policy-grade evidence briefs—demonstrated publicly in Diagnostic Odyssey—that expose denominator limits and missing data instead of obscuring them.",
+        "summary": "Survey epidemiology, healthcare access indicators, and decision briefs help characterize population burden and plan services.",
         "methods": [
           "Complex survey weighting (MEPS)",
           "State & workforce context (HRSA/ACS)",
@@ -118,7 +117,7 @@
         "id": "methods",
         "number": "03",
         "title": "Biostatistics, computational biology & multimodal data",
-        "summary": "Statistical learning, cross-cohort reproducibility auditing, and explainable modeling—grounded in open computational workflows and contributor scholarship, with prospective multimodal integration pursued through external collaborations.",
+        "summary": "We use statistical learning, reproducibility checks, and explainable models to study biomedical data across cohorts and measurement methods.",
         "methods": [
           "Explainable AI & graph models",
           "Statistical learning & inference",
@@ -134,29 +133,16 @@
             "label": "Publications & contributor scholarship",
             "href": "/publications/"
           }
-        ]
-      },
-      {
-        "id": "computational-biology",
-        "number": "04",
-        "title": "Computational biology & immune profiling",
-        "summary": "Donor-level transcriptomic workflows comparing single-cell and sorted-population bulk assays with explicit calibration for platform, cell composition, and cohort design.",
-        "methods": [
-          "scRNA-seq & sorted-cell RNA-seq",
-          "Pathway & regulatory scoring",
-          "Reference mapping & AUROC",
-          "Modality-aware synthesis"
         ],
-        "relatedLinks": [
-          {
-            "label": "Comparative Immunogenomics open study",
-            "href": "/research/comparative-immunogenomics/"
-          }
-        ]
+        "specialty": {
+          "id": "computational-biology",
+          "title": "Computational biology & immune profiling",
+          "summary": "Donor-level immune profiling across single-cell and sorted-cell bulk transcriptomics."
+        }
       },
       {
         "id": "whole-person",
-        "number": "05",
+        "number": "04",
         "title": "Whole-person & evidence-informed clinical intelligence",
         "summary": "A prospective collaborative direction pairing clinical mentorship in psychiatry and integrative medicine with transparent, human-oversight data workflows for invisible and complex chronic illness—subject to formal external validation.",
         "methods": [
