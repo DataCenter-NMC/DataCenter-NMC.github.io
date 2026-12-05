@@ -547,11 +547,13 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
           <ul class="bullet-list">
             ${data.validationOutlook.boundaries.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
           </ul>
+          <h3>AI use and review</h3>
+          <p>${escapeHtml(data.validationOutlook.reviewTransparency)}</p>
         </div>
         <aside class="evidence-links-box">
           <h3>Official records &amp; public submission</h3>
           <ul class="evidence-links-list">${officialLinksHtml}</ul>
-          <h3>Team-maintained prototypes</h3>
+          <h3>Public prototype</h3>
           <ul class="evidence-links-list">${linksHtml}</ul>
         </aside>
       </div>
@@ -964,7 +966,7 @@ export function renderNewsTopx(site, data) {
           <aside class="evidence-links-box">
             <h2>Official records &amp; public submission</h2>
             <ul class="evidence-links-list">${officialLinksHtml}</ul>
-            <h3>Team-maintained prototypes</h3>
+            <h3>Public prototype</h3>
             <ul class="evidence-links-list">${linksHtml}</ul>
             <div class="related-links-block">
               <h3>Related Pages</h3>

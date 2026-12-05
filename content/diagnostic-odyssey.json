@@ -100,7 +100,8 @@
     "boundaries": [
       "The public prototype uses aggregate public data and illustrative assumptions. It does not collect protected health information.",
       "The TOPx prize recognizes the prototype. Clinical performance and intervention effects require separate evaluation."
-    ]
+    ],
+    "reviewTransparency": "AI tools assisted software development, documentation, and aspects of methodological review. Automated checks were used to assess software behavior and artifact consistency. The prototype presents descriptive survey evidence and assumption-based planning scenarios. Independent human peer review and external scientific or clinical validation have not been established. Competition evaluation is distinct from scientific validation."
   },
   "evidenceLinks": [
     {
@@ -127,11 +128,6 @@
       "role": "Team-maintained prototype · primary",
       "label": "Diagnostic Odyssey public prototype (Vercel)",
       "href": "https://diagnostic-odyssey-psi.vercel.app/"
-    },
-    {
-      "role": "Team-maintained prototype · secondary",
-      "label": "Diagnostic Odyssey secondary deployment (Cloudflare Pages; version may differ)",
-      "href": "https://diagnostic-odyssey.pages.dev/"
     }
   ],
   "surveyMethods": {

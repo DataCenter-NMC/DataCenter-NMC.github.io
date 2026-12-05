@@ -78,7 +78,7 @@
         "heading": "Scope, Validation & Public Access",
         "paragraphs": [
           "The TOPx Phase 2 award recognizes a public-data decision-support prototype in the Cost of Illness track; it does not represent an NIH research grant, federal regulatory clearance, or HHS/NIH clinical endorsement. Prospective health-system or state-partner adoption would require independent external validation using linked clinical, operational, and longitudinal cost or work-loss data under appropriate governance approvals.",
-          "Readers can inspect official award and challenge records, the team's public submission, and the team-maintained prototype deployments listed separately alongside this article."
+          "Readers can inspect official award and challenge records, the team's public submission, and the team-maintained public prototype listed separately alongside this article."
         ]
       }
     ],
@@ -107,11 +107,6 @@
         "role": "Team-maintained prototype · primary",
         "label": "diagnostic-odyssey-psi.vercel.app",
         "href": "https://diagnostic-odyssey-psi.vercel.app/"
-      },
-      {
-        "role": "Team-maintained prototype · secondary",
-        "label": "Diagnostic Odyssey secondary deployment (Cloudflare Pages; version may differ)",
-        "href": "https://diagnostic-odyssey.pages.dev/"
       }
     ],
     "relatedLinks": [
