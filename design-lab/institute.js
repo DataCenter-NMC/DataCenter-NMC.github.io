@@ -1,3 +1,4 @@
+import {arrange} from './details.js'
 import {lenses,panel,signature} from './evidence.js'
 import {viewer} from './demo.js'
 import {draw} from './atlas.js'
@@ -59,7 +60,7 @@ function routeLinks(root=document){
 function anchor(){
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
 }
-export function institute({home,app,mark,logo,projects,names,prompts,activate,pubs}){
+export function institute({home,mark,logo,projects,names,activate,pubs}){
   document.title='Innovation Center | Northern Medical Center'
   const award=home.hero.awardNote
   const papers=[pubs.featured,...pubs.priorWork]
@@ -185,7 +186,7 @@ export async function detail(path,mark){
     $('.page-hero').after(tour)
     $('.prototype-methods > div h3').id='methods'
   }
-  if(path==='collaborate')$('.collab-modes-grid').id='opportunities'
+  arrange(path)
   routeLinks()
   bindMenu()
   const behavior=document.createElement('script')
