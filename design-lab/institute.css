@@ -181,3 +181,49 @@
   .viewer dialog[open]{width:98vw;height:96dvh;padding:5px}
   .viewer dialog img{width:100%;max-width:none;height:85dvh;max-height:85dvh}
 }
+
+.d .intro a:not(.action){text-decoration:underline;text-underline-offset:5px}
+.signature button{position:absolute;z-index:1;box-shadow:0 3px 18px #10283f19;color:#075e62;border:1px solid #087f8370;background:#fffef8;padding:11px 16px;border-radius:30px;font:600 14px var(--sans)}
+.signature button:nth-of-type(1){right:3%;top:18%}
+.signature button:nth-of-type(2){left:4%;top:67%}
+.signature button:nth-of-type(3){left:51%;top:48%}
+.signature button[aria-pressed=true]{background:#075e62;color:white;font:600 14px var(--sans);padding:11px 16px;border-radius:30px}
+.signature[data-lens] canvas{mask-image:radial-gradient(circle at var(--point),black 16%,#0006 60%)}
+.signature[data-lens="0"]{--point:78% 22%}
+.signature[data-lens="1"]{--point:22% 70%}
+.signature[data-lens="2"]{--point:48% 52%}
+.insight{position:absolute;bottom:4%;left:9%;right:9%;padding:15px 20px;text-align:left;border-radius:9px;background:#fffefa;box-shadow:0 12px 40px #10283f24;font-size:16px}
+.insight a{white-space:nowrap;color:#076a6e}
+.d aside{border-top:2px solid #a47d41}
+.d aside h2{font-size:clamp(25px,2.3vw,38px);margin:10px 0;letter-spacing:-.03em}
+.d aside small{color:#765625}
+.d aside details{border:0;font-size:14px}
+.d aside summary,#question summary{display:flex;gap:16px;justify-content:space-between;padding:10px 0;font:600 15px var(--sans)}
+.d aside summary{justify-content:start;color:#075e62}
+.d aside summary:after,#question summary:after{font-size:20px}
+.d .choices button{font:500 clamp(18px,1.6vw,24px) var(--sans)}
+#question dl>div{display:grid;grid-template-columns:82px 1fr;font-size:16px;line-height:1.48;margin:10px 0}
+#question dt{font-weight:600;color:#a7e5e8}
+#question dd{margin:0}
+#question .status{font:600 14px/1.5 var(--sans);color:var(--aqua);margin-bottom:18px}
+#question details{margin-top:18px}
+#question details a{color:var(--aqua)}
+.observatory{align-items:start}
+.observatory figure{align-self:start;margin-top:4vw}
+.d .index{margin-top:18px;padding-top:20px}
+.d .night figcaption{max-width:48ch;margin:auto}
+@media(max-width:800px){
+  .d .intro{padding-block:28px 18px;gap:10px}
+  .d .intro h1{margin:14px 0}
+  .d .intro p{margin:12px 0 17px}
+  .d .intro .signature{position:relative;right:auto;width:min(78vw,375px)}
+  .signature button[aria-pressed]{font-size:13px;padding:10px}
+  .signature button:nth-of-type(1){right:-4%}
+  .signature button:nth-of-type(2){left:-4%}
+  .insight{left:-5%;right:-5%;bottom:0;font-size:14px}
+  .signature[data-lens] .insight{position:static;margin-top:6px}
+  .d aside{padding-block:18px;gap:2px}
+  #question dl>div{grid-template-columns:72px 1fr;font-size:15px}
+  .d .night{padding-block:38px}
+  .d .night h2{font-size:33px;margin:12px 0 20px}
+}

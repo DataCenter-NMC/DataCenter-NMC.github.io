@@ -1,3 +1,4 @@
+import {lenses,panel,signature} from './evidence.js'
 import {viewer} from './demo.js'
 import {draw} from './atlas.js'
 
@@ -63,24 +64,22 @@ export function institute({home,app,mark,logo,projects,names,prompts,activate,pu
   const award=home.hero.awardNote
   const papers=[pubs.featured,...pubs.priorWork]
   const topics=['Neuroimaging & AI','Functional MRI','Thoracic imaging']
-  const methods=[
-    'National survey estimates describe Long COVID burden. West Virginia indicators provide local context. A separate model tests assumptions about staffing and costs.',
-    'The study compares immune pathways across three cohorts, accounting for differences between single-cell and sorted-bulk measurements.',
-    'A contributor workflow maps quantitative PET measurements to brain regions for comparison with PTGS1 expression in the Allen Human Brain Atlas.'
-  ]
-  const status=['Public prototype · Clinical validation not established','Open study · Not peer-reviewed','Contributor method · Workflow example']
-  const titles=['Diagnostic Odyssey','Comparative immunogenomics','PET & spatial transcriptomics']
-
   document.body.innerHTML=navigation(mark)+`<main id="main">
     <section class="intro">
       <div><small>Biomedical data science</small>
         <h1>Understanding<br>disease across<br><em>scales.</em></h1>
-        <p>We bring clinicians and data scientists together to study disease across cells, brains and populations.</p>
-        ${link('#work','Explore our research','action')} ${link('#team','Meet the team')}
+        <p>We bring clinicians and data scientists together to investigate how disease affects cells, brains and populations, and to help health systems make better-informed decisions.</p>
+        ${link('#work','Explore our research','action')} ${link('#team','Meet our team')}
       </div>
-      <figure><canvas aria-hidden="true"></canvas><figcaption>Cells, networks and populations · Conceptual illustration</figcaption></figure>
+      <figure class="signature">
+        <canvas aria-hidden="true"></canvas>
+        ${['Populations','Cells','Brain'].map((label,i)=>`<button aria-pressed="false" aria-controls="insight" aria-label="${label} · ${names[i]}">${label}</button>`).join('')}
+        <figcaption>Explore a scale · Conceptual illustration</figcaption>
+        <div id="insight" class="insight" aria-live="polite" hidden></div></figure>
     </section>
-    <aside><strong>✦ &nbsp; TOPx HHS 2026</strong><div>${award.text}<p>${award.teamNote}</p></div>${link(award.href,'Read announcement')}</aside>
+    <aside><div><small>✦ &nbsp; 2026 TOPx HHS Tech Sprint</small>
+      <h2>Diagnostic Odyssey receives a $200,000 First Place prize.</h2>
+      <details open><summary>Award and team credits</summary>${award.text}<p>${award.teamNote}</p></details></div>${link(award.href,'Read announcement')}</aside>
     <section class="block night" id="work"><small>Our research</small>
       <h2>Three perspectives on human disease.</h2>
       <div class="observatory">
@@ -88,7 +87,7 @@ export function institute({home,app,mark,logo,projects,names,prompts,activate,pu
         <div id="question" aria-live="polite"></div></div>
         <figure><canvas aria-hidden="true"></canvas><figcaption></figcaption></figure>
       </div>
-      <div class="index">${projects.map((p,i)=>link(p.href,titles[i])).join('')}${link('/research/','All research')}</div>
+      <div class="index">${link('/research/','View all research')}</div>
     </section>
     <section class="block feature"><small>Featured innovation · Diagnostic Odyssey</small>
       <h2>From survey evidence to pilot planning.</h2>
@@ -110,12 +109,14 @@ export function institute({home,app,mark,logo,projects,names,prompts,activate,pu
   <a href="#main">Back to top ↑</a></footer>`
   routeLinks()
   bindMenu()
+  if(matchMedia('(max-width:800px)').matches)$('aside details').open=false
   draw($('.intro canvas'),'signature')
+  signature($('.signature'),names)
   activate('.choices',i=>{
-    $('#question').innerHTML=`<h3>${titles[i]}</h3><p class="prompt">${prompts[i]}</p><p>${methods[i]}</p><small>${status[i]}</small>${link(projects[i].href,'Explore project','action')}`
+    $('#question').innerHTML=panel(i,projects[i].href,link)
     routeLinks($('#question'))
     draw($('#work canvas'),i)
-    $('#work figcaption').textContent=['Population connections','Immune cell clusters','Cortical networks'][i]+' · Conceptual illustration'
+    $('#work figcaption').textContent='Conceptual illustration · '+lenses[i].caption
   })
   viewer($('.viewer'))
   routeLinks($('.viewer'))

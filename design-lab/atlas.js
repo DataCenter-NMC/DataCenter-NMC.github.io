@@ -85,59 +85,66 @@ export function draw(canvas, kind){
     cell(-19,12,32,ink)
     circle(-19,12,13,ink)
     circle(-22,9,5,gold)
-    canvas.onpointermove=e=>{
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
-      const x=e.offsetX/canvas.clientWidth-.5,y=e.offsetY/canvas.clientHeight-.5
-      canvas.style.transform=`perspective(850px) rotateX(${-8*y}deg) rotateY(${8*x}deg) rotate(${x*6}deg)`
-    }
-    canvas.onpointerleave=()=>canvas.style.transform=''
   }else if(kind===0){
-    // A globe with latitude bands, distributed points and curved connections.
-    for(let j=-32;j<33;j++){
-      const lat=j/67*PI
-      for(let i=0;i<180;i++){
-        const lon=i*PI/180,x=278*cos(lat)*cos(lon),y=278*(sin(lat)*.95+.31*cos(lat)*sin(lon))
-        const weight=sin(lon*6+lat*5)+cos(lat*9-lon*3)+sin(lat*12+lon*7)
-        circle(x,y,weight>.45?1.8:.9,weight>1.8?gold:teal,weight>.45?.92:.33)
-      }
+    // Parallel evidence streams. The state context never enters the calculation.
+    function label(text,y,col=ink){
+      ctx.globalAlpha=1;ctx.font='500 26px Arial';ctx.textAlign='center';ctx.fillStyle=col
+      ctx.fillText(text,0,y)
     }
-    circle(0,0,279,teal,.45,1)
-    for(let i=0;i<28;i++){
-      const a=random()*tau,b=random()*tau
-      const x=246*cos(a)*random(),y=235*sin(a),u=235*cos(b),v=218*sin(b)
-      ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((x+u)/2,Math.min(y,v)-150,u,v)
-      ctx.lineWidth=1;ctx.globalAlpha=.65;ctx.strokeStyle=ink;ctx.stroke()
-      circle(x,y,10,teal,.28);circle(x,y,4,ink)
-    }
-  }else if(kind===1){
-    for(let i=0;i<8;i++){
-      const a=i*tau/8,r=175+random()*55,x=cos(a)*r,y=sin(a)*r
-      branch(0,0,a,65,3,5,teal)
-      line(0,0,x,y,ink,.5,1)
-      for(let j=0;j<23;j++){
-        const t=random()*tau,d=random()*97
-        cell(x+d*cos(t),y+d*sin(t),6+random()*15,j%6?teal:gold)
-      }
-      cell(x,y,46,ink)
-    }
-    cell(0,0,68,teal)
-  }else{
-    // Paired hemispheres, viewed from above. Stylized folds and regional connections.
-    const points=[]
-    for(const side of [-1,1]){
-      for(let j=-145;j<=145;j++){
-        const t=j/146,y=292*t,span=234*sqrt(1-t*t)*(1+.08*sin(8*t))
-        for(let k=0;k<95;k++){
-          const x=10+span*k/95
-          const fold=sin(x*.085+sin(y*.06)*2+sin(x*.046+y*.03)*2)+cos(.081*y+sin(x*.054)*2)
-          const z=fold*.5+.5
-          circle(side*x,y+fold*3,1.1+z*.47,z>.85?ink:teal,.12+z*.54)
-          if(random()<.0025)points.push([side*x,y])
+    for(let row=0;row<3;row++){
+      const y=row*218-272
+      if(row===0){
+        for(let i=0;i<19;i++){
+          const x=i*29-260
+          circle(x,y-20,7,ink);line(x,y-6,x,y+24,teal,.95,14)
+        }
+      }else if(row===1){
+        for(let j=0;j<34;j++){
+          const x=j%17*32-256,v=y-22+Math.floor(j/17)*37
+          circle(x,v,9,gold,.95,2);circle(x,v,3,gold)
+        }
+      }else{
+        for(let i=0;i<3;i++){
+          const x=i*185-260
+          line(x,y,x+150,y,ink,.7,4);circle(x+[40,110,78][i],y,12,teal)
         }
       }
+      label(['U.S. survey  ·  21 measures','West Virginia  ·  34 indicators','Pilot  ·  Editable assumptions'][row],y+74)
+      label(['Observed national burden','Local context only','Illustrative resource needs'][row],y+110,teal)
+      if(row<2)line(-280,y+148,280,y+148,teal,.3,1)
     }
-    net(points,155)
-    points.forEach(([x,y],i)=>circle(x,y,i%3?2:4,gold))
+  }else if(kind===1){
+    // Each cluster denotes a cohort. Marks are decorative, not donor counts.
+    const centers=[[0,-186],[-176,135],[176,135]]
+    centers.forEach(([x,y],i)=>{
+      line(x,y,0,0,teal,.7,1.5)
+      for(let j=0;j<55;j++){
+        const t=random()*tau,d=random()*100
+        cell(x+d*cos(t),y+d*sin(t),5+random()*14,j%6?teal:gold)
+      }
+      cell(x,y,38,ink)
+      ctx.globalAlpha=1;ctx.font='25px monospace';ctx.textAlign='center';ctx.fillStyle=ink
+      ctx.fillText(['E-MTAB-10026','GSE144744','GSE137143'][i],x,y+142)
+    })
+  }else{
+    // Lateral cortical silhouette and illustrative sulci, without inferred regional values.
+    const cortex=new Path2D('M-282 52 C-342 -12 -277 -147 -207 -162 Q-185 -214 -115 -207 Q-65 -249 2 -220 Q84 -243 129 -198 Q202 -193 230 -132 Q292 -102 283 -45 Q343 67 260 102 Q229 154 163 119 Q102 165 48 149 Q-34 223 -97 158 Q-145 127 -125 73 Q-165 42 -187 75 Q-246 118 -282 52Z')
+    ctx.save();ctx.clip(cortex)
+    const points=[]
+    for(let i=0;i<43000;i++){
+      const x=random()*640-320,y=random()*450-245
+      const fold=sin(x*.058+sin(y*.04)*1.8+sin(x*.035+y*.02)*2)+cos(.055*y+sin(x*.04)*2)
+      circle(x,y,1.55,fold>.5?ink:teal,.36+fold*.17)
+      if(random()<.003)points.push([x,y])
+    }
+    ctx.lineCap='round'
+    for(const curve of ['M-160 64 Q-100 5 -50 14 T100 -46','M-24 -216 C-78 -168 35 -154 0 -66','M170 -189 Q120 -148 156 -108 T226 -65','M-245 -113 Q-204 -51 -114 -76 T-92 -9','M-89 112 Q-55 70 25 84 T140 24']){
+      const path=new Path2D(curve)
+      ctx.strokeStyle='#071729';ctx.globalAlpha=.85;ctx.lineWidth=8;ctx.stroke(path)
+    }
+    net(points,145)
+    points.forEach(([x,y],i)=>{if(i%5===0)circle(x,y,5,gold)})
+    ctx.restore();ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.globalAlpha=.9;ctx.stroke(cortex)
   }
   if(!light&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
     canvas.animate([{opacity:.15,scale:'.94'},{opacity:1,scale:1}],{duration:390})
