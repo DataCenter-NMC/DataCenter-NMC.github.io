@@ -1,3 +1,4 @@
+import {viewer} from './demo.js'
 import {draw} from './atlas.js'
 
 const $=s=>document.querySelector(s)
@@ -57,22 +58,9 @@ function routeLinks(root=document){
 function anchor(){
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
 }
-function viewer(container,images){
-  container.innerHTML=`<div class="devices"><button aria-pressed="true">Desktop</button><button aria-pressed="false">Mobile</button></div>
-    <button class="enlarge"><img alt=""><span>Enlarge screenshot ⤢</span></button>
-    <dialog aria-label="Diagnostic Odyssey screenshot"><form method="dialog"><button autofocus>Close ×</button></form><img alt=""></dialog>`
-  const buttons=container.querySelectorAll('.devices button')
-  buttons.forEach((button,i)=>button.onclick=()=>{
-    buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
-    const {webp,alt}=images[i]
-    container.querySelectorAll('img').forEach(img=>{img.src='/'+webp;img.alt=alt})
-  })
-  buttons[0].onclick()
-  container.querySelector('.enlarge').onclick=()=>container.querySelector('dialog').showModal()
-}
 export function institute({home,app,mark,logo,projects,names,prompts,activate,pubs}){
   document.title='Innovation Center | Northern Medical Center'
-  const award=home.hero.awardNote,doPath=projects[0].href
+  const award=home.hero.awardNote
   const papers=[pubs.featured,...pubs.priorWork]
   const topics=['Neuroimaging & AI','Functional MRI','Thoracic imaging']
   const methods=[
@@ -82,7 +70,7 @@ export function institute({home,app,mark,logo,projects,names,prompts,activate,pu
   ]
   const status=['Public prototype · Clinical validation not established','Open study · Not peer-reviewed','Contributor method · Workflow example']
   const titles=['Diagnostic Odyssey','Comparative immunogenomics','PET & spatial transcriptomics']
-  const steps=['National evidence','Local context','Pilot planning']
+
   document.body.innerHTML=navigation(mark)+`<main id="main">
     <section class="intro">
       <div><small>Biomedical data science</small>
@@ -102,12 +90,10 @@ export function institute({home,app,mark,logo,projects,names,prompts,activate,pu
       </div>
       <div class="index">${projects.map((p,i)=>link(p.href,titles[i])).join('')}${link('/research/','All research')}</div>
     </section>
-    <section class="block feature"><div><small>Featured innovation &nbsp; / &nbsp; Public prototype</small>
-      <h2>Diagnostic Odyssey</h2><h3>What would it take to run a Long COVID care pilot?</h3>
-      <div class="tour">${steps.map((s,i)=>`<details ${i===0?'open':''}><summary>${s}</summary><p>${app.evidenceLayers[i].scope}</p></details>`).join('')}</div>
-      <p class="limit">${app.validationOutlook.paragraphs[0]}</p>
-      ${link(doPath,'View project','action')} ${link(doPath+'#methods','Survey methods')}
-      </div><div class="viewer"></div>
+    <section class="block feature"><small>Featured innovation · Diagnostic Odyssey</small>
+      <h2>From survey evidence to pilot planning.</h2>
+      <p>What would it take to run a Long COVID care-navigation pilot?</p>
+      <div class="viewer"></div>
     </section>
     <section class="block" id="team"><small>People</small><h2>Our people.</h2>
       <div class="portraits">${home.peoplePreview.members.map((m,i)=>`<a href="/people/#${m.id}"><span class="portrait"><img src="/${m.image.webp}" alt=""></span><div><h3>${m.id==='ian-liu'?credential:m.name}</h3><strong>${m.discipline}</strong><p>${m.role}</p><p>${bios[i]}</p><b>View profile →</b></div></a>`).join('')}</div>
@@ -131,7 +117,8 @@ export function institute({home,app,mark,logo,projects,names,prompts,activate,pu
     draw($('#work canvas'),i)
     $('#work figcaption').textContent=['Population connections','Immune cell clusters','Cortical networks'][i]+' · Conceptual illustration'
   })
-  viewer($('.viewer'),[app.liveScreenshots.desktop,app.liveScreenshots.mobile])
+  viewer($('.viewer'))
+  routeLinks($('.viewer'))
   anchor()
 }
 
@@ -172,17 +159,12 @@ export async function detail(path,mark){
   if(path==='research/pet-enigma-workflow'&&byline)byline.textContent=credential
   if(path==='research/diagnostic-odyssey'){
     const pair=$('.screenshots-pair')
-    const images=Array.from(pair.querySelectorAll('img'),img=>({webp:img.closest('picture').querySelector('source').srcset.slice(1),alt:img.alt}))
-    const container=document.createElement('div')
-    container.className='viewer'
-    pair.before(container)
-    viewer(container,images)
-    for(const caption of pair.querySelectorAll('figcaption')){
-      const p=document.createElement('p')
-      p.append(...caption.childNodes)
-      container.after(p)
-    }
-    pair.remove()
+    const tour=pair.closest('section')
+    tour.id='demonstration'
+    tour.querySelector('h2').textContent='From survey evidence to pilot planning.'
+    pair.className='viewer'
+    viewer(pair,true)
+    $('.page-hero').after(tour)
     $('.prototype-methods > div h3').id='methods'
   }
   routeLinks()
