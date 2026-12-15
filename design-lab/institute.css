@@ -61,7 +61,18 @@
 .viewer dialog img{display:block;margin:auto;max-width:89vw;max-height:80dvh;object-fit:contain}
 .viewer form{text-align:right}
 .d #team{background:#f0eee5}
-.d .portraits img{filter:grayscale(1);border-radius:0}
+.d .portrait,.detail .person-photo picture{display:block;overflow:hidden;background:#eee9de;border-radius:10px;aspect-ratio:1}
+.d .portrait img,.detail .person-photo img{border-radius:0;object-fit:cover;width:100%;height:100%}
+:is(.d,.detail) img[src*="jingduan-yang"]{transform:scale(1.16);transform-origin:50% 15%}
+.d .portraits b{color:#076a6e;font-size:15px}
+.d .portraits a:hover{text-decoration:none}
+.d .portraits a:hover b{text-decoration:underline}
+.d #team .more{margin-top:32px}
+.d .portraits p+p{margin-block:12px}
+@media(max-width:800px){
+  .d .portraits a{grid-template-columns:32% 1fr;align-items:start}
+  .d .portraits p+p{font-size:15px}
+}
 .d .portraits strong{display:block;margin-top:14px;font-size:15px}
 .d .portraits p{margin-top:4px}
 .d #papers h2{margin-bottom:16px}
@@ -82,7 +93,7 @@
 .detail .page-hero h1{font-size:clamp(42px,5.5vw,88px);line-height:1.06}
 .detail .site-nav .nav-cta{border-radius:5px}
 .detail .page-hero.dark-surface .eyebrow{color:var(--aqua)}
-.detail img[src*="/people/"]{filter:grayscale(1)}
+
 .detail .viewer{margin:28px auto;max-width:920px}
 .detail .viewer .enlarge img{height:min(56vw,520px)}
 .detail .viewer button:focus-visible{outline:3px solid teal}

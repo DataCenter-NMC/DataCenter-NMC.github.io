@@ -1,6 +1,12 @@
 import {draw} from './atlas.js'
 
 const $=s=>document.querySelector(s)
+const credential='Ian Liu, MS'
+const bios=[
+  'Ian works across medical imaging and explainable AI and is the principal contributor to Diagnostic Odyssey.',
+  'Dr. Yang brings a psychiatric and integrative medicine perspective to whole-person care.',
+  'Dr. Wu studies brain connectivity and neuroinflammation through medical imaging.'
+]
 const routes=['research','research/diagnostic-odyssey','research/comparative-immunogenomics','research/pet-enigma-workflow','people','publications','news','news/topx-phase-2-diagnostic-odyssey','collaborate']
 function routeLinks(root=document){
   for(const a of root.querySelectorAll('a[href^="/"]')){
@@ -64,8 +70,9 @@ export function institute({home,app,header,logo,link,projects,names,prompts,acti
       ${link(doPath,'View project','action')} ${link(doPath+'#methods','Survey methods')}
       </div><div class="viewer"></div>
     </section>
-    <section class="block" id="team"><small>People</small><h2>Behind the research.</h2>
-      <div class="portraits">${home.peoplePreview.members.map(m=>`<a href="/people/#${m.id}"><img src="/${m.image.webp}" alt=""><div><h3>${m.name} ↗</h3><strong>${m.role}</strong><p>${m.discipline}</p></div></a>`).join('')}</div>
+    <section class="block" id="team"><small>People</small><h2>Our people.</h2>
+      <div class="portraits">${home.peoplePreview.members.map((m,i)=>`<a href="/people/#${m.id}"><span class="portrait"><img src="/${m.image.webp}" alt=""></span><div><h3>${m.id==='ian-liu'?credential:m.name}</h3><strong>${m.discipline}</strong><p>${m.role}</p><p>${bios[i]}</p><b>View profile →</b></div></a>`).join('')}</div>
+      <a class="more" href="/people/">Meet the full team →</a>
     </section>
     <section class="block" id="papers"><small>Publications</small><h2>Selected scholarship.</h2>
       <p>These papers were written by contributors outside the Innovation Center.</p>
@@ -104,6 +111,23 @@ export async function detail(path,mark){
   document.body.replaceWith(doc.body)
   document.body.classList.add('detail')
   $('.brand picture').outerHTML=mark
+  if(path==='people'){
+    $('#ian-liu h2').textContent=credential
+    $('#ian-liu img').alt='Portrait of '+credential
+    const description=doc.querySelector('meta[property="og:description"]').content.replace('Ian Liu',credential)
+    for(const name of ['description','og:description','twitter:description']){
+      const meta=document.createElement('meta')
+      meta.setAttribute(name==='og:description'?'property':'name',name)
+      meta.content=description
+      document.head.append(meta)
+    }
+    const person=document.createElement('script')
+    person.type='application/ld+json'
+    person.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Ian Liu',honorificSuffix:'MS',jobTitle:'Lead contributor'})
+    document.head.append(person)
+  }
+  const byline=$('main a[href="/people/#ian-liu"]')
+  if(path==='research/pet-enigma-workflow'&&byline)byline.textContent=credential
   if(path==='research/diagnostic-odyssey'){
     const pair=$('.screenshots-pair')
     const images=Array.from(pair.querySelectorAll('img'),img=>({webp:img.closest('picture').querySelector('source').srcset.slice(1),alt:img.alt}))
