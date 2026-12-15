@@ -534,6 +534,11 @@ function main() {
       }
     }
 
+    for (const script of data.scripts) recordAssetPath(script.attrs.src, relHtml);
+    for (const link of data.links) {
+      if (link.attrs.rel === 'stylesheet') recordAssetPath(link.attrs.href, relHtml);
+    }
+
     // Internal links & fragments (<a href>, <link href>)
     const hrefHolders = [
       ...data.anchors.map((a) => ({ kind: 'a', val: a.attrs.href })),
@@ -704,6 +709,15 @@ function main() {
     }
   }
 
+  // Follow relative static module imports from modules loaded by a page.
+  for (const asset of referencedAssets) {
+    if (!asset.endsWith('.mjs')) continue;
+    const fullPath = path.join(REPO_ROOT, asset);
+    if (!existsSync(fullPath)) continue;
+    for (const match of readFileSync(fullPath, 'utf8').matchAll(/^import\s+.+?\s+from\s+['"](\.\.?\/[^'"]+)['"]/gm)) {
+      recordAssetPath(match[1], asset);
+    }
+  }
   for (const file of allFiles) {
     if (file.relPath.startsWith('assets/') && !referencedAssets.has(file.relPath)) {
       addError(`Orphaned unreferenced asset under assets/: ${file.relPath}`);

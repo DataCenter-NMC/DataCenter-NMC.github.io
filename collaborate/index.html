@@ -33,8 +33,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>document.documentElement.classList.replace("no-js","js");</script>
-  <link rel="stylesheet" href="/styles.css?v=20261205">
-  <script src="/script.js?v=20261205" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261215">
+  <link rel="stylesheet" href="/assets/institute/institute.css?v=20261215">
+  <script src="/script.js?v=20261215" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +106,7 @@
       "about": {
         "@id": "https://datacenter-nmc.github.io/#organization"
       },
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-15",
       "inLanguage": "en-US"
     },
     {
@@ -138,7 +139,7 @@
 }
   </script>
 </head>
-<body data-route="/collaborate/">
+<body class="detail" data-route="/collaborate/">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-header>
     <div class="header-inner">
@@ -153,7 +154,7 @@
         <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <ul><li><a href="/research/">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta is-active" href="/collaborate/" aria-current="page">Collaborate</a></li></ul>
+        <ul><li><a href="/research/">Research</a></li><li><a href="/people/">People</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta is-active" href="/collaborate/" aria-current="page">Collaborate</a></li></ul>
       </nav>
     </div>
     <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
@@ -164,7 +165,7 @@
         <span class="mobile-nav-label">Innovation Center · Northern Medical Center</span>
         <button type="button" class="dialog-close" aria-label="Close navigation" autofocus>&#10005;</button>
       </div>
-      <ul class="mobile-nav-links"><li><a href="/research/">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta is-active" href="/collaborate/" aria-current="page">Collaborate</a></li></ul>
+      <ul class="mobile-nav-links"><li><a href="/research/">Research</a></li><li><a href="/people/">People</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta is-active" href="/collaborate/" aria-current="page">Collaborate</a></li></ul>
     </div>
   </dialog>
   <main id="main-content" tabindex="-1">
@@ -173,7 +174,7 @@
       <div class="shell">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Collaborate</li></ol></nav>
         <p class="eyebrow">Collaborate</p>
-        <h1>Structured pathways for external investigators and clinical partners.</h1>
+        <h1>Work with us.</h1>
         <p class="hero-lead">We welcome rigorous academic, public-health, and translational collaborations that pair clinical or population expertise with reproducible biostatistics, medical imaging, and transparent AI.</p>
       </div>
     </section>
@@ -203,7 +204,7 @@
             <p>All translational or data-sharing engagements operate under formal institutional approvals.</p>
           </div>
         </div>
-        <div class="collab-modes-grid"><article class="collab-mode-card">
+        <div class="collab-modes-grid" id="opportunities"><article class="collab-mode-card">
         <span class="card-number">01</span>
         <h3>Joint methodological development</h3>
         <p>Co-design statistical, neuroimaging, neurophysiology, or explainable AI workflows where open benchmarks, uncertainty reporting, and modality calibration are central from the start.</p>
@@ -317,5 +318,19 @@
       </div>
     </div>
   </footer>
+  <script type="application/json" id="institute-data">{
+  "evidenceLayers": [
+    {
+      "title": "21 core national measures"
+    },
+    {
+      "title": "34 West Virginia access indicators"
+    },
+    {
+      "title": "Care-navigation pilot planning"
+    }
+  ]
+}</script>
+  <script type="module" src="/assets/institute/site.mjs?v=20261215"></script>
 </body>
 </html>

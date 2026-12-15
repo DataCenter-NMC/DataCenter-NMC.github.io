@@ -1,7 +1,7 @@
 import { renderHead } from "./head.mjs";
 import { renderHeader } from "./header.mjs";
 import { renderFooter } from "./footer.mjs";
-import { escapeHtml } from "./helpers.mjs";
+import { escapeHtml, safeJsonLd } from "./helpers.mjs";
 
 export function renderDocument({
   site,
@@ -12,6 +12,7 @@ export function renderDocument({
   resolver,
   availableRoutes,
   bodyHtml,
+  instituteData,
 }) {
   const head = renderHead({ site, pageMeta, routePath, noIndex, jsonLd, resolver });
   const header = renderHeader({ site, routePath, resolver, availableRoutes });
@@ -20,12 +21,14 @@ export function renderDocument({
   return `<!DOCTYPE html>
 <html lang="en" class="no-js">
 ${head}
-<body data-route="${escapeHtml(routePath)}">
+<body class="detail" data-route="${escapeHtml(routePath)}">
   ${header}
-  <main id="main-content" tabindex="-1">
+  <main id="main-content" tabindex="-1"${routePath === "/" ? ' class="d"' : ""}>
     ${bodyHtml}
   </main>
   ${footer}
+  ${instituteData ? `<script type="application/json" id="institute-data">${safeJsonLd(instituteData)}</script>
+  <script type="module" src="/assets/institute/site.mjs?v=${site.dateModified.replaceAll("-", "")}"></script>` : ""}
 </body>
 </html>
 `

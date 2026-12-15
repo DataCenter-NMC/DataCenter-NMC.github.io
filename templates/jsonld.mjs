@@ -72,6 +72,7 @@ export function buildPeopleEntities(host, orgId) {
       "@type": "Person",
       "@id": `${host}/#ian-liu`,
       name: "Ian Liu",
+      honorificSuffix: "MS",
       url: `${host}/people/#ian-liu`,
       image: ianImg,
       jobTitle: "Lead contributor",

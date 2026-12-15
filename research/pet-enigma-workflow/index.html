@@ -33,8 +33,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>document.documentElement.classList.replace("no-js","js");</script>
-  <link rel="stylesheet" href="/styles.css?v=20261205">
-  <script src="/script.js?v=20261205" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261215">
+  <link rel="stylesheet" href="/assets/institute/institute.css?v=20261215">
+  <script src="/script.js?v=20261215" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +106,7 @@
       "about": {
         "@id": "https://datacenter-nmc.github.io/#organization"
       },
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-15",
       "inLanguage": "en-US"
     },
     {
@@ -135,6 +136,7 @@
       "@type": "Person",
       "@id": "https://datacenter-nmc.github.io/#ian-liu",
       "name": "Ian Liu",
+      "honorificSuffix": "MS",
       "url": "https://datacenter-nmc.github.io/people/#ian-liu",
       "image": "https://datacenter-nmc.github.io/assets/people/ian-liu.jpg",
       "jobTitle": "Lead contributor",
@@ -153,7 +155,7 @@
       "@id": "https://datacenter-nmc.github.io/research/pet-enigma-workflow/#techarticle",
       "headline": "Quantitative PET & Spatial Transcriptomics Workflow | Innovation Center, Northern Medical Center",
       "description": "Contributor-developed methodological workflow example linking PETSurfer, bloodstream, kinfitr MA1 kinetic modeling, ENIGMA mapping, and Allen Human Brain Atlas PTGS1 spatial correlation.",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-15",
       "author": {
         "@id": "https://datacenter-nmc.github.io/#ian-liu"
       },
@@ -163,7 +165,7 @@
 }
   </script>
 </head>
-<body data-route="/research/pet-enigma-workflow/">
+<body class="detail" data-route="/research/pet-enigma-workflow/">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-header>
     <div class="header-inner">
@@ -178,7 +180,7 @@
         <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <ul><li><a class="is-active" href="/research/" aria-current="page">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+        <ul><li><a class="is-active" href="/research/" aria-current="location">Research</a></li><li><a href="/people/">People</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
       </nav>
     </div>
     <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
@@ -189,7 +191,7 @@
         <span class="mobile-nav-label">Innovation Center · Northern Medical Center</span>
         <button type="button" class="dialog-close" aria-label="Close navigation" autofocus>&#10005;</button>
       </div>
-      <ul class="mobile-nav-links"><li><a class="is-active" href="/research/" aria-current="page">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+      <ul class="mobile-nav-links"><li><a class="is-active" href="/research/" aria-current="location">Research</a></li><li><a href="/people/">People</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
     </div>
   </dialog>
   <main id="main-content" tabindex="-1">
@@ -201,9 +203,10 @@
           <p class="eyebrow">Methodological Workflow Example · Neuroimaging</p>
           <span class="badge badge-contributor-method">Contributor Method</span>
         </div>
-        <h1>Quantitative PET &amp; Spatial Transcriptomics Workflow</h1>
+        <h1>How do PET measurements compare with gene expression across the brain?</h1>
         <p class="hero-lead">How can regional estimates from dynamic PET be compared with spatial gene expression? This contributor-developed example connects kinetic modeling, surface mapping and Allen Human Brain Atlas (AHBA) expression in a reproducible workflow.</p>
         <p class="contributor-byline">Contributor-developed workflow by <a href="/people/#ian-liu">Ian Liu</a>.</p>
+        <nav class="contents" aria-label="On this page"><a href="#workflow">See the workflow ↓</a><a href="#stages">Methods and limitations ↓</a></nav>
         <div class="status-callout">
           <p>This contributor-developed example demonstrates regional PET modeling and comparison with an external expression atlas. The pinned code uses carbon-11 frame weights. The public example does not identify the radioligand or document the imaging cohort.</p>
           <p class="mono-meta">Pinned commit: <code>9354b9667e4c4bbb371fef30f5efbec639325a49</code></p>
@@ -216,7 +219,7 @@
 
     <section class="section section-paper-soft">
       <div class="shell">
-        <figure class="diagram-frame">
+        <figure class="diagram-frame" id="workflow">
           <a class="figure-zoom-link" href="/assets/diagrams/pet-enigma-pipeline.svg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge PET and spatial transcriptomics workflow diagram (SVG)">
             <img src="/assets/diagrams/pet-enigma-pipeline.svg" alt="Six-stage methodological workflow schematic: PETSurfer regional time-activity curves and bloodstream arterial input function feed kinfitr MA1 kinetic modeling to compute regional V_T and subject Z-scores, mapped via ENIGMA and tested against Allen Human Brain Atlas PTGS1 expression via Spearman rank correlation" width="1120" height="430" loading="eager" decoding="async">
           </a>
@@ -236,7 +239,7 @@
     <section class="section">
       <div class="shell split-editorial">
         <div>
-          <p class="section-label">Methodological Stages</p>
+          <p class="section-label" id="stages">Methodological Stages</p>
           <h2>From regional time-activity curves to spatial gene correlation.</h2>
           <ol class="pipeline-steps-list"><li class="pipeline-step-row">
         <span class="mono-meta">01 · PETSurfer</span>
@@ -329,5 +332,19 @@
       </div>
     </div>
   </footer>
+  <script type="application/json" id="institute-data">{
+  "evidenceLayers": [
+    {
+      "title": "21 core national measures"
+    },
+    {
+      "title": "34 West Virginia access indicators"
+    },
+    {
+      "title": "Care-navigation pilot planning"
+    }
+  ]
+}</script>
+  <script type="module" src="/assets/institute/site.mjs?v=20261215"></script>
 </body>
 </html>

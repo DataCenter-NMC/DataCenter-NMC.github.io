@@ -3,7 +3,7 @@
     "title": "People | Innovation Center, Northern Medical Center",
     "description": "Researchers, clinical mentors, and quantitative contributors affiliated with the Innovation Center, Northern Medical Center.",
     "ogTitle": "People | Innovation Center, Northern Medical Center",
-    "ogDescription": "Meet Ian Liu, Jingduan Yang, MD, and Shawn Wu, MBBS, PhD—bridging biostatistics, neuroimaging, clinical medicine, and applied AI.",
+    "ogDescription": "Meet Ian Liu, MS, Jingduan Yang, MD, and Shawn Wu, MBBS, PhD—bridging biostatistics, neuroimaging, clinical medicine, and applied AI.",
     "ogImage": {
       "src": "assets/og/og-institutional.png",
       "width": 1200,
@@ -19,7 +19,7 @@
   "members": [
     {
       "id": "ian-liu",
-      "name": "Ian Liu",
+      "name": "Ian Liu, MS",
       "role": "Lead contributor",
       "discipline": "Biostatistics · Applied AI",
       "bioParagraphs": [

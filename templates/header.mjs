@@ -3,7 +3,7 @@ import { escapeHtml, renderPicture, resolveNavHref } from "./helpers.mjs";
 function isActiveNavItem(item, routePath) {
   if (routePath === item.href) return true;
   if (item.matchPrefix && routePath.startsWith(item.matchPrefix) && item.href === item.matchPrefix) {
-    return routePath === item.href || !["/research/diagnostic-odyssey/"].includes(routePath);
+    return true;
   }
   return false;
 }
@@ -16,7 +16,7 @@ export function renderHeader({ site, routePath, resolver, availableRoutes }) {
       const resolvedHref = resolveNavHref(item, availableRoutes);
       const cls = [item.isCta ? "nav-cta" : "", active ? "is-active" : ""].filter(Boolean).join(" ");
       const clsAttr = cls ? ` class="${escapeHtml(cls)}"` : "";
-      const currentAttr = active ? ` aria-current="page"` : "";
+      const currentAttr = active ? ` aria-current="${routePath === item.href ? "page" : "location"}"` : "";
       return `<li><a${clsAttr} href="${escapeHtml(resolvedHref)}"${currentAttr}>${escapeHtml(item.label)}</a></li>`;
     })
     .join("");

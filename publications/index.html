@@ -33,8 +33,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>document.documentElement.classList.replace("no-js","js");</script>
-  <link rel="stylesheet" href="/styles.css?v=20261205">
-  <script src="/script.js?v=20261205" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261215">
+  <link rel="stylesheet" href="/assets/institute/institute.css?v=20261215">
+  <script src="/script.js?v=20261215" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +106,7 @@
       "about": {
         "@id": "https://datacenter-nmc.github.io/#organization"
       },
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-15",
       "inLanguage": "en-US"
     },
     {
@@ -129,6 +130,7 @@
       "@type": "Person",
       "@id": "https://datacenter-nmc.github.io/#ian-liu",
       "name": "Ian Liu",
+      "honorificSuffix": "MS",
       "url": "https://datacenter-nmc.github.io/people/#ian-liu",
       "image": "https://datacenter-nmc.github.io/assets/people/ian-liu.jpg",
       "jobTitle": "Lead contributor",
@@ -281,7 +283,7 @@
 }
   </script>
 </head>
-<body data-route="/publications/">
+<body class="detail" data-route="/publications/">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-header>
     <div class="header-inner">
@@ -296,7 +298,7 @@
         <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <ul><li><a href="/research/">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a class="is-active" href="/publications/" aria-current="page">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+        <ul><li><a href="/research/">Research</a></li><li><a href="/people/">People</a></li><li><a class="is-active" href="/publications/" aria-current="page">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
       </nav>
     </div>
     <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
@@ -307,7 +309,7 @@
         <span class="mobile-nav-label">Innovation Center · Northern Medical Center</span>
         <button type="button" class="dialog-close" aria-label="Close navigation" autofocus>&#10005;</button>
       </div>
-      <ul class="mobile-nav-links"><li><a href="/research/">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a class="is-active" href="/publications/" aria-current="page">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+      <ul class="mobile-nav-links"><li><a href="/research/">Research</a></li><li><a href="/people/">People</a></li><li><a class="is-active" href="/publications/" aria-current="page">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
     </div>
   </dialog>
   <main id="main-content" tabindex="-1">
@@ -316,14 +318,15 @@
       <div class="shell">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Publications</li></ol></nav>
         <p class="eyebrow">Research Outputs &amp; Provenance</p>
-        <h1>Publications, research software and prototypes.</h1>
+        <h1>Publications and research tools.</h1>
+        <div class="filters" hidden role="group" aria-label="Filter by output type and provenance"><button type="button" value="all">All outputs</button><button type="button" value="scholarship">Contributor scholarship</button><button type="button" value="prototype">Prototype</button><button type="button" value="study">Open study</button><button type="button" value="method">Contributor method</button><button type="button" value="prior">Prior external work</button><span role="status"></span></div>
         <p class="hero-lead">Explore the Center’s public research outputs alongside contributor scholarship and prior external publications, with the origin and review status of each clearly labeled.</p>
       </div>
     </section>
 
     <section class="section section-paper-soft">
       <div class="shell">
-        <article class="publication-feature">
+        <article class="publication-feature" data-output="scholarship">
           <div class="publication-label">
             <span class="badge badge-contributor-scholarship">Contributor Scholarship</span>
             <time datetime="2026-04-02">2026</time>
@@ -348,21 +351,21 @@
           </div>
           <p>Public prototypes, non-peer-reviewed open studies and reproducible methodological workflows.</p>
         </div>
-        <div class="work-list"><article class="work-row">
+        <div class="work-list"><article class="work-row" data-output="prototype">
         <div><span class="badge badge-award">Award-winning prototype</span></div>
         <div>
           <h3><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey — Long COVID evidence and cost-of-illness planning</a></h3>
           <p>Public-data decision-support prototype, awarded a $200,000 Phase 2 First Place prize in the 2026 TOPx HHS Tech Sprint (Cost of Illness).</p>
         </div>
         <a class="text-link" href="https://diagnostic-odyssey-psi.vercel.app/" rel="noopener noreferrer">Prototype &#8599;</a>
-      </article><article class="work-row">
+      </article><article class="work-row" data-output="study">
         <div><span class="badge badge-open-study">Open Study · Not Peer-Reviewed</span></div>
         <div>
           <h3><a href="/research/comparative-immunogenomics/">Comparative Immunogenomics across Acute COVID-19 and Multiple Sclerosis</a></h3>
           <p>Reproducible computational report and donor-level pipeline (E-MTAB-10026, GSE144744, GSE137143; 336 unique audited donors) pinned at commit 88b9af7df27cd49f78bad5d250e6b701d02aacf0.</p>
         </div>
         <a class="text-link" href="https://github.com/DataCenter-NMC/comparative-immunogenomics" rel="noopener noreferrer">Repository &#8599;</a>
-      </article><article class="work-row">
+      </article><article class="work-row" data-output="method">
         <div><span class="badge badge-contributor-method">Contributor Method</span></div>
         <div>
           <h3><a href="/research/pet-enigma-workflow/">Quantitative PET &amp; Spatial Transcriptomics Workflow Example (example-ENIGMA-Vt-Use)</a></h3>
@@ -382,7 +385,7 @@
           </div>
           <p>These peer-reviewed articles reflect contributors&#39; independent research and prior institutional affiliations. They were not produced by the Innovation Center, Northern Medical Center.</p>
         </div>
-        <div class="work-list"><article class="work-row">
+        <div class="work-list"><article class="work-row" data-output="prior">
         <div>
           <span class="badge badge-prior-work">Prior External Work</span>
           <span class="work-person">Shawn Wu</span>
@@ -392,7 +395,7 @@
           <p>Long Jiang Zhang, Shengyong Wu, Jiaqian Ren, and Guang Ming Lu · Metabolic Brain Disease · 2014 · DOI 10.1007/s11011-014-9504-9</p>
         </div>
         <a class="text-link" href="https://doi.org/10.1007/s11011-014-9504-9" rel="noopener noreferrer">DOI &#8599;</a>
-      </article><article class="work-row">
+      </article><article class="work-row" data-output="prior">
         <div>
           <span class="badge badge-prior-work">Prior External Work</span>
           <span class="work-person">Shawn Wu</span>
@@ -446,5 +449,19 @@
       </div>
     </div>
   </footer>
+  <script type="application/json" id="institute-data">{
+  "evidenceLayers": [
+    {
+      "title": "21 core national measures"
+    },
+    {
+      "title": "34 West Virginia access indicators"
+    },
+    {
+      "title": "Care-navigation pilot planning"
+    }
+  ]
+}</script>
+  <script type="module" src="/assets/institute/site.mjs?v=20261215"></script>
 </body>
 </html>
