@@ -62,11 +62,18 @@ export function signature(figure,names){
     }
   }
   controls.forEach((btn,i)=>{
-    btn.onfocus=btn.onclick=()=>reveal(i)
-    btn.onpointerenter=e=>{if(e.pointerType==='mouse')reveal(i)}
+    btn.onfocus=()=>reveal(i)
+    btn.onclick=e=>{
+      reveal(i)
+      if(e.detail===0)output.querySelector('a').focus()
+    }
+    btn.onpointerenter=e=>{
+      if(e.pointerType==='mouse'&&!figure.contains(document.activeElement))reveal(i)
+    }
   })
   figure.onkeydown=e=>{
     if(e.key==='Escape'){
+      if(output.contains(document.activeElement))controls[Number(figure.dataset.lens)].focus()
       output.hidden=true
       delete figure.dataset.lens
       controls.forEach(btn=>btn.setAttribute('aria-pressed','false'))

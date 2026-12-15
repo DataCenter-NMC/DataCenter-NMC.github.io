@@ -130,10 +130,19 @@ export function institute({home,mark,logo,projects,names,activate,pubs}){
   if(matchMedia('(max-width:800px)').matches)$('aside details').open=false
   draw($('.intro canvas'),'signature')
   signature($('.signature'),names)
+  const illustrations=new Map()
   activate('.choices',i=>{
     $('#question').innerHTML=panel(i,projects[i].href,link)
     routeLinks($('#question'))
-    draw($('#work canvas'),i)
+    if(!illustrations.has(i)){
+      const canvas=document.createElement('canvas')
+      canvas.setAttribute('aria-hidden','true')
+      illustrations.set(i,canvas)
+      $('#work canvas').replaceWith(canvas)
+      draw(canvas,i)
+    }else if($('#work canvas')!==illustrations.get(i)){
+      $('#work canvas').replaceWith(illustrations.get(i))
+    }
     $('#work figcaption').textContent='Conceptual illustration · '+lenses[i].caption
   })
   viewer($('.viewer'))

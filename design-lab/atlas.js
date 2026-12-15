@@ -131,10 +131,10 @@ export function draw(canvas, kind){
     const cortex=new Path2D('M-282 52 C-342 -12 -277 -147 -207 -162 Q-185 -214 -115 -207 Q-65 -249 2 -220 Q84 -243 129 -198 Q202 -193 230 -132 Q292 -102 283 -45 Q343 67 260 102 Q229 154 163 119 Q102 165 48 149 Q-34 223 -97 158 Q-145 127 -125 73 Q-165 42 -187 75 Q-246 118 -282 52Z')
     ctx.save();ctx.clip(cortex)
     const points=[]
-    for(let i=0;i<43000;i++){
+    for(let i=0;i<14500;i++){
       const x=random()*640-320,y=random()*450-245
       const fold=sin(x*.058+sin(y*.04)*1.8+sin(x*.035+y*.02)*2)+cos(.055*y+sin(x*.04)*2)
-      circle(x,y,1.55,fold>.5?ink:teal,.36+fold*.17)
+      circle(x,y,2.65,fold>.5?ink:teal,.37+fold*.17)
       if(random()<.003)points.push([x,y])
     }
     ctx.lineCap='round'
