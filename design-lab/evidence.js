@@ -22,6 +22,7 @@ export const lenses=[
     source:'E-MTAB-10026 · GSE144744 · GSE137143',
     population:'Three blood cohorts covering acute COVID-19 and relapsing-remitting multiple sclerosis, with 336 donors audited and 215 in primary analyses.',
     measure:'The analysis aggregates single-cell measurements by donor and compares findings with sorted-cell bulk data. Inferred pathway activity cannot establish causality or disease specificity.',
+    target:'#design',
     caption:'Three cohorts. Cluster size does not encode donor counts.'
   },
   {
@@ -34,6 +35,7 @@ export const lenses=[
     source:'Dynamic PET · Allen Human Brain Atlas',
     population:'The public workflow does not document the imaging cohort or identify the radioligand.',
     measure:'The workflow estimates regional distribution volume using MA1, then compares matched cortical parcels with post-mortem expression profiles. The two measurements describe different quantities.',
+    target:'#workflow',
     caption:'Regional connections. No measured associations are shown.'
   }
 ]
@@ -45,7 +47,7 @@ export function panel(i,url,link){
     ${link(url,'Explore project','action')}
     <details><summary>Examine the evidence</summary>
       <p><b>Sources</b> · ${item.source}</p><p>${item.population}</p><p>${item.measure}</p>
-      ${link(url+(item.target||''),'Read the methods')}
+      ${link(url+item.target,'Read the methods')}
     </details>`
 }
 export function signature(figure,names){
