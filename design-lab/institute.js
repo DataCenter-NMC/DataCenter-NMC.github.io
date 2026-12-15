@@ -5,9 +5,9 @@ import {draw} from './atlas.js'
 const $=s=>document.querySelector(s)
 const credential='Ian Liu, MS'
 const bios=[
-  'Ian works across medical imaging and explainable AI and is the principal contributor to Diagnostic Odyssey.',
+  'Ian works across medical imaging and explainable AI and is recognized by the Center as principal contributor to Diagnostic Odyssey.',
   'Dr. Yang brings a psychiatric and integrative medicine perspective to whole-person care.',
-  'Dr. Wu studies brain connectivity and neuroinflammation through medical imaging.'
+  'Dr. Wu’s imaging research spans brain connectivity, neuroinflammation and oncology.'
 ]
 const routes=['research','research/diagnostic-odyssey','research/comparative-immunogenomics','research/pet-enigma-workflow','people','publications','news','news/topx-phase-2-diagnostic-odyssey','collaborate']
 const link=(url,label,cls='')=>`<a class="${cls}" href="${url}">${label} <span aria-hidden="true">${url.startsWith('#')?'↓':url.startsWith('https:')?'↗':'→'}</span></a>`
@@ -94,17 +94,34 @@ export function institute({home,app,mark,logo,projects,names,prompts,activate,pu
       <p>What would it take to run a Long COVID care-navigation pilot?</p>
       <div class="viewer"></div>
     </section>
+    <section class="block standards" id="standards">
+      <h2>How we communicate evidence.</h2>
+      <p>Every project identifies its sources, what the methods support and where uncertainty remains.</p>
+      <div class="principles">
+        <div><h3>Observed evidence</h3><p>Measurements and estimates derived from documented sources.</p>${link('/research/diagnostic-odyssey/#prototype-facts','View data sources')}</div>
+        <div><h3>Computational analysis</h3><p>Comparisons and models depend on the study design and analytical assumptions.</p>${link('/research/comparative-immunogenomics/','Explore methods')}</div>
+        <div><h3>Planning scenarios</h3><p>Illustrative projections change with assumptions about reach, capacity and cost.</p>${link('/research/diagnostic-odyssey/#demonstration','Review assumptions')}</div>
+      </div>
+      <details><summary>What do the project labels mean?</summary>
+        <dl><dt>Public prototype</dt><dd>A working demonstration. Public access does not establish clinical validity.</dd>
+        <dt>Open study · Not peer-reviewed</dt><dd>The published analysis has not undergone formal peer review.</dd>
+        <dt>Contributor method</dt><dd>A workflow contributed to illustrate an analytical approach.</dd>
+        <dt>Contributor scholarship</dt><dd>A contributor’s publication completed independently of the Center.</dd>
+        <dt>Prior external work</dt><dd>Research conducted at an earlier affiliation.</dd></dl>
+      </details>
+    </section>
     <section class="block" id="team"><small>People</small><h2>Our people.</h2>
       <div class="portraits">${home.peoplePreview.members.map((m,i)=>`<a href="/people/#${m.id}"><span class="portrait"><img src="/${m.image.webp}" alt=""></span><div><h3>${m.id==='ian-liu'?credential:m.name}</h3><strong>${m.discipline}</strong><p>${m.role}</p><p>${bios[i]}</p><b>View profile →</b></div></a>`).join('')}</div>
       <a class="more" href="/people/">Meet the full team →</a>
     </section>
     <section class="block" id="papers"><small>Publications</small><h2>Selected scholarship.</h2>
-      <p>These papers were written by contributors outside the Innovation Center.</p>
-      ${papers.map((p,i)=>`<article><div><small>${topics[i]}</small>${p.badge.label}</div><div><h3>${p.title}</h3><p>${p.authors} · <em>${p.venue}</em> · ${p.year}</p></div>${link(p.doiUrl,'DOI')}</article>`).join('')}
+      <p>Selected publications by our contributors, including research conducted at prior institutions and independently of the Innovation Center.</p>
+      ${papers.map((p,i)=>`<article><div><b>${p.year}</b> · ${topics[i]}<div>${p.badge.label}</div></div><div><h3><a href="${p.doiUrl}">${p.title}</a></h3><p>${p.authors} · <em>${p.venue}</em></p></div>${link(p.doiUrl,'View publication')}</article>`).join('')}
       ${link('/publications/','All publications','more')}
     </section>
   </main><footer><h2>${link('/collaborate/#inquiries','Work with us.')}</h2>
-  <p>Explore opportunities for interdisciplinary biomedical research and collaboration.</p>
+  <p>Develop a method with our team, study public data together or propose a clinical pilot.</p>
+  <p>${link('/collaborate/#opportunities','Partnership options')} &nbsp; ${link('/collaborate/#inquiries','Research inquiries')}</p>
   ${logo}<p>Part of <a href="https://www.northernmedical.org/">Northern Medical Center</a>. Research in collaboration with <a href="https://nmresearchfoundation.org/">Northern Medical Research Foundation</a>.</p>
   <a href="#main">Back to top ↑</a></footer>`
   routeLinks()
@@ -168,6 +185,7 @@ export async function detail(path,mark){
     $('.page-hero').after(tour)
     $('.prototype-methods > div h3').id='methods'
   }
+  if(path==='collaborate')$('.collab-modes-grid').id='opportunities'
   routeLinks()
   bindMenu()
   const behavior=document.createElement('script')

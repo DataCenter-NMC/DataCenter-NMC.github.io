@@ -227,3 +227,30 @@
   .d .night{padding-block:38px}
   .d .night h2{font-size:33px;margin:12px 0 20px}
 }
+
+.d .standards{padding-block:54px;background:#e6eeec}
+.standards h2{font-size:clamp(35px,3.6vw,58px);margin:0}
+.standards>p{max-width:78ch}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-bottom:32px}
+.principles>div{display:flex;flex-direction:column;align-items:start}
+.principles p{font-size:16px;margin:12px 0}
+.principles a,.standards summary{font:600 15px var(--sans);color:#075e62;margin-top:auto}
+.standards summary{display:flex;justify-content:space-between;padding:16px 0}
+.standards dt{font-weight:600}
+.standards dd{margin:0 0 14px}
+.d .portraits h3,.principles h3{font:600 clamp(21px,1.8vw,30px)/1.2 var(--sans);letter-spacing:-.03em}
+.d .portraits p{font-size:16px}
+.d article b{font-size:20px}
+.d article>a{color:#076a6e;font-size:15px}
+.d aside>div{max-width:90ch}
+.d aside h2{text-wrap:pretty}
+.d footer p{margin:22px 0 30px}
+@media(max-width:800px){
+  .principles{grid-template-columns:1fr}
+  .standards summary{gap:4px}
+  .d .intro .signature{width:min(72vw,345px)}
+  .d .intro p{line-height:1.42}
+  .signature button:nth-of-type(2){top:min(48vw,235px)}
+  .signature button:nth-of-type(3){top:min(34vw,163px)}
+  .signature button:nth-of-type(1){top:min(12vw,60px)}
+}
