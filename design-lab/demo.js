@@ -10,7 +10,12 @@ export function viewer(container,detailPage=false){
       <div class="devices" role="group" aria-label="Screenshot format"><button>Desktop</button><button>Mobile</button></div>
       <button class="enlarge"><img alt=""><span>Enlarge screenshot ⤢</span></button>
     </div>
-    <dialog aria-label="Diagnostic Odyssey screenshot"><form method="dialog"><button autofocus>Close ×</button></form><img alt=""></dialog>
+    <dialog aria-label="Diagnostic Odyssey screenshot"><form method="dialog">
+      <button type="button" class="zoom" aria-controls="inspection">Actual size</button>
+      <a target="_blank" rel="noopener">Open original ↗</a>
+      <button autofocus>Close ×</button>
+    </form>
+    <div id="inspection" tabindex="0" role="region" aria-label="Screenshot. Swipe or use arrow keys to pan at actual size."><img alt=""></div></dialog>
     <div class="demo-end"><p>Public prototype · Clinical effectiveness and cost-effectiveness have not been established.</p>
     <a class="launch">Launch application ↗</a>
     ${detailPage?'<a href="#methods">Survey methods ↓</a>':'<a href="/research/diagnostic-odyssey/#methods">View research and methods →</a>'}</div>`
@@ -44,5 +49,22 @@ export function viewer(container,detailPage=false){
   }
   followHash()
   window.addEventListener('hashchange',followHash)
-  container.querySelector('.enlarge').onclick=()=>container.querySelector('dialog').showModal()
+  const dialog=container.querySelector('dialog')
+  const viewport=dialog.querySelector('#inspection')
+  const zoom=dialog.querySelector('.zoom')
+  function actualSize(enabled){
+    viewport.classList.toggle('native',enabled)
+    zoom.textContent=enabled?'Fit image':'Actual size'
+    viewport.scrollTo(0,0)
+  }
+  zoom.onclick=()=>{
+    actualSize(!viewport.classList.contains('native'))
+    viewport.focus({preventScroll:true})
+  }
+  container.querySelector('.enlarge').onclick=()=>{
+    dialog.querySelector('a').href=dialog.querySelector('img').src
+    actualSize(!mobile&&matchMedia('(max-width:600px)').matches)
+    dialog.showModal()
+    viewport.scrollTo(0,0)
+  }
 }
