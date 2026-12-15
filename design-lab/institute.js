@@ -1,0 +1,127 @@
+import {draw} from './atlas.js'
+
+const $=s=>document.querySelector(s)
+const routes=['research','research/diagnostic-odyssey','research/comparative-immunogenomics','research/pet-enigma-workflow','people','publications','news','news/topx-phase-2-diagnostic-odyssey','collaborate']
+function routeLinks(root=document){
+  for(const a of root.querySelectorAll('a[href^="/"]')){
+    const path=a.pathname.slice(1,-1)
+    if(a.origin===location.origin && (!path||routes.includes(path)))
+      a.href='?view=d'+(path?'&page='+path:'')+a.hash
+  }
+}
+function anchor(){
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
+}
+function viewer(container,images){
+  container.innerHTML=`<div class="devices"><button aria-pressed="true">Desktop</button><button aria-pressed="false">Mobile</button></div>
+    <button class="enlarge"><img alt=""><span>Enlarge screenshot ⤢</span></button>
+    <dialog aria-label="Diagnostic Odyssey screenshot"><form method="dialog"><button autofocus>Close ×</button></form><img alt=""></dialog>`
+  const buttons=container.querySelectorAll('.devices button')
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+    const {webp,alt}=images[i]
+    container.querySelectorAll('img').forEach(img=>{img.src='/'+webp;img.alt=alt})
+  })
+  buttons[0].onclick()
+  container.querySelector('.enlarge').onclick=()=>container.querySelector('dialog').showModal()
+}
+export function institute({home,app,header,logo,link,projects,names,prompts,activate,pubs}){
+  document.title='Innovation Center | Northern Medical Center'
+  const award=home.hero.awardNote,doPath=projects[0].href
+  const papers=[pubs.featured,...pubs.priorWork]
+  const topics=['Neuroimaging & AI','Functional MRI','Thoracic imaging']
+  const methods=[
+    'National survey estimates describe Long COVID burden. West Virginia indicators provide local context. A separate model tests assumptions about staffing and costs.',
+    'The study compares immune pathways across three cohorts, accounting for differences between single-cell and sorted-bulk measurements.',
+    'A contributor workflow maps quantitative PET measurements to brain regions for comparison with PTGS1 expression in the Allen Human Brain Atlas.'
+  ]
+  const status=['Public prototype · Clinical validation not established','Open study · Not peer-reviewed','Contributor method · Workflow example']
+  const titles=['Diagnostic Odyssey','Comparative immunogenomics','PET & spatial transcriptomics']
+  const steps=['National evidence','Local context','Pilot planning']
+  document.body.innerHTML=header+`<main id="main">
+    <section class="intro">
+      <div><small>Biomedical data science</small>
+        <h1>Understanding<br>disease across<br><em>scales.</em></h1>
+        <p>We bring clinicians and data scientists together to study disease across cells, brains and populations.</p>
+        ${link('#work','Explore our research','action')} ${link('#team','Meet the team')}
+      </div>
+      <figure><canvas aria-hidden="true"></canvas><figcaption>Cells, networks and populations · Conceptual illustration</figcaption></figure>
+    </section>
+    <aside><strong>✦ &nbsp; TOPx HHS 2026</strong><div>${award.text}<p>${award.teamNote}</p></div>${link(award.href,'Read announcement')}</aside>
+    <section class="block night" id="work"><small>Our research</small>
+      <h2>Three perspectives on human disease.</h2>
+      <div class="observatory">
+        <div><div class="choices" role="group" aria-label="Research discipline">${names.map((n,i)=>`<button aria-controls="question"><span>0${i+1}</span>${n}</button>`).join('')}</div>
+        <div id="question" aria-live="polite"></div></div>
+        <figure><canvas aria-hidden="true"></canvas><figcaption></figcaption></figure>
+      </div>
+      <div class="index">${projects.map((p,i)=>link(p.href,titles[i])).join('')}${link('/research/','All research')}</div>
+    </section>
+    <section class="block feature"><div><small>Featured innovation &nbsp; / &nbsp; Public prototype</small>
+      <h2>Diagnostic Odyssey</h2><h3>What would it take to run a Long COVID care pilot?</h3>
+      <div class="tour">${steps.map((s,i)=>`<details ${i===0?'open':''}><summary>${s}</summary><p>${app.evidenceLayers[i].scope}</p></details>`).join('')}</div>
+      <p class="limit">${app.validationOutlook.paragraphs[0]}</p>
+      ${link(doPath,'View project','action')} ${link(doPath+'#methods','Survey methods')}
+      </div><div class="viewer"></div>
+    </section>
+    <section class="block" id="team"><small>People</small><h2>Behind the research.</h2>
+      <div class="portraits">${home.peoplePreview.members.map(m=>`<a href="/people/#${m.id}"><img src="/${m.image.webp}" alt=""><div><h3>${m.name} ↗</h3><strong>${m.role}</strong><p>${m.discipline}</p></div></a>`).join('')}</div>
+    </section>
+    <section class="block" id="papers"><small>Publications</small><h2>Selected scholarship.</h2>
+      <p>These papers were written by contributors outside the Innovation Center.</p>
+      ${papers.map((p,i)=>`<article><div><small>${topics[i]}</small>${p.badge.label}</div><div><h3>${p.title}</h3><p>${p.authors} · <em>${p.venue}</em> · ${p.year}</p></div>${link(p.doiUrl,'DOI')}</article>`).join('')}
+      ${link('/publications/','All publications','more')}
+    </section>
+  </main><footer><h2>${link('/collaborate/#inquiries','Work with us.')}</h2>
+  <p>Explore opportunities for interdisciplinary biomedical research and collaboration.</p>
+  ${logo}<p>Part of <a href="https://www.northernmedical.org/">Northern Medical Center</a>. Research in collaboration with <a href="https://nmresearchfoundation.org/">Northern Medical Research Foundation</a>.</p>
+  <a href="#main">Back to top ↑</a></footer>`
+  routeLinks()
+  draw($('.intro canvas'),'signature')
+  activate('.choices',i=>{
+    $('#question').innerHTML=`<h3>${titles[i]}</h3><p class="prompt">${prompts[i]}</p><p>${methods[i]}</p><small>${status[i]}</small>${link(projects[i].href,'Explore project','action')}`
+    routeLinks($('#question'))
+    draw($('#work canvas'),i)
+    $('#work figcaption').textContent=['Population connections','Immune cell clusters','Cortical networks'][i]+' · Conceptual illustration'
+  })
+  viewer($('.viewer'),[app.liveScreenshots.desktop,app.liveScreenshots.mobile])
+  anchor()
+}
+
+// Keep full evidence and disclosures on every linked route. Apply a local theme
+// to the built document and retain its own navigation and disclosure behavior.
+export async function detail(path,mark){
+  if(!routes.includes(path)){location.replace('?view=d');return}
+  const response=await fetch('/'+path+'/')
+  if(!response.ok){location.replace('/'+path+'/');return}
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html')
+  document.title=doc.title
+  const css=$('link[rel=stylesheet]')
+  const ready=new Promise(resolve=>{css.onload=resolve;css.onerror=resolve})
+  css.href='/styles.css'
+  await ready
+  document.documentElement.className='js'
+  document.body.replaceWith(doc.body)
+  document.body.classList.add('detail')
+  $('.brand picture').outerHTML=mark
+  if(path==='research/diagnostic-odyssey'){
+    const pair=$('.screenshots-pair')
+    const images=Array.from(pair.querySelectorAll('img'),img=>({webp:img.closest('picture').querySelector('source').srcset.slice(1),alt:img.alt}))
+    const container=document.createElement('div')
+    container.className='viewer'
+    pair.before(container)
+    viewer(container,images)
+    for(const caption of pair.querySelectorAll('figcaption')){
+      const p=document.createElement('p')
+      p.append(...caption.childNodes)
+      container.after(p)
+    }
+    pair.remove()
+    $('.prototype-methods > div h3').id='methods'
+  }
+  routeLinks()
+  const behavior=document.createElement('script')
+  behavior.src='/script.js'
+  behavior.onload=anchor
+  document.head.append(behavior)
+}

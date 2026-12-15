@@ -1,5 +1,6 @@
 export function gallery(){
   const designs=[
+    ['d','The Computational Institute','New · Institutional + interactive','Explore the Center from cells to populations.'],
     ['a','The Institution','People and mission','An editorial introduction to the Center.'],
     ['b','Research Observatory','Interactive research','Switch between three scales of inquiry.'],
     ['c','The Flagship','Product demonstration','Explore Diagnostic Odyssey on two devices.'],

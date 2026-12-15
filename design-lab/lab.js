@@ -1,17 +1,22 @@
 import {illustrate} from './art.js'
 import {gallery} from './gallery.js'
 
+const mark = `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M17 3H31V17H45V31H31V45H17V31H3V17H17Z"/><ellipse cx="24" cy="24" rx="6" ry="12" transform="rotate(45 24 24)"/><ellipse cx="24" cy="24" rx="6" ry="12" transform="rotate(-45 24 24)"/></svg>`
 const view = new URLSearchParams(location.search).get('view')
 const $ = selector => document.querySelector(selector)
 const link = (url,label,cls='') => `<a class="${cls}" href="${url}">${label} <span aria-hidden="true">↗</span></a>`
 const data = async name => (await fetch('/content/'+name+'.json')).json()
-if (!['a','b','c'].includes(view)) gallery()
+if(view==='d' && new URLSearchParams(location.search).has('page')){
+  const {detail}=await import('./institute.js')
+  await detail(new URLSearchParams(location.search).get('page'),mark)
+}
+else if (!['a','b','c','d'].includes(view)) gallery()
 else {
   const [home,doApp] = await Promise.all([data('home'),data('diagnostic-odyssey')])
-  render(home,doApp)
+  await render(home,doApp)
 }
 
-function render(home,app){
+async function render(home,app){
   const a=view==='a', b=view==='b', c=view==='c'
   document.body.className=view
   document.title='Innovation Center | '+({a:'The Institution',b:'Research Observatory',c:'Diagnostic Odyssey'})[view]
@@ -23,10 +28,16 @@ function render(home,app){
   const names=['Population health','Immunogenomics','Neuroimaging']
   const short=['Diagnostic Odyssey','Comparative immunogenomics','PET & spatial transcriptomics']
   const prompts=['How can planners estimate the resources needed for a Long COVID pilot?','Which immune signals recur across COVID-19 and multiple sclerosis cohorts?','How can researchers compare PET measurements with gene expression across brain regions?']
-  const logo=`<a class="logo" href="?view=${view}"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M17 3H31V17H45V31H31V45H17V31H3V17H17Z"/><ellipse cx="24" cy="24" rx="6" ry="12" transform="rotate(45 24 24)"/><ellipse cx="24" cy="24" rx="6" ry="12" transform="rotate(-45 24 24)"/></svg><span>Innovation Center<small>Northern Medical Center</small></span></a>`
+  const logo=`<a class="logo" href="?view=${view}">${mark}<span>Innovation Center<small>Northern Medical Center</small></span></a>`
   const header=`<a class="skip" href="#main">Skip to content</a><header>${logo}
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
     <nav id="nav"><a href="#work">${b?'Research index':c?'Projects':'Research'}</a><a href="#team">People</a><a href="#papers">Publications</a><a href="/news/">News</a>${link('/collaborate/','Collaborate','action')}</nav></header>`
+  if(view==='d'){
+    const {institute}=await import('./institute.js')
+    institute({home,app,header,logo,link,projects,names,prompts,activate,pubs:await data('publications')})
+    bindNavigation()
+    return
+  }
   const recognition=`<aside><strong>✳ &nbsp; TOPx HHS 2026</strong><div>${award.text}</div>${link(award.href,'Read announcement')}</aside>`
   const screens=app.liveScreenshots
   const picture=device=>`<img src="/${screens[device].webp}" alt="${screens[device].alt}">`
@@ -53,25 +64,7 @@ function render(home,app){
   const papers=`<section class="block" id="papers"><small>Contributor scholarship &nbsp; / &nbsp; ${paper.year}</small><h2>${link(paper.doiUrl,paper.title)}</h2><p>${paper.authors} · ${paper.venue}</p>${link('/publications/','Browse publications')}</section>`
   const footer=`<footer><h2>${link('/collaborate/#inquiries','Work with us')}</h2>${logo}<p>Part of <a href="https://www.northernmedical.org/">Northern Medical Center</a>. Research in collaboration with <a href="https://nmresearchfoundation.org/">Northern Medical Research Foundation</a>.</p><a href="#main">Back to top ↑</a></footer>`
   document.body.innerHTML=header+`<main id="main">${hero}${a?people+work+papers:b?work+papers+people:work+people+papers}</main>`+footer
-  const menu=$('#menu')
-  function toggle(open){
-    menu.setAttribute('aria-expanded',open)
-    menu.textContent=open?'Close ×':'Menu ☰'
-    $('#nav').classList.toggle('open',open)
-  }
-  menu.onclick=()=>toggle(!$('#nav').classList.contains('open'))
-  $('#nav').onclick=()=>toggle(false)
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape' && $('#nav').classList.contains('open')){toggle(false);menu.focus()}
-  })
-  function activate(group,fn,initial=0){
-    const buttons=[...document.querySelectorAll(group+' button')]
-    buttons.forEach((btn,i)=>btn.onclick=()=>{
-      buttons.forEach(x=>x.setAttribute('aria-pressed',btn===x))
-      fn(i,btn)
-    })
-    buttons[initial].onclick()
-  }
+  bindNavigation()
   if(a) illustrate($('canvas'),'tree')
   if(b) document.querySelectorAll('[data-study]').forEach(el=>illustrate(el,Number(el.dataset.study)))
   if(b) activate('.lenses',(_,btn)=>{
@@ -91,4 +84,27 @@ function render(home,app){
     ][i])
   }
   if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+}
+
+function bindNavigation(){
+  const menu=$('#menu')
+  function toggle(open){
+    menu.setAttribute('aria-expanded',open)
+    menu.textContent=open?'Close ×':'Menu ☰'
+    $('#nav').classList.toggle('open',open)
+  }
+  menu.onclick=()=>toggle(!$('#nav').classList.contains('open'))
+  $('#nav').onclick=()=>toggle(false)
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && $('#nav').classList.contains('open')){toggle(false);menu.focus()}
+  })
+}
+
+function activate(group,fn,initial=0){
+  const buttons=[...document.querySelectorAll(group+' button')]
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+    buttons.forEach(x=>x.setAttribute('aria-pressed',btn===x))
+    fn(i,btn)
+  })
+  buttons[initial].onclick()
 }
