@@ -60,7 +60,7 @@ function routeLinks(root=document){
 function anchor(){
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
 }
-export function institute({home,mark,logo,projects,names,activate,pubs}){
+export function institute({home,app,mark,logo,projects,names,activate,pubs}){
   document.title='Innovation Center | Northern Medical Center'
   const award=home.hero.awardNote
   const papers=[pubs.featured,...pubs.priorWork]
@@ -139,7 +139,7 @@ export function institute({home,mark,logo,projects,names,activate,pubs}){
       canvas.setAttribute('aria-hidden','true')
       illustrations.set(i,canvas)
       $('#work canvas').replaceWith(canvas)
-      draw(canvas,i)
+      draw(canvas,i,app)
     }else if($('#work canvas')!==illustrations.get(i)){
       $('#work canvas').replaceWith(illustrations.get(i))
     }
@@ -195,7 +195,8 @@ export async function detail(path,mark){
     $('.page-hero').after(tour)
     $('.prototype-methods > div h3').id='methods'
   }
-  arrange(path)
+  const app=path==='research'?await fetch('/content/diagnostic-odyssey.json').then(r=>r.json()):null
+  arrange(path,app)
   routeLinks()
   bindMenu()
   const behavior=document.createElement('script')

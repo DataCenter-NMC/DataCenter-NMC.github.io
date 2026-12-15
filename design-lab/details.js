@@ -36,7 +36,7 @@ function contents(hero,items){
   hero.insertAdjacentHTML('beforeend',`<nav class="contents" aria-label="On this page">${links.join('')}</nav>`)
 }
 
-export function arrange(path){
+export function arrange(path,app){
   const hero=$('.page-hero .shell')
   const title=$('h1'),lead=$('.hero-lead')
   const intro=(heading,summary)=>{
@@ -50,7 +50,7 @@ export function arrange(path){
       all('.portfolio-row').forEach((row,i)=>{
         const figure=document.createElement('figure')
         figure.innerHTML='<canvas aria-hidden="true"></canvas><figcaption>Conceptual illustration</figcaption>'
-        draw(figure.firstChild,i)
+        draw(figure.firstChild,i,app)
         row.prepend(figure)
         row.querySelector('h3').insertAdjacentHTML('afterend',`<p class="ask">${lenses[i].question}</p>`)
       })

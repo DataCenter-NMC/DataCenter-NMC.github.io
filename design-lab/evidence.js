@@ -10,7 +10,7 @@ export const lenses=[
     population:'U.S. civilian noninstitutionalized adults aged 18–64 with a Long COVID history and current COVID-19 or Long COVID symptoms at the Round 3/1 interview.',
     measure:'Survey-weighted estimates with design-based 95% confidence intervals. All-cause spending includes care unrelated to Long COVID. State indicators remain separate from national estimates and the planner.',
     target:'#methods',
-    caption:'Separate sources and assumptions. Symbols do not represent people.'
+    caption:'Each dot represents one survey measure or state indicator.'
   },
   {
     title:'Comparative immunogenomics',

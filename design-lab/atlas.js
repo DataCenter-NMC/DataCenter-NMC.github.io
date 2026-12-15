@@ -1,5 +1,5 @@
 // Original seeded illustrations. No subject, cohort, or study data are plotted.
-export function draw(canvas, kind){
+export function draw(canvas, kind, app){
   const ctx=canvas.getContext('2d')
   canvas.width=canvas.height=1440
   ctx.scale(2,2)
@@ -86,6 +86,8 @@ export function draw(canvas, kind){
     circle(-19,12,13,ink)
     circle(-22,9,5,gold)
   }else if(kind===0){
+    const counts=app.evidenceLayers.slice(0,2).map(({title})=>Number.parseInt(title,10))
+    const [national,state]=counts
     // Parallel evidence streams. The state context never enters the calculation.
     function label(text,y,col=ink){
       ctx.globalAlpha=1;ctx.font='500 26px Arial';ctx.textAlign='center';ctx.fillStyle=col
@@ -93,15 +95,12 @@ export function draw(canvas, kind){
     }
     for(let row=0;row<3;row++){
       const y=row*218-272
-      if(row===0){
-        for(let i=0;i<19;i++){
-          const x=i*29-260
-          circle(x,y-20,7,ink);line(x,y-6,x,y+24,teal,.95,14)
-        }
-      }else if(row===1){
-        for(let j=0;j<34;j++){
-          const x=j%17*32-256,v=y-22+Math.floor(j/17)*37
-          circle(x,v,9,gold,.95,2);circle(x,v,3,gold)
+      if(row<2){
+        const columns=Math.ceil(counts[row]/(row+1))
+        for(let i=0;i<counts[row];i++){
+          const x=(i%columns-(columns-1)/2)*540/columns
+          const v=y+(Math.floor(i/columns)-row/2)*37
+          circle(x,v,9,row?gold:teal)
         }
       }else{
         for(let i=0;i<3;i++){
@@ -109,7 +108,7 @@ export function draw(canvas, kind){
           line(x,y,x+150,y,ink,.7,4);circle(x+[40,110,78][i],y,12,teal)
         }
       }
-      label(['U.S. survey  ·  21 measures','West Virginia  ·  34 indicators','Pilot  ·  Editable assumptions'][row],y+74)
+      label([`U.S. survey  ·  ${national} measures`,`West Virginia  ·  ${state} indicators`,'Pilot  ·  Editable assumptions'][row],y+74)
       label(['Observed national burden','Local context only','Illustrative resource needs'][row],y+110,teal)
       if(row<2)line(-280,y+148,280,y+148,teal,.3,1)
     }
