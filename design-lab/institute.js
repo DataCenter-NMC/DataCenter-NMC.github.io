@@ -101,7 +101,7 @@ export function institute({home,app,mark,logo,projects,names,activate,pubs}){
       <div class="principles">
         <div><h3>Observed evidence</h3><p>Measurements and estimates derived from documented sources.</p>${link('/research/diagnostic-odyssey/#prototype-facts','View data sources')}</div>
         <div><h3>Computational analysis</h3><p>Comparisons and models depend on the study design and analytical assumptions.</p>${link('/research/comparative-immunogenomics/','Explore methods')}</div>
-        <div><h3>Planning scenarios</h3><p>Illustrative projections change with assumptions about reach, capacity and cost.</p>${link('/research/diagnostic-odyssey/#demonstration','Review assumptions')}</div>
+        <div><h3>Planning scenarios</h3><p>Illustrative projections change with assumptions about reach, capacity and cost.</p>${link('/research/diagnostic-odyssey/#pilot','Review assumptions')}</div>
       </div>
       <details><summary>What do the project labels mean?</summary>
         <dl><dt>Public prototype</dt><dd>A working demonstration. Public access does not establish clinical validity.</dd>

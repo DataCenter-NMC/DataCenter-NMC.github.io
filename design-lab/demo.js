@@ -5,7 +5,7 @@ const steps=[
 ]
 export function viewer(container,detailPage=false){
   const site='https://diagnostic-odyssey-psi.vercel.app/'
-  container.innerHTML=`<div class="guide" role="group" aria-label="Planning example">${steps.map(([,label],i)=>`<button aria-controls="demo-screen">0${i+1} &nbsp; ${label}</button>`).join('')}</div>
+  container.innerHTML=`<div class="guide" role="group" aria-label="Planning example">${steps.map(([route,label],i)=>`<button id="${route}" aria-controls="demo-screen">0${i+1} &nbsp; ${label}</button>`).join('')}</div>
     <div id="demo-screen"><p aria-live="polite"></p>
       <div class="devices" role="group" aria-label="Screenshot format"><button>Desktop</button><button>Mobile</button></div>
       <button class="enlarge"><img alt=""><span>Enlarge screenshot ⤢</span></button>
@@ -22,7 +22,10 @@ export function viewer(container,detailPage=false){
       container.querySelectorAll('.'+group+' button').forEach((button,i)=>{
         button.setAttribute('aria-pressed',i===(group==='guide'?step:Number(mobile)))
         button.onclick=()=>{
-          if(group==='guide')step=i
+          if(group==='guide'){
+            step=i
+            history.replaceState(history.state,'','#'+steps[i][0])
+          }
           else mobile=Boolean(i)
           update()
         }
@@ -34,6 +37,12 @@ export function viewer(container,detailPage=false){
     })
     container.querySelector('.launch').href=site+route
   }
-  update()
+  function followHash(){
+    const index=steps.findIndex(([route])=>location.hash==='#'+route)
+    if(index>=0||location.hash==='#demonstration')step=Math.max(0,index)
+    update()
+  }
+  followHash()
+  window.addEventListener('hashchange',followHash)
   container.querySelector('.enlarge').onclick=()=>container.querySelector('dialog').showModal()
 }
