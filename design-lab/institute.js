@@ -8,6 +8,45 @@ const bios=[
   'Dr. Wu studies brain connectivity and neuroinflammation through medical imaging.'
 ]
 const routes=['research','research/diagnostic-odyssey','research/comparative-immunogenomics','research/pet-enigma-workflow','people','publications','news','news/topx-phase-2-diagnostic-odyssey','collaborate']
+const link=(url,label,cls='')=>`<a class="${cls}" href="${url}">${label} <span aria-hidden="true">${url.startsWith('#')?'↓':url.startsWith('https:')?'↗':'→'}</span></a>`
+function navigation(mark,path=''){
+  const target=path?'main-content':'main'
+  const items=['Research','People','Publications','News','Collaborate']
+  const links=items.map(label=>{
+    const key=label.toLowerCase()
+    return `<a href="/${key}/" ${path.split('/')[0]===key?'aria-current="'+(path===key?'page':'location')+'"':''}>${label}</a>`
+  })
+  links[0]=`<div class="researchMenu">${links[0]}<button aria-label="Research projects" aria-expanded="false" aria-controls="projects">⌄</button>
+    <div id="projects" hidden>${['All research','Diagnostic Odyssey','Comparative immunogenomics','PET & spatial transcriptomics'].map((title,i)=>link('/'+routes[i]+'/',title)).join('')}</div></div>`
+  return `<header class="mast"><a class="jump" href="#${target}">Skip to content</a>
+    <a href="?view=d" class="identity">${mark}<span>Innovation Center<small>Northern Medical Center</small></span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+    <nav aria-label="Primary" id="nav">${links.join('')}</nav></header>`
+}
+function bindMenu(){
+  const toggle=$('#menu'),projects=$('#projects'),trigger=$('.researchMenu button')
+  function expand(open){
+    projects.hidden=!open
+    trigger.setAttribute('aria-expanded',open)
+  }
+  function menu(open){
+    toggle.setAttribute('aria-expanded',open)
+    toggle.textContent=open?'Close ×':'Menu ☰'
+    $('#nav').classList.toggle('open',open)
+    if(!open)expand(false)
+  }
+  trigger.onclick=()=>expand(projects.hidden)
+  toggle.onclick=()=>menu(toggle.getAttribute('aria-expanded')!=='true')
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return
+    if(!projects.hidden){expand(false);trigger.focus()}
+    else if($('#nav').classList.contains('open')){menu(false);toggle.focus()}
+  })
+  for(const event of ['click','focusin']) document.addEventListener(event,e=>{
+    if(!e.target.closest('.researchMenu'))expand(false)
+    if(!e.target.closest('.mast'))menu(false)
+  })
+}
 function routeLinks(root=document){
   for(const a of root.querySelectorAll('a[href^="/"]')){
     const path=a.pathname.slice(1,-1)
@@ -31,7 +70,7 @@ function viewer(container,images){
   buttons[0].onclick()
   container.querySelector('.enlarge').onclick=()=>container.querySelector('dialog').showModal()
 }
-export function institute({home,app,header,logo,link,projects,names,prompts,activate,pubs}){
+export function institute({home,app,mark,logo,projects,names,prompts,activate,pubs}){
   document.title='Innovation Center | Northern Medical Center'
   const award=home.hero.awardNote,doPath=projects[0].href
   const papers=[pubs.featured,...pubs.priorWork]
@@ -44,7 +83,7 @@ export function institute({home,app,header,logo,link,projects,names,prompts,acti
   const status=['Public prototype · Clinical validation not established','Open study · Not peer-reviewed','Contributor method · Workflow example']
   const titles=['Diagnostic Odyssey','Comparative immunogenomics','PET & spatial transcriptomics']
   const steps=['National evidence','Local context','Pilot planning']
-  document.body.innerHTML=header+`<main id="main">
+  document.body.innerHTML=navigation(mark)+`<main id="main">
     <section class="intro">
       <div><small>Biomedical data science</small>
         <h1>Understanding<br>disease across<br><em>scales.</em></h1>
@@ -84,6 +123,7 @@ export function institute({home,app,header,logo,link,projects,names,prompts,acti
   ${logo}<p>Part of <a href="https://www.northernmedical.org/">Northern Medical Center</a>. Research in collaboration with <a href="https://nmresearchfoundation.org/">Northern Medical Research Foundation</a>.</p>
   <a href="#main">Back to top ↑</a></footer>`
   routeLinks()
+  bindMenu()
   draw($('.intro canvas'),'signature')
   activate('.choices',i=>{
     $('#question').innerHTML=`<h3>${titles[i]}</h3><p class="prompt">${prompts[i]}</p><p>${methods[i]}</p><small>${status[i]}</small>${link(projects[i].href,'Explore project','action')}`
@@ -110,7 +150,9 @@ export async function detail(path,mark){
   document.documentElement.className='js'
   document.body.replaceWith(doc.body)
   document.body.classList.add('detail')
-  $('.brand picture').outerHTML=mark
+  $('.site-header').outerHTML=navigation(mark,path)
+  $('#mobile-nav-dialog').remove()
+  $('.skip-link')?.remove()
   if(path==='people'){
     $('#ian-liu h2').textContent=credential
     $('#ian-liu img').alt='Portrait of '+credential
@@ -144,6 +186,7 @@ export async function detail(path,mark){
     $('.prototype-methods > div h3').id='methods'
   }
   routeLinks()
+  bindMenu()
   const behavior=document.createElement('script')
   behavior.src='/script.js'
   behavior.onload=anchor

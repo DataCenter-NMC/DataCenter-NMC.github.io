@@ -34,8 +34,7 @@ async function render(home,app){
     <nav id="nav"><a href="#work">${b?'Research index':c?'Projects':'Research'}</a><a href="#team">People</a><a href="#papers">Publications</a><a href="/news/">News</a>${link('/collaborate/','Collaborate','action')}</nav></header>`
   if(view==='d'){
     const {institute}=await import('./institute.js')
-    institute({home,app,header,logo,link,projects,names,prompts,activate,pubs:await data('publications')})
-    bindNavigation()
+    institute({home,app,mark,logo,projects,names,prompts,activate,pubs:await data('publications')})
     return
   }
   const recognition=`<aside><strong>✳ &nbsp; TOPx HHS 2026</strong><div>${award.text}</div>${link(award.href,'Read announcement')}</aside>`
