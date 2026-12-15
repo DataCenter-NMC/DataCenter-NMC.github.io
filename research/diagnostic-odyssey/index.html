@@ -33,8 +33,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>document.documentElement.classList.replace("no-js","js");</script>
-  <link rel="stylesheet" href="/styles.css?v=20261205">
-  <script src="/script.js?v=20261205" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261215">
+  <link rel="stylesheet" href="/assets/institute/institute.css?v=20261215">
+  <script src="/script.js?v=20261215" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +106,7 @@
       "about": {
         "@id": "https://datacenter-nmc.github.io/#organization"
       },
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-15",
       "inLanguage": "en-US"
     },
     {
@@ -135,6 +136,7 @@
       "@type": "Person",
       "@id": "https://datacenter-nmc.github.io/#ian-liu",
       "name": "Ian Liu",
+      "honorificSuffix": "MS",
       "url": "https://datacenter-nmc.github.io/people/#ian-liu",
       "image": "https://datacenter-nmc.github.io/assets/people/ian-liu.jpg",
       "jobTitle": "Lead contributor",
@@ -170,7 +172,7 @@
 }
   </script>
 </head>
-<body data-route="/research/diagnostic-odyssey/">
+<body class="detail" data-route="/research/diagnostic-odyssey/">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-header>
     <div class="header-inner">
@@ -185,7 +187,7 @@
         <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <ul><li><a href="/research/">Research</a></li><li><a class="is-active" href="/research/diagnostic-odyssey/" aria-current="page">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+        <ul><li><a class="is-active" href="/research/" aria-current="location">Research</a></li><li><a href="/people/">People</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
       </nav>
     </div>
     <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
@@ -196,7 +198,7 @@
         <span class="mobile-nav-label">Innovation Center · Northern Medical Center</span>
         <button type="button" class="dialog-close" aria-label="Close navigation" autofocus>&#10005;</button>
       </div>
-      <ul class="mobile-nav-links"><li><a href="/research/">Research</a></li><li><a class="is-active" href="/research/diagnostic-odyssey/" aria-current="page">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+      <ul class="mobile-nav-links"><li><a class="is-active" href="/research/" aria-current="location">Research</a></li><li><a href="/people/">People</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
     </div>
   </dialog>
   <main id="main-content" tabindex="-1">
@@ -218,6 +220,27 @@
           <a class="button button-light" href="https://diagnostic-odyssey-psi.vercel.app/" rel="noopener noreferrer">Launch live application &#8599;</a>
           <a class="button button-ghost-dark" href="/news/topx-phase-2-diagnostic-odyssey/">Read TOPx Phase 2 announcement</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="demonstration">
+      <div class="shell">
+        <h2>From survey evidence to pilot planning.</h2>
+        <div class="viewer" data-walkthrough="true">
+    <div class="guide" role="group" aria-label="Public application sections">
+      <a id="burden" href="https://diagnostic-odyssey-psi.vercel.app/burden">Understand burden ↗</a>
+      <a id="local-context" href="https://diagnostic-odyssey-psi.vercel.app/local-context">Examine local access ↗</a>
+      <a id="pilot" href="https://diagnostic-odyssey-psi.vercel.app/pilot">Plan a pilot ↗</a>
+    </div>
+    <details><summary>Open original interface captures</summary>
+      <ul><li>Burden · <a href="/assets/institute/burden1440.jpg">Desktop</a> · <a href="/assets/institute/burden390.jpg">Mobile</a></li><li>Local access · <a href="/assets/institute/local-context1440.jpg">Desktop</a> · <a href="/assets/institute/local-context390.jpg">Mobile</a></li><li>Pilot planning · <a href="/assets/institute/pilot1440.jpg">Desktop</a> · <a href="/assets/institute/pilot390.jpg">Mobile</a></li></ul>
+    </details>
+    <img src="/assets/institute/burden1440.jpg" alt="Diagnostic Odyssey national burden interface" width="1440" height="960" loading="lazy">
+    <p>Public prototype · Clinical effectiveness and cost-effectiveness have not been established.</p>
+  </div>
+        <details><summary>Earlier interface captures</summary>
+          <figure><picture><source srcset="/assets/diagnostic-odyssey/do-app-desktop.webp" type="image/webp"><img src="/assets/diagnostic-odyssey/do-app-desktop.jpg" alt="Diagnostic Odyssey desktop application screenshot showing separated MEPS national evidence, West Virginia indicators, and deterministic pilot planner controls" width="1200" height="750" loading="lazy" decoding="async"></picture></figure><figure><picture><source srcset="/assets/diagnostic-odyssey/do-app-mobile.webp" type="image/webp"><img src="/assets/diagnostic-odyssey/do-app-mobile.jpg" alt="Diagnostic Odyssey mobile application screenshot displaying accessible evidence cards and scenario summaries" width="390" height="844" loading="lazy" decoding="async"></picture></figure>
+        </details>
       </div>
     </section>
 
@@ -262,7 +285,7 @@
         <h3>Care-navigation pilot planning</h3>
         <p class="evidence-scope">The planner calculates potential reach, capacity gaps, and resource requirements from editable assumptions. One-way sensitivity analysis varies one assumption at a time. The planning brief preserves the source of each input and records open data requests.</p>
       </article></div>
-        <div class="split-editorial prototype-methods">
+        <div class="split-editorial prototype-methods" id="methods">
           <figure class="evidence-layer-card spending-exhibit">
             <figcaption>
               <h3>2024 all-cause medical spending</h3>
@@ -303,7 +326,7 @@
             </ul>
           </div>
         </div>
-        <figure class="diagram-frame">
+        <figure class="diagram-frame" id="workflow">
           <a class="figure-zoom-link" href="/assets/diagrams/diagnostic-odyssey-architecture.svg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Diagnostic Odyssey system architecture diagram (SVG)">
             <img src="/assets/diagrams/diagnostic-odyssey-architecture.svg" alt="Schematic diagram showing strictly separated 21 AHRQ MEPS HC-256 national Long COVID measures and 34 West Virginia HRSA and Census ACS indicators feeding a deterministic Focused Clinic Pilot Planner, structured Data Requests, and exportable policy briefs" width="1120" height="460" loading="lazy" decoding="async">
           </a>
@@ -320,27 +343,7 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="shell">
-        <div class="section-head">
-          <p class="section-label">Public Prototype Interface</p>
-          <div>
-            <h2>Desktop and mobile application views</h2>
-            <p>Interface views captured from the team-maintained Vercel prototype.</p>
-          </div>
-        </div>
-        <div class="screenshots-pair">
-          <figure class="screenshot-card">
-            <picture><source srcset="/assets/diagnostic-odyssey/do-app-desktop.webp" type="image/webp"><img src="/assets/diagnostic-odyssey/do-app-desktop.jpg" alt="Diagnostic Odyssey desktop application screenshot showing separated MEPS national evidence, West Virginia indicators, and deterministic pilot planner controls" width="1200" height="750" loading="lazy" decoding="async"></picture>
-            <figcaption>Desktop interface of Diagnostic Odyssey (<a href="https://diagnostic-odyssey-psi.vercel.app/" rel="noopener noreferrer">diagnostic-odyssey-psi.vercel.app</a>).</figcaption>
-          </figure>
-          <figure class="screenshot-card screenshot-card-mobile">
-            <picture><source srcset="/assets/diagnostic-odyssey/do-app-mobile.webp" type="image/webp"><img src="/assets/diagnostic-odyssey/do-app-mobile.jpg" alt="Diagnostic Odyssey mobile application screenshot displaying accessible evidence cards and scenario summaries" width="390" height="844" loading="lazy" decoding="async"></picture>
-            <figcaption>Mobile layout showing separated evidence briefs and scenario controls.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+
 
     <section class="section section-paper-deep">
       <div class="shell split-editorial">
@@ -418,5 +421,19 @@
       </div>
     </div>
   </footer>
+  <script type="application/json" id="institute-data">{
+  "evidenceLayers": [
+    {
+      "title": "21 core national measures"
+    },
+    {
+      "title": "34 West Virginia access indicators"
+    },
+    {
+      "title": "Care-navigation pilot planning"
+    }
+  ]
+}</script>
+  <script type="module" src="/assets/institute/site.mjs?v=20261215"></script>
 </body>
 </html>

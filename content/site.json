@@ -3,7 +3,7 @@
   "shortName": "Innovation Center",
   "parentName": "Northern Medical Center",
   "canonicalHost": "https://datacenter-nmc.github.io",
-  "dateModified": "2026-12-05",
+  "dateModified": "2026-12-15",
   "copyrightYear": 2026,
   "googleSiteVerification": "czVfvtwP6A_3j6uPvu6HMptwQSUW8ibi6cMNmSZ-YTg",
   "brandDescription": "An interdisciplinary data and artificial intelligence research unit within Northern Medical Center, with projects conducted in collaboration with Northern Medical Research Foundation.",
@@ -54,10 +54,9 @@
   },
   "nav": [
     { "label": "Research", "href": "/research/", "fallbackHref": "/#research", "matchPrefix": "/research/" },
-    { "label": "Diagnostic Odyssey", "href": "/research/diagnostic-odyssey/", "fallbackHref": "/#work" },
+    { "label": "People", "href": "/people/", "fallbackHref": "/#people" },
     { "label": "Publications", "href": "/publications/", "fallbackHref": "/#publications" },
     { "label": "News", "href": "/news/", "fallbackHref": "/#work", "matchPrefix": "/news/" },
-    { "label": "People", "href": "/people/", "fallbackHref": "/#people" },
     { "label": "Collaborate", "href": "/collaborate/", "fallbackHref": "/#about", "isCta": true }
   ],
   "footer": {

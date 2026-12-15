@@ -3,11 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAssetResolver, toAbsoluteUrl, toRootPath } from "../templates/helpers.mjs";
 import { buildRouteJsonLd } from "../templates/jsonld.mjs";
+import { renderInstituteHome } from "../templates/institute.mjs";
 import { renderDocument } from "../templates/layout.mjs";
 import {
   renderCollaborate,
   renderDiagnosticOdyssey,
-  renderHome,
   renderImmunogenomics,
   renderNewsIndex,
   renderNewsTopx,
@@ -115,7 +115,7 @@ function main() {
           title: m.name,
         })),
       ],
-      renderBody: (d) => renderHome(site, d, resolver),
+      renderBody: (d) => renderInstituteHome(d, readJson("publications.json")),
     },
     {
       contentFile: "research.json",
@@ -305,6 +305,7 @@ function main() {
       resolver,
       availableRoutes,
       bodyHtml: def.renderBody(data),
+      instituteData: { evidenceLayers: readJson("diagnostic-odyssey.json").evidenceLayers.map(({title}) => ({title})) },
     });
     writeOrCheck(def.outputFile, html, diffs);
     builtRoutes.push(def.outputFile);

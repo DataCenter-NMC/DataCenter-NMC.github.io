@@ -1,3 +1,4 @@
+import { renderWalkthrough } from "./institute.mjs";
 import {
   escapeHtml,
   renderBadge,
@@ -20,287 +21,6 @@ function renderBreadcrumbs(trail) {
   return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${items}</ol></nav>`;
 }
 
-function renderContactBand(contactBand) {
-  return `<section class="contact-band">
-    <div class="shell contact-inner">
-      <div>
-        <p class="section-label">${escapeHtml(contactBand.eyebrow)}</p>
-        <h2>${escapeHtml(contactBand.heading)}</h2>
-      </div>
-      <div class="contact-actions">
-        ${renderLink(contactBand.primaryCta, "button button-light")}
-        ${renderLink(contactBand.secondaryCta, "text-link text-link-light")}
-      </div>
-    </div>
-  </section>`;
-}
-
-export function renderHome(site, data, resolver) {
-  const { hero, affiliation, flagship, capabilities, portfolioHighlights, publicationsPreview, peoplePreview, approach, contactBand } = data;
-  const stages = hero.architecture.stages || [];
-  const tabsHtml = stages
-    .map((stage, idx) => {
-      const selected = idx === 0;
-      return `<button class="arch-tab-btn" type="button" role="tab" id="arch-tab-${escapeHtml(stage.id)}" aria-selected="${selected}" aria-controls="arch-panel-${escapeHtml(stage.id)}" tabindex="${selected ? "0" : "-1"}">
-        <span class="arch-num">${escapeHtml(stage.number)}</span>
-        <span class="arch-name">${escapeHtml(stage.shortLabel)}</span>
-        <span class="arch-tag">${escapeHtml(stage.tag)}</span>
-      </button>`;
-    })
-    .join("");
-
-  const panelsHtml = stages
-    .map((stage, idx) => {
-      const selected = idx === 0;
-      return `<div class="arch-panel" role="tabpanel" id="arch-panel-${escapeHtml(stage.id)}" aria-labelledby="arch-tab-${escapeHtml(stage.id)}"${selected ? "" : " hidden"}>
-        <h3>${escapeHtml(stage.panelHeading)}</h3>
-        <p>${escapeHtml(stage.panelSummary)}</p>
-        <div class="arch-meta-row">
-          ${renderBadge(stage.badge)}
-          <a class="text-link" href="${escapeHtml(stage.anchorHref)}">${escapeHtml(stage.anchorLabel)} <span aria-hidden="true">&#8594;</span></a>
-        </div>
-      </div>`;
-    })
-    .join("");
-
-  const flagshipImg = resolver.resolvePicture(flagship.previewImage);
-  const flagshipPillarsHtml = flagship.pillars
-    .map(
-      (pillar) => `<article class="do-pillar">
-        ${renderBadge(pillar.badge, true)}
-        <h3>${escapeHtml(pillar.title)}</h3>
-        <p>${escapeHtml(pillar.summary)}</p>
-      </article>`
-    )
-    .join("");
-
-  const capItemsHtml = capabilities.items
-    .map(
-      (item, idx) => `<article class="research-card${idx === capabilities.items.length - 1 ? " research-card-accent" : ""} reveal" id="${escapeHtml(item.id)}">
-        <span class="card-number">${escapeHtml(item.number)}</span>
-        <h3><a href="${escapeHtml(toRootPath(item.href))}">${escapeHtml(item.title)}</a></h3>
-        <p>${escapeHtml(item.summary)}</p>
-        <ul aria-label="Methods">
-          ${item.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}
-        </ul>
-      </article>`
-    )
-    .join("");
-
-  const highlightsHtml = (portfolioHighlights?.items || [])
-    .map(
-      (item) => `<article class="highlight-card reveal">
-        <div class="highlight-card-head">
-          ${renderBadge(item.badge)}
-        </div>
-        <h3><a href="${escapeHtml(toRootPath(item.href))}">${escapeHtml(item.title)}</a></h3>
-        <p>${escapeHtml(item.summary)}</p>
-        <a class="text-link" href="${escapeHtml(toRootPath(item.href))}">${escapeHtml(item.linkLabel)} <span aria-hidden="true">&#8594;</span></a>
-      </article>`
-    )
-    .join("");
-
-  const pub = publicationsPreview.featured;
-  const membersHtml = peoplePreview.members
-    .map((member) => {
-      const photo = resolver.resolvePicture(member.image);
-      const linksHtml = member.links.map((link) => renderLink(link)).join("");
-      return `<article class="person reveal" id="${escapeHtml(member.id)}">
-        <div class="person-photo">
-          ${renderPicture(photo, { loading: "lazy", decoding: "async" })}
-        </div>
-        <div class="person-role">
-          <span>${escapeHtml(member.role)}</span>
-          <span>${escapeHtml(member.discipline)}</span>
-        </div>
-        <div class="person-bio">
-          <h3><a href="${escapeHtml(toRootPath(`people/#${member.id}`))}">${escapeHtml(member.name)}</a></h3>
-          <p>${escapeHtml(member.summary)}</p>
-          <div class="person-links">${linksHtml}</div>
-        </div>
-      </article>`;
-    })
-    .join("");
-
-  const principlesHtml = approach.principles
-    .map(
-      (p) => `<article>
-        <span>${escapeHtml(p.number)}</span>
-        <div>
-          <h3>${escapeHtml(p.title)}</h3>
-          <p>${escapeHtml(p.summary)}</p>
-        </div>
-      </article>`
-    )
-    .join("");
-
-  return `
-    <section class="hero" id="top">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">${escapeHtml(hero.eyebrow)}</p>
-          <h1>${escapeHtml(hero.heading)}</h1>
-          <p class="hero-lead">${escapeHtml(hero.lead)}</p>
-          <div class="hero-actions">
-            ${renderLink(hero.primaryCta, "button button-primary")}
-            ${renderLink(hero.secondaryCta, "text-link")}
-          </div>
-          <div class="hero-award-note">
-            ${renderBadge(hero.awardNote.badge)}
-            <p class="hero-award-copy">
-              <strong>${escapeHtml(hero.awardNote.text)}</strong>
-              <span>${escapeHtml(hero.awardNote.teamNote)}</span>
-              <a href="${escapeHtml(toRootPath(hero.awardNote.href))}">${escapeHtml(hero.awardNote.linkLabel)} &#8594;</a>
-            </p>
-          </div>
-        </div>
-
-        <aside class="arch-ledger" data-arch-explorer aria-label="${escapeHtml(hero.architecture.title)}">
-          <div class="arch-ledger-head">
-            <h2 class="arch-ledger-title">${escapeHtml(hero.architecture.title)}</h2>
-            <span class="arch-ledger-sub">${escapeHtml(hero.architecture.subtitle)}</span>
-          </div>
-          <div class="arch-tabs-vertical" role="tablist" aria-label="Evidence-to-Decision stages" aria-orientation="vertical">
-            ${tabsHtml}
-          </div>
-          ${panelsHtml}
-        </aside>
-      </div>
-    </section>
-
-    <section class="affiliation-strip dark-surface" aria-label="Institutional affiliation">
-      <div class="shell affiliation-inner">
-        <p>
-          ${escapeHtml(affiliation.textPrefix)}<a href="${escapeHtml(site.institution.nmcUrl)}" rel="noopener noreferrer">${escapeHtml(affiliation.nmcLabel)}</a>${escapeHtml(affiliation.textMiddle)}<a href="${escapeHtml(site.institution.foundationUrl)}" rel="noopener noreferrer">${escapeHtml(affiliation.foundationLabel)}</a>${escapeHtml(affiliation.textSuffix)}
-        </p>
-        <span class="affiliation-meta">${escapeHtml(affiliation.tag)}</span>
-      </div>
-    </section>
-
-    <section class="section portfolio dark-surface" id="${escapeHtml(flagship.id || "work")}">
-      <div class="shell">
-        <div class="do-top-bar">
-          <p class="section-label">${escapeHtml(flagship.eyebrow)}</p>
-          ${renderBadge(flagship.badge, true)}
-        </div>
-
-        <div class="do-grid">
-          <div class="do-copy">
-            <h2>${escapeHtml(flagship.title)}</h2>
-            <p class="do-lead">${escapeHtml(flagship.lead)}</p>
-            <div class="do-attribution">
-              <p>${escapeHtml(flagship.attributionShort)}</p>
-              <span>${escapeHtml(flagship.attributionSub)}</span>
-            </div>
-            <div class="hero-actions">
-              ${renderLink(flagship.primaryCta, "button button-light")}
-              ${renderLink(flagship.secondaryCta, "button button-ghost-dark")}
-              ${renderLink({ ...flagship.externalCta, external: true }, "text-link")}
-            </div>
-          </div>
-
-          <figure class="do-frame">
-            <div class="do-frame-chrome">
-              <span>diagnostic-odyssey-psi.vercel.app</span>
-              <span>Public Data Prototype · Zero PHI</span>
-            </div>
-            ${renderPicture(flagshipImg, { loading: "eager", fetchpriority: "high", decoding: "async" })}
-          </figure>
-        </div>
-
-        <div class="do-pillars">
-          ${flagshipPillarsHtml}
-        </div>
-
-        ${portfolioHighlights ? `<div class="portfolio-highlights">
-          <div class="portfolio-highlights-head">
-            <p class="section-label">${escapeHtml(portfolioHighlights.eyebrow)}</p>
-            <h3>${escapeHtml(portfolioHighlights.heading)}</h3>
-          </div>
-          <div class="highlights-grid">${highlightsHtml}</div>
-        </div>` : ""}
-      </div>
-    </section>
-
-    <section class="section research" id="${escapeHtml(capabilities.id || "research")}">
-      <div class="shell">
-        <div class="section-head reveal">
-          <p class="section-label">${escapeHtml(capabilities.eyebrow)}</p>
-          <div>
-            <h2>${escapeHtml(capabilities.heading)}</h2>
-            <p>${escapeHtml(capabilities.lead)}</p>
-          </div>
-        </div>
-        <div class="research-grid">
-          ${capItemsHtml}
-        </div>
-      </div>
-    </section>
-
-    <section class="section publications" id="${escapeHtml(publicationsPreview.id || "publications")}">
-      <div class="shell">
-        <div class="section-head reveal">
-          <p class="section-label">${escapeHtml(publicationsPreview.eyebrow)}</p>
-          <div>
-            <h2>${escapeHtml(publicationsPreview.heading)}</h2>
-            <p>${escapeHtml(publicationsPreview.lead)}</p>
-          </div>
-        </div>
-        <article class="publication-feature reveal">
-          <div class="publication-label">
-            ${renderBadge(pub.badge)}
-            <time datetime="${escapeHtml(pub.datePublished)}">${escapeHtml(pub.year)}</time>
-          </div>
-          <div class="publication-body">
-            <p class="publication-venue">${escapeHtml(pub.venue)}</p>
-            <h3><a href="${escapeHtml(pub.fullUrl)}" rel="noopener noreferrer">${escapeHtml(pub.title)}</a></h3>
-            <p class="authors">${escapeHtml(pub.authors)} · ${escapeHtml(pub.citation)}</p>
-            <div class="publication-links">
-              <a class="publication-link" href="${escapeHtml(pub.doiUrl)}" rel="noopener noreferrer">DOI ${escapeHtml(pub.doi)} <span aria-hidden="true">&#8599;</span></a>
-              <a class="text-link" href="${escapeHtml(toRootPath(publicationsPreview.moreHref))}">${escapeHtml(publicationsPreview.moreLabel)} <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section people" id="${escapeHtml(peoplePreview.id || "people")}">
-      <div class="shell">
-        <div class="section-head reveal">
-          <p class="section-label">${escapeHtml(peoplePreview.eyebrow)}</p>
-          <div>
-            <h2>${escapeHtml(peoplePreview.heading)}</h2>
-            <p>${escapeHtml(peoplePreview.lead)}</p>
-          </div>
-        </div>
-        <div class="people-list">
-          ${membersHtml}
-        </div>
-        <div class="section-footer-link">
-          <a class="text-link" href="${escapeHtml(toRootPath(peoplePreview.moreHref))}">${escapeHtml(peoplePreview.moreLabel)} <span aria-hidden="true">&#8594;</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section approach" id="${escapeHtml(approach.id || "about")}">
-      <div class="shell approach-grid">
-        <div class="approach-heading reveal">
-          <p class="section-label">${escapeHtml(approach.eyebrow)}</p>
-          <h2>${escapeHtml(approach.heading)}</h2>
-        </div>
-        <div class="approach-copy reveal">
-          <p class="approach-lead">${escapeHtml(approach.lead)}</p>
-          <div class="principles-list">
-            ${principlesHtml}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    ${renderContactBand(contactBand)}
-  `;
-}
-
 export function renderResearchIndex(site, data) {
   const breadcrumbs = [
     { name: "Home", path: "/" },
@@ -309,6 +29,7 @@ export function renderResearchIndex(site, data) {
   const programsHtml = data.programs
     .map(
       (prog) => `<article class="portfolio-row">
+        <figure class="study-illustration"><canvas aria-hidden="true"></canvas><figcaption>Conceptual illustration</figcaption></figure>
         <div class="portfolio-row-meta">
           ${renderBadge(prog.badge)}
           <span class="mono-meta">${escapeHtml(prog.category)}</span>
@@ -352,7 +73,7 @@ export function renderResearchIndex(site, data) {
       <div class="shell">
         ${renderBreadcrumbs(breadcrumbs)}
         <p class="eyebrow">${escapeHtml(data.header.eyebrow)}</p>
-        <h1>${escapeHtml(data.header.heading)}</h1>
+        <h1>Three ways to study disease.</h1>
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
       </div>
     </section>
@@ -366,7 +87,7 @@ export function renderResearchIndex(site, data) {
             <p>Each initiative is labeled by its publication status, provenance, and validation stage.</p>
           </div>
         </div>
-        <div class="portfolio-rows">${programsHtml}</div>
+        <div class="portfolio-rows institute-collection">${programsHtml}</div>
       </div>
     </section>
 
@@ -399,8 +120,6 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
     { name: "Diagnostic Odyssey", path: "/research/diagnostic-odyssey/" },
   ];
   const banner = data.branding?.banner ? resolver.resolvePicture(data.branding.banner) : null;
-  const desktopShot = resolver.resolvePicture(data.liveScreenshots.desktop);
-  const mobileShot = resolver.resolvePicture(data.liveScreenshots.mobile);
   const diagramSrc = toRootPath(data.architectureDiagram.src);
   const exhibit = data.spendingExhibit;
   const position = (value) => (100 * value / exhibit.axisMaximum).toFixed(2);
@@ -458,6 +177,16 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
       </div>
     </section>
 
+    <section class="section" id="demonstration">
+      <div class="shell">
+        <h2>From survey evidence to pilot planning.</h2>
+        ${renderWalkthrough()}
+        <details><summary>Earlier interface captures</summary>
+          ${Object.values(data.liveScreenshots).filter(shot => typeof shot === "object").map(shot => `<figure>${renderPicture(resolver.resolvePicture(shot), { loading: "lazy", decoding: "async" })}</figure>`).join("")}
+        </details>
+      </div>
+    </section>
+
     <section class="section">
       <div class="shell split-editorial">
         <div>
@@ -478,7 +207,7 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
           </div>
         </div>
         <div class="evidence-layers-grid">${layersHtml}</div>
-        <div class="split-editorial prototype-methods">
+        <div class="split-editorial prototype-methods" id="methods">
           <figure class="evidence-layer-card spending-exhibit">
             <figcaption>
               <h3>${escapeHtml(exhibit.heading)}</h3>
@@ -499,7 +228,7 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
             </ul>
           </div>
         </div>
-        <figure class="diagram-frame">
+        <figure class="diagram-frame" id="workflow">
           <a class="figure-zoom-link" href="${escapeHtml(diagramSrc)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Diagnostic Odyssey system architecture diagram (SVG)">
             <img src="${escapeHtml(diagramSrc)}" alt="${escapeHtml(data.architectureDiagram.alt)}" width="${escapeHtml(data.architectureDiagram.width)}" height="${escapeHtml(data.architectureDiagram.height)}" loading="lazy" decoding="async">
           </a>
@@ -516,27 +245,7 @@ export function renderDiagnosticOdyssey(site, data, resolver) {
       </div>
     </section>
 
-    <section class="section">
-      <div class="shell">
-        <div class="section-head">
-          <p class="section-label">Public Prototype Interface</p>
-          <div>
-            <h2>Desktop and mobile application views</h2>
-            <p>${escapeHtml(data.liveScreenshots.note)}</p>
-          </div>
-        </div>
-        <div class="screenshots-pair">
-          <figure class="screenshot-card">
-            ${renderPicture(desktopShot, { loading: "lazy", decoding: "async" })}
-            <figcaption>Desktop interface of Diagnostic Odyssey (<a href="https://diagnostic-odyssey-psi.vercel.app/" rel="noopener noreferrer">diagnostic-odyssey-psi.vercel.app</a>).</figcaption>
-          </figure>
-          <figure class="screenshot-card screenshot-card-mobile">
-            ${renderPicture(mobileShot, { loading: "lazy", decoding: "async" })}
-            <figcaption>Mobile layout showing separated evidence briefs and scenario controls.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+
 
     <section class="section section-paper-deep">
       <div class="shell split-editorial">
@@ -618,13 +327,14 @@ export function renderImmunogenomics(site, data, resolver) {
           <p class="eyebrow">${escapeHtml(data.header.eyebrow)}</p>
           ${renderBadge(data.header.badge)}
         </div>
-        <h1>${escapeHtml(data.header.heading)}</h1>
+        <h1>Comparing immune responses in COVID-19 and MS.</h1>
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
         ${
           data.header.contributorByline
             ? `<p class="contributor-byline">${escapeHtml(data.header.contributorByline.prefix)}<a href="${escapeHtml(toRootPath(data.header.contributorByline.href))}">${escapeHtml(data.header.contributorByline.name)}</a>${escapeHtml(data.header.contributorByline.suffix || "")}</p>`
             : ""
         }
+        <nav class="contents" aria-label="On this page"><a href="#design">Study cohorts ↓</a><a href="#findings">Findings ↓</a><a href="#interpretation">Interpretation ↓</a></nav>
         <div class="status-callout">
           <p>${escapeHtml(data.header.statusNotice)}</p>
           <p class="mono-meta">Pinned scientific revision: <code>${escapeHtml(data.header.commitSha)}</code></p>
@@ -651,7 +361,7 @@ export function renderImmunogenomics(site, data, resolver) {
           </div>
         </div>
         <p class="table-scroll-cue">Scroll horizontally to view all cohort columns <span aria-hidden="true">&#8594;</span></p>
-        <section class="table-wrap" tabindex="0" aria-label="Audited study cohorts">
+        <section class="table-wrap" id="design" tabindex="0" aria-label="Audited study cohorts">
           <table class="data-table">
             <thead>
               <tr>
@@ -682,7 +392,7 @@ export function renderImmunogenomics(site, data, resolver) {
         <ul class="figure-key-notes bullet-list">
           ${data.findings.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
         </ul>
-        <div class="figures-stack">${figuresHtml}</div>
+        <div class="figures-stack" id="findings">${figuresHtml}</div>
       </div>
     </section>
 
@@ -690,7 +400,7 @@ export function renderImmunogenomics(site, data, resolver) {
       <div class="shell split-editorial">
         <div>
           <p class="section-label">Methodological Discipline</p>
-          <h2>${escapeHtml(data.findingsAndCaveats.heading)}</h2>
+          <h2 id="interpretation">${escapeHtml(data.findingsAndCaveats.heading)}</h2>
           <ul class="bullet-list">
             ${data.findingsAndCaveats.methodsSummary.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}
           </ul>
@@ -732,13 +442,14 @@ export function renderPetEnigma(site, data) {
           <p class="eyebrow">${escapeHtml(data.header.eyebrow)}</p>
           ${renderBadge(data.header.badge)}
         </div>
-        <h1>${escapeHtml(data.header.heading)}</h1>
+        <h1>How do PET measurements compare with gene expression across the brain?</h1>
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
         ${
           data.header.contributorByline
             ? `<p class="contributor-byline">${escapeHtml(data.header.contributorByline.prefix)}<a href="${escapeHtml(toRootPath(data.header.contributorByline.href))}">${escapeHtml(data.header.contributorByline.name)}</a>${escapeHtml(data.header.contributorByline.suffix || "")}</p>`
             : ""
         }
+        <nav class="contents" aria-label="On this page"><a href="#workflow">See the workflow ↓</a><a href="#stages">Methods and limitations ↓</a></nav>
         <div class="status-callout">
           <p>${escapeHtml(data.header.scopeNotice)}</p>
           <p class="mono-meta">Pinned commit: <code>${escapeHtml(data.header.commitSha)}</code></p>
@@ -751,7 +462,7 @@ export function renderPetEnigma(site, data) {
 
     <section class="section section-paper-soft">
       <div class="shell">
-        <figure class="diagram-frame">
+        <figure class="diagram-frame" id="workflow">
           <a class="figure-zoom-link" href="${escapeHtml(toRootPath(data.diagram.src))}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge PET and spatial transcriptomics workflow diagram (SVG)">
             <img src="${escapeHtml(toRootPath(data.diagram.src))}" alt="${escapeHtml(data.diagram.alt)}" width="${escapeHtml(data.diagram.width)}" height="${escapeHtml(data.diagram.height)}" loading="eager" decoding="async">
           </a>
@@ -771,7 +482,7 @@ export function renderPetEnigma(site, data) {
     <section class="section">
       <div class="shell split-editorial">
         <div>
-          <p class="section-label">Methodological Stages</p>
+          <p class="section-label" id="stages">Methodological Stages</p>
           <h2>From regional time-activity curves to spatial gene correlation.</h2>
           <ol class="pipeline-steps-list">${stagesHtml}</ol>
         </div>
@@ -798,7 +509,7 @@ export function renderPublications(site, data) {
   const pub = data.featured;
   const openHtml = data.openStudies
     .map(
-      (study) => `<article class="work-row">
+      (study, idx) => `<article class="work-row" data-output="${["prototype", "study", "method"][idx]}">
         <div>${renderBadge(study.badge)}</div>
         <div>
           <h3><a href="${escapeHtml(toRootPath(study.localHref))}">${escapeHtml(study.title)}</a></h3>
@@ -811,7 +522,7 @@ export function renderPublications(site, data) {
 
   const priorHtml = data.priorWork
     .map(
-      (item) => `<article class="work-row">
+      (item) => `<article class="work-row" data-output="prior">
         <div>
           ${renderBadge(item.badge)}
           <span class="work-person">${escapeHtml(item.person)}</span>
@@ -830,14 +541,15 @@ export function renderPublications(site, data) {
       <div class="shell">
         ${renderBreadcrumbs(breadcrumbs)}
         <p class="eyebrow">${escapeHtml(data.header.eyebrow)}</p>
-        <h1>${escapeHtml(data.header.heading)}</h1>
+        <h1>Publications and research tools.</h1>
+        <div class="filters" hidden role="group" aria-label="Filter by output type and provenance"><button type="button" value="all">All outputs</button><button type="button" value="scholarship">Contributor scholarship</button><button type="button" value="prototype">Prototype</button><button type="button" value="study">Open study</button><button type="button" value="method">Contributor method</button><button type="button" value="prior">Prior external work</button><span role="status"></span></div>
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
       </div>
     </section>
 
     <section class="section section-paper-soft">
       <div class="shell">
-        <article class="publication-feature">
+        <article class="publication-feature" data-output="scholarship">
           <div class="publication-label">
             ${renderBadge(pub.badge)}
             <time datetime="${escapeHtml(pub.datePublished)}">${escapeHtml(pub.year)}</time>
@@ -947,7 +659,7 @@ export function renderNewsTopx(site, data) {
             <p class="eyebrow">${escapeHtml(article.header.eyebrow)}</p>
             ${renderBadge(article.header.badge)}
           </div>
-          <h1>${escapeHtml(article.header.title)}</h1>
+          <h1>Diagnostic Odyssey wins First Place.</h1>
           <p class="article-byline">
             ${article.header.awardDate ? `<span>Award announced <time datetime="${escapeHtml(article.header.awardDate)}">${escapeHtml(article.header.awardDateDisplay)}</time> · </span>` : ""}<span>Published <time datetime="${escapeHtml(article.header.datePublished)}">${escapeHtml(article.header.dateDisplay)}</time></span>
             <span> · ${escapeHtml(article.header.authorLine)}</span>
@@ -1024,7 +736,7 @@ export function renderPeople(site, data, resolver) {
       <div class="shell">
         ${renderBreadcrumbs(breadcrumbs)}
         <p class="eyebrow">${escapeHtml(data.header.eyebrow)}</p>
-        <h1>${escapeHtml(data.header.heading)}</h1>
+        <h1>Our people.</h1>
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
       </div>
     </section>
@@ -1093,7 +805,7 @@ export function renderCollaborate(site, data) {
       <div class="shell">
         ${renderBreadcrumbs(breadcrumbs)}
         <p class="eyebrow">${escapeHtml(data.header.eyebrow)}</p>
-        <h1>${escapeHtml(data.header.heading)}</h1>
+        <h1>Work with us.</h1>
         <p class="hero-lead">${escapeHtml(data.header.lead)}</p>
       </div>
     </section>
@@ -1107,7 +819,7 @@ ${inquirySectionHtml}
             <p>All translational or data-sharing engagements operate under formal institutional approvals.</p>
           </div>
         </div>
-        <div class="collab-modes-grid">${modesHtml}</div>
+        <div class="collab-modes-grid" id="opportunities">${modesHtml}</div>
       </div>
     </section>
 

@@ -26,7 +26,7 @@ export const lenses=[
     caption:'Three cohorts. Cluster size does not encode donor counts.'
   },
   {
-    title:'PET & spatial transcriptomics',
+    title:'PET &amp; spatial transcriptomics',
     question:'How do PET measurements compare with gene expression across the brain?',
     approach:'Match cortical regions and compare PET distribution volume with atlas PTGS1 expression.',
     evidence:'Spearman correlation describes agreement in regional ranks.',

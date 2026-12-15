@@ -33,8 +33,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>document.documentElement.classList.replace("no-js","js");</script>
-  <link rel="stylesheet" href="/styles.css?v=20261205">
-  <script src="/script.js?v=20261205" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261215">
+  <link rel="stylesheet" href="/assets/institute/institute.css?v=20261215">
+  <script src="/script.js?v=20261215" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +106,7 @@
       "about": {
         "@id": "https://datacenter-nmc.github.io/#organization"
       },
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-15",
       "inLanguage": "en-US"
     },
     {
@@ -146,7 +147,7 @@
 }
   </script>
 </head>
-<body data-route="/research/comparative-immunogenomics/">
+<body class="detail" data-route="/research/comparative-immunogenomics/">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-header>
     <div class="header-inner">
@@ -161,7 +162,7 @@
         <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <ul><li><a class="is-active" href="/research/" aria-current="page">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+        <ul><li><a class="is-active" href="/research/" aria-current="location">Research</a></li><li><a href="/people/">People</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
       </nav>
     </div>
     <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
@@ -172,7 +173,7 @@
         <span class="mobile-nav-label">Innovation Center · Northern Medical Center</span>
         <button type="button" class="dialog-close" aria-label="Close navigation" autofocus>&#10005;</button>
       </div>
-      <ul class="mobile-nav-links"><li><a class="is-active" href="/research/" aria-current="page">Research</a></li><li><a href="/research/diagnostic-odyssey/">Diagnostic Odyssey</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a href="/people/">People</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
+      <ul class="mobile-nav-links"><li><a class="is-active" href="/research/" aria-current="location">Research</a></li><li><a href="/people/">People</a></li><li><a href="/publications/">Publications</a></li><li><a href="/news/">News</a></li><li><a class="nav-cta" href="/collaborate/">Collaborate</a></li></ul>
     </div>
   </dialog>
   <main id="main-content" tabindex="-1">
@@ -184,9 +185,10 @@
           <p class="eyebrow">Open Computational Study · Transcriptomics</p>
           <span class="badge badge-open-study">Open Study · Not Peer-Reviewed</span>
         </div>
-        <h1>Comparative Immunogenomics across COVID-19 and Multiple Sclerosis</h1>
+        <h1>Comparing immune responses in COVID-19 and MS.</h1>
         <p class="hero-lead">Acute COVID-19 and relapsing-remitting multiple sclerosis offer contrasting settings for studying immune activity in blood. This donor-level study asks which cell identities and expression patterns recur across cohorts, and how cohort design and measurement method affect the comparison.</p>
 
+        <nav class="contents" aria-label="On this page"><a href="#design">Study cohorts ↓</a><a href="#findings">Findings ↓</a><a href="#interpretation">Interpretation ↓</a></nav>
         <div class="status-callout">
           <p>This open computational study and technical report have not undergone formal peer review. The findings describe these cohorts and require separate validation for clinical use.</p>
           <p class="mono-meta">Pinned scientific revision: <code>88b9af7df27cd49f78bad5d250e6b701d02aacf0</code></p>
@@ -209,7 +211,7 @@
           </div>
         </div>
         <p class="table-scroll-cue">Scroll horizontally to view all cohort columns <span aria-hidden="true">&#8594;</span></p>
-        <section class="table-wrap" tabindex="0" aria-label="Audited study cohorts">
+        <section class="table-wrap" id="design" tabindex="0" aria-label="Audited study cohorts">
           <table class="data-table">
             <thead>
               <tr>
@@ -255,7 +257,7 @@
         <ul class="figure-key-notes bullet-list">
           <li>The acute COVID-19 comparison showed broad expression differences across immune lineages, including interferon-related and cell-cycle programs. The smaller primary MS single-cell comparison found few differences after accounting for multiple testing. These are within-cohort results, and the study designs differ.</li><li>The independent MS sorted-cell bulk cohort showed its strongest expression and pathway differences in CD14+ monocytes. Gene-level agreement with the primary MS single-cell comparison was weak. The bulk findings have within-cohort support, and the secondary single-cell comparison showed modest monocyte pathway agreement.</li><li>Reference mapping in both directions showed 93.5% and 94.7% agreement among accepted cells across six matched immune lineages. MetaNeighbor also supported reproducibility at the lineage level. Agreement was lower when the analysis included all qualifying cells. These results describe the transfer of cell annotations across cohorts.</li>
         </ul>
-        <div class="figures-stack"><figure class="study-figure">
+        <div class="figures-stack" id="findings"><figure class="study-figure">
         <a class="figure-zoom-link" href="/assets/immunogenomics/fig1_v2_study_design_three_cohorts.png" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 1 — Three-Cohort Study Design &amp; Reconciled Donor Accounting (full-resolution PNG)">
           <img src="/assets/immunogenomics/fig1_v2_study_design_three_cohorts.png" alt="Four-panel scientific figure illustrating the three-cohort comparative immunogenomics design: workflow schematic, reconciled accounting of 336 unique donors and 215 primary participants, donor age distributions, and PBMC lineage composition" width="2960" height="3000" loading="lazy" decoding="async">
         </a>
@@ -311,7 +313,7 @@
       <div class="shell split-editorial">
         <div>
           <p class="section-label">Methodological Discipline</p>
-          <h2>How to interpret the findings</h2>
+          <h2 id="interpretation">How to interpret the findings</h2>
           <ul class="bullet-list">
             <li>All single-cell analyses aggregate counts and pathway scores (GSVA, PROGENy, UCell) at the biological donor level rather than treating individual cells as independent replicates.</li><li>Bidirectional Seurat v5 reference mapping and MetaNeighbor AUROC quantify how reliably canonical PBMC lineages align across independent COVID-19 and MS single-cell datasets.</li><li>Findings are stratified into explicit evidence tiers (T1–T5) distinguishing within-cohort robustness from cross-cohort corroboration rather than listing raw differentially expressed gene counts without context.</li>
           </ul>
@@ -365,5 +367,19 @@
       </div>
     </div>
   </footer>
+  <script type="application/json" id="institute-data">{
+  "evidenceLayers": [
+    {
+      "title": "21 core national measures"
+    },
+    {
+      "title": "34 West Virginia access indicators"
+    },
+    {
+      "title": "Care-navigation pilot planning"
+    }
+  ]
+}</script>
+  <script type="module" src="/assets/institute/site.mjs?v=20261215"></script>
 </body>
 </html>

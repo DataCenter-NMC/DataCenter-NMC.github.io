@@ -46,6 +46,7 @@ export function renderHead({ site, pageMeta, routePath, noIndex = false, jsonLd,
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>document.documentElement.classList.replace("no-js","js");</script>
   <link rel="stylesheet" href="${escapeHtml(toRootPath(`styles.css?v=${versionToken}`))}">
+  <link rel="stylesheet" href="/assets/institute/institute.css?v=${versionToken}">
   <script src="${escapeHtml(toRootPath(`script.js?v=${versionToken}`))}" defer></script>
   <script type="application/ld+json">
 ${safeJsonLd(jsonLd)}

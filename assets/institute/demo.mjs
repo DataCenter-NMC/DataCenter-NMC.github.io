@@ -37,7 +37,7 @@ export function viewer(container,detailPage=false){
       })
     }
     container.querySelectorAll('img').forEach(img=>{
-      img.src=route+(mobile?390:1440)+'.jpg'
+      img.src='/assets/institute/'+route+(mobile?390:1440)+'.jpg'
       img.alt=title+' · Diagnostic Odyssey '+(mobile?'mobile':'desktop')+' interface'
     })
     container.querySelector('.launch').href=site+route
